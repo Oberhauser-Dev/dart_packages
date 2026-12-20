@@ -71,6 +71,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ru',
   'si',
   'sk',
+  'sl',
   'tl',
 ]);
 
@@ -165,6 +166,7 @@ class _MaterialLocalizationsDelegate
         'ru' => MaterialDurationPickerLocalizationRu(),
         'si' => MaterialDurationPickerLocalizationSi(),
         'sk' => MaterialDurationPickerLocalizationSk(),
+        'sl' => MaterialDurationPickerLocalizationSl(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1125,4 +1127,19 @@ class MaterialDurationPickerLocalizationSk extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Vybrať sekundy';
+}
+
+/// The Slovenian localization of the duration picker.
+class MaterialDurationPickerLocalizationSl extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Izberite trajanje';
+
+  @override
+  String get durationPickerInputHelpText => 'Vnesite trajanje';
+
+  @override
+  String get timePickerSecondLabel => 'Sekunda';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Izberite sekunde';
 }
