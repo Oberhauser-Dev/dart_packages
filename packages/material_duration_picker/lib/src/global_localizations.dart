@@ -55,6 +55,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'mk',
   'ml',
   'mn',
+  'mr',
   'tl',
 ]);
 
@@ -133,6 +134,7 @@ class _MaterialLocalizationsDelegate
         'mk' => MaterialDurationPickerLocalizationMk(),
         'ml' => MaterialDurationPickerLocalizationMl(),
         'mn' => MaterialDurationPickerLocalizationMn(),
+        'mr' => MaterialDurationPickerLocalizationMr(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -853,4 +855,19 @@ class MaterialDurationPickerLocalizationMn extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Секунд сонгоно уу';
+}
+
+/// The Marathi localization of the duration picker.
+class MaterialDurationPickerLocalizationMr extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'कालावधी निवडा';
+
+  @override
+  String get durationPickerInputHelpText => 'कालावधी एंटर करा';
+
+  @override
+  String get timePickerSecondLabel => 'सेकंद';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'सेकंद निवडा';
 }
