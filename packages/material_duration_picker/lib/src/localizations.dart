@@ -3,6 +3,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'duration.dart';
 
+/// Defines the localized resource values used by the duration picker.
+///
+/// See also:
+///
+///  * [DefaultMaterialDurationPickerLocalizations], which implements this
+///    interface for US English.
+///  * `GlobalMaterialDurationPickerLocalizations`, which provides further
+///    translations.
 abstract class MaterialDurationPickerLocalizations {
   /// The text-to-speech announcement made when a time picker invoked using
   /// [showTimePicker] is set to the second picker mode.
@@ -80,6 +88,7 @@ class _MaterialDurationPickerLocalizationsDelegate
   String toString() => 'DefaultMaterialDurationPickerLocalizations.delegate(en_US)';
 }
 
+/// US English strings for the duration picker.
 class DefaultMaterialDurationPickerLocalizations implements MaterialDurationPickerLocalizations {
   /// Constructs an object that defines the material widgets' localized strings
   /// for US English (only).

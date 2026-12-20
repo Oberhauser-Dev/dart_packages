@@ -4,12 +4,16 @@ import 'package:material_ui/material_ui.dart';
 
 import 'localizations.dart';
 
+/// The languages, which are supported by [GlobalMaterialDurationPickerLocalizations].
 final Set<String> kMaterialDurationPickerSupportedLanguages =
     HashSet<String>.from(const <String>['en', 'de']);
 
+/// Implementation of localized strings for the duration picker using the
+/// translations of [kMaterialDurationPickerSupportedLanguages].
 abstract class GlobalMaterialDurationPickerLocalizations
     extends DefaultMaterialDurationPickerLocalizations
     implements MaterialDurationPickerLocalizations {
+  /// A [LocalizationsDelegate] for [MaterialDurationPickerLocalizations].
   static const LocalizationsDelegate<MaterialDurationPickerLocalizations> delegate =
       _MaterialLocalizationsDelegate();
 
@@ -49,6 +53,7 @@ class _MaterialLocalizationsDelegate
   }
 }
 
+/// The German localization of the duration picker.
 class MaterialDurationPickerLocalizationDe extends DefaultMaterialDurationPickerLocalizations {
   @override
   String get durationPickerDialHelpText => 'Zeitdauer auswählen';
