@@ -11,6 +11,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'am',
   'ar',
   'as',
+  'az',
   'de',
 ]);
 
@@ -45,6 +46,7 @@ class _MaterialLocalizationsDelegate
         'am' => MaterialDurationPickerLocalizationAm(),
         'ar' => MaterialDurationPickerLocalizationAr(),
         'as' => MaterialDurationPickerLocalizationAs(),
+        'az' => MaterialDurationPickerLocalizationAz(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -121,6 +123,21 @@ class MaterialDurationPickerLocalizationAs extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'ছেকেণ্ড বাছনি কৰক';
+}
+
+/// The Azerbaijani localization of the duration picker.
+class MaterialDurationPickerLocalizationAz extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Müddət seçin';
+
+  @override
+  String get durationPickerInputHelpText => 'Müddət daxil edin';
+
+  @override
+  String get timePickerSecondLabel => 'Saniyə';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Saniyə seçin';
 }
 
 /// The German localization of the duration picker.
