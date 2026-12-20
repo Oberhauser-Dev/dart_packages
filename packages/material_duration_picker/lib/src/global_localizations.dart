@@ -56,6 +56,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ml',
   'mn',
   'mr',
+  'ms',
   'tl',
 ]);
 
@@ -135,6 +136,7 @@ class _MaterialLocalizationsDelegate
         'ml' => MaterialDurationPickerLocalizationMl(),
         'mn' => MaterialDurationPickerLocalizationMn(),
         'mr' => MaterialDurationPickerLocalizationMr(),
+        'ms' => MaterialDurationPickerLocalizationMs(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -870,4 +872,19 @@ class MaterialDurationPickerLocalizationMr extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'सेकंद निवडा';
+}
+
+/// The Malay localization of the duration picker.
+class MaterialDurationPickerLocalizationMs extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Pilih tempoh';
+
+  @override
+  String get durationPickerInputHelpText => 'Masukkan tempoh';
+
+  @override
+  String get timePickerSecondLabel => 'Saat';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Pilih saat';
 }
