@@ -68,6 +68,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ps',
   'pt',
   'ro',
+  'ru',
   'tl',
 ]);
 
@@ -159,6 +160,7 @@ class _MaterialLocalizationsDelegate
         'pt' when locale.countryCode == 'PT' => MaterialDurationPickerLocalizationPtPt(),
         'pt' => MaterialDurationPickerLocalizationPt(),
         'ro' => MaterialDurationPickerLocalizationRo(),
+        'ru' => MaterialDurationPickerLocalizationRu(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1074,4 +1076,19 @@ class MaterialDurationPickerLocalizationRo extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Selectați secundele';
+}
+
+/// The Russian localization of the duration picker.
+class MaterialDurationPickerLocalizationRu extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Выберите продолжительность';
+
+  @override
+  String get durationPickerInputHelpText => 'Укажите продолжительность';
+
+  @override
+  String get timePickerSecondLabel => 'Секунды';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Выберите секунды';
 }
