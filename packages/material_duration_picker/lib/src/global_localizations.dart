@@ -81,6 +81,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'th',
   'tl',
   'tr',
+  'ug',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -184,6 +185,7 @@ class _MaterialLocalizationsDelegate
         'te' => MaterialDurationPickerLocalizationTe(),
         'th' => MaterialDurationPickerLocalizationTh(),
         'tr' => MaterialDurationPickerLocalizationTr(),
+        'ug' => MaterialDurationPickerLocalizationUg(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1294,4 +1296,19 @@ class MaterialDurationPickerLocalizationTr extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Saniyeyi seçin';
+}
+
+/// The Uyghur localization of the duration picker.
+class MaterialDurationPickerLocalizationUg extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'ۋاقىت ئۇزۇنلۇقىنى تاللاش';
+
+  @override
+  String get durationPickerInputHelpText => 'ۋاقىت ئۇزۇنلۇقىنى كىرگۈزۈش';
+
+  @override
+  String get timePickerSecondLabel => 'سېكۇنت';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'سېكۇنت تاللاش';
 }
