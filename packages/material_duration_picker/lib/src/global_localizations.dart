@@ -74,6 +74,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'sl',
   'sq',
   'sr',
+  'sv',
   'tl',
 ]);
 
@@ -172,6 +173,7 @@ class _MaterialLocalizationsDelegate
         'sq' => MaterialDurationPickerLocalizationSq(),
         'sr' when locale.scriptCode == 'Latn' => MaterialDurationPickerLocalizationSrLatn(),
         'sr' => MaterialDurationPickerLocalizationSr(),
+        'sv' => MaterialDurationPickerLocalizationSv(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1192,4 +1194,19 @@ class MaterialDurationPickerLocalizationSrLatn extends DefaultMaterialDurationPi
 
   @override
   String get timePickerSecondModeAnnouncement => 'Izaberite sekunde';
+}
+
+/// The Swedish localization of the duration picker.
+class MaterialDurationPickerLocalizationSv extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Välj varaktighet';
+
+  @override
+  String get durationPickerInputHelpText => 'Ange varaktighet';
+
+  @override
+  String get timePickerSecondLabel => 'Sekund';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Välj sekunder';
 }
