@@ -84,6 +84,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ug',
   'uk',
   'ur',
+  'uz',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -190,6 +191,7 @@ class _MaterialLocalizationsDelegate
         'ug' => MaterialDurationPickerLocalizationUg(),
         'uk' => MaterialDurationPickerLocalizationUk(),
         'ur' => MaterialDurationPickerLocalizationUr(),
+        'uz' => MaterialDurationPickerLocalizationUz(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1345,4 +1347,19 @@ class MaterialDurationPickerLocalizationUr extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'سیکنڈ منتخب کریں';
+}
+
+/// The Uzbek localization of the duration picker.
+class MaterialDurationPickerLocalizationUz extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Davomiylikni tanlang';
+
+  @override
+  String get durationPickerInputHelpText => 'Davomiylikni kiriting';
+
+  @override
+  String get timePickerSecondLabel => 'Soniya';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Soniyani tanlang';
 }
