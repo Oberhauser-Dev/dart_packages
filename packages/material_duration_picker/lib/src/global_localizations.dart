@@ -27,6 +27,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'et',
   'eu',
   'fa',
+  'fi',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -76,6 +77,7 @@ class _MaterialLocalizationsDelegate
         'et' => MaterialDurationPickerLocalizationEt(),
         'eu' => MaterialDurationPickerLocalizationEu(),
         'fa' => MaterialDurationPickerLocalizationFa(),
+        'fi' => MaterialDurationPickerLocalizationFi(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -391,4 +393,19 @@ class MaterialDurationPickerLocalizationFa extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'انتخاب ثانیه';
+}
+
+/// The Finnish localization of the duration picker.
+class MaterialDurationPickerLocalizationFi extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Valitse kesto';
+
+  @override
+  String get durationPickerInputHelpText => 'Lisää kesto';
+
+  @override
+  String get timePickerSecondLabel => 'Sekunti';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Valitse sekunnit';
 }
