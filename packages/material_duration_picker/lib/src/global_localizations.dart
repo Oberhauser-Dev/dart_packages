@@ -80,6 +80,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'te',
   'th',
   'tl',
+  'tr',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -182,6 +183,7 @@ class _MaterialLocalizationsDelegate
         'ta' => MaterialDurationPickerLocalizationTa(),
         'te' => MaterialDurationPickerLocalizationTe(),
         'th' => MaterialDurationPickerLocalizationTh(),
+        'tr' => MaterialDurationPickerLocalizationTr(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1277,4 +1279,19 @@ class MaterialDurationPickerLocalizationTh extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'เลือกวินาที';
+}
+
+/// The Turkish localization of the duration picker.
+class MaterialDurationPickerLocalizationTr extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Süre seçin';
+
+  @override
+  String get durationPickerInputHelpText => 'Süre girin';
+
+  @override
+  String get timePickerSecondLabel => 'Saniye';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Saniyeyi seçin';
 }
