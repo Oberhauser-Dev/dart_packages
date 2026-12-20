@@ -47,6 +47,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'kk',
   'km',
   'kn',
+  'ko',
   'tl',
 ]);
 
@@ -117,6 +118,7 @@ class _MaterialLocalizationsDelegate
         'kk' => MaterialDurationPickerLocalizationKk(),
         'km' => MaterialDurationPickerLocalizationKm(),
         'kn' => MaterialDurationPickerLocalizationKn(),
+        'ko' => MaterialDurationPickerLocalizationKo(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -717,4 +719,19 @@ class MaterialDurationPickerLocalizationKn extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'ಸೆಕೆಂಡ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+}
+
+/// The Korean localization of the duration picker.
+class MaterialDurationPickerLocalizationKo extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => '기간 선택';
+
+  @override
+  String get durationPickerInputHelpText => '기간 입력';
+
+  @override
+  String get timePickerSecondLabel => '초';
+
+  @override
+  String get timePickerSecondModeAnnouncement => '초 선택';
 }
