@@ -2775,26 +2775,18 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
         };
         final Widget dial = Padding(
           padding: dialPadding,
-          child: Semantics(
-            label: switch (_durationMode.value) {
-              _DurationMode.hour => materialLocalizations.timePickerHourModeAnnouncement,
-              _DurationMode.minute => materialLocalizations.timePickerMinuteModeAnnouncement,
-              _DurationMode.second => localizations.timePickerSecondModeAnnouncement,
-            },
-            liveRegion: true,
-            child: ExcludeSemantics(
-              child: SizedBox.fromSize(
-                size: defaultTheme.dialSize,
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: _Dial(
-                    durationMode: _durationMode.value,
-                    hourDialType: hourMode,
-                    selectedDuration: _selectedDuration.value,
-                    onChanged: _handleTimeChanged,
-                    onHourSelected: _handleHourSelected,
-                    onMinuteSelected: _handleMinuteSelected,
-                  ),
+          child: ExcludeSemantics(
+            child: SizedBox.fromSize(
+              size: defaultTheme.dialSize,
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: _Dial(
+                  durationMode: _durationMode.value,
+                  hourDialType: hourMode,
+                  selectedDuration: _selectedDuration.value,
+                  onChanged: _handleTimeChanged,
+                  onHourSelected: _handleHourSelected,
+                  onMinuteSelected: _handleMinuteSelected,
                 ),
               ),
             ),
