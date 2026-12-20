@@ -41,6 +41,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'hy',
   'id',
   'is',
+  'it',
   'tl',
 ]);
 
@@ -105,6 +106,7 @@ class _MaterialLocalizationsDelegate
         'hy' => MaterialDurationPickerLocalizationHy(),
         'id' => MaterialDurationPickerLocalizationId(),
         'is' => MaterialDurationPickerLocalizationIs(),
+        'it' => MaterialDurationPickerLocalizationIt(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -615,4 +617,19 @@ class MaterialDurationPickerLocalizationIs extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Velja sekúndur';
+}
+
+/// The Italian localization of the duration picker.
+class MaterialDurationPickerLocalizationIt extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Seleziona durata';
+
+  @override
+  String get durationPickerInputHelpText => 'Inserisci durata';
+
+  @override
+  String get timePickerSecondLabel => 'Secondo';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Seleziona i secondi';
 }
