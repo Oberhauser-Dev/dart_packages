@@ -67,6 +67,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'pl',
   'ps',
   'pt',
+  'ro',
   'tl',
 ]);
 
@@ -157,6 +158,7 @@ class _MaterialLocalizationsDelegate
         'ps' => MaterialDurationPickerLocalizationPs(),
         'pt' when locale.countryCode == 'PT' => MaterialDurationPickerLocalizationPtPt(),
         'pt' => MaterialDurationPickerLocalizationPt(),
+        'ro' => MaterialDurationPickerLocalizationRo(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1057,4 +1059,19 @@ class MaterialDurationPickerLocalizationPtPt extends DefaultMaterialDurationPick
 
   @override
   String get timePickerSecondModeAnnouncement => 'Selecionar segundos';
+}
+
+/// The Romanian localization of the duration picker.
+class MaterialDurationPickerLocalizationRo extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Selectați durata';
+
+  @override
+  String get durationPickerInputHelpText => 'Introduceți durata';
+
+  @override
+  String get timePickerSecondLabel => 'Secundă';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Selectați secundele';
 }
