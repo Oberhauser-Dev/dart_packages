@@ -46,6 +46,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ka',
   'kk',
   'km',
+  'kn',
   'tl',
 ]);
 
@@ -115,6 +116,7 @@ class _MaterialLocalizationsDelegate
         'ka' => MaterialDurationPickerLocalizationKa(),
         'kk' => MaterialDurationPickerLocalizationKk(),
         'km' => MaterialDurationPickerLocalizationKm(),
+        'kn' => MaterialDurationPickerLocalizationKn(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -700,4 +702,19 @@ class MaterialDurationPickerLocalizationKm extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'ជ្រើសរើសវិនាទី';
+}
+
+/// The Kannada localization of the duration picker.
+class MaterialDurationPickerLocalizationKn extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'ಅವಧಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String get durationPickerInputHelpText => 'ಅವಧಿಯನ್ನು ನಮೂದಿಸಿ';
+
+  @override
+  String get timePickerSecondLabel => 'ಸೆಕೆಂಡ್';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'ಸೆಕೆಂಡ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ';
 }
