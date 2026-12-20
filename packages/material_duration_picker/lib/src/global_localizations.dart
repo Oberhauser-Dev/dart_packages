@@ -18,6 +18,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'bo',
   'bs',
   'ca',
+  'cs',
   'de',
 ]);
 
@@ -59,6 +60,7 @@ class _MaterialLocalizationsDelegate
         'bo' => MaterialDurationPickerLocalizationBo(),
         'bs' => MaterialDurationPickerLocalizationBs(),
         'ca' => MaterialDurationPickerLocalizationCa(),
+        'cs' => MaterialDurationPickerLocalizationCs(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -240,6 +242,21 @@ class MaterialDurationPickerLocalizationCa extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Selecciona els segons';
+}
+
+/// The Czech localization of the duration picker.
+class MaterialDurationPickerLocalizationCs extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Vyberte dobu trvání';
+
+  @override
+  String get durationPickerInputHelpText => 'Zadejte dobu trvání';
+
+  @override
+  String get timePickerSecondLabel => 'Sekunda';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Vyberte sekundy';
 }
 
 /// The German localization of the duration picker.
