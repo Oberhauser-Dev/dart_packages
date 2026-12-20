@@ -22,7 +22,8 @@ class LinuxPlatformBuild extends PlatformBuild {
       BuildType.linux => _buildLinux(arch: cpuArchitecture),
       BuildType.debian => _buildDebian(arch: cpuArchitecture),
       _ => throw UnsupportedError(
-          'BuildType $buildType is not available for Linux!'),
+        'BuildType $buildType is not available for Linux!',
+      ),
     };
   }
 
@@ -46,16 +47,13 @@ class LinuxPlatformBuild extends PlatformBuild {
       arch: arch,
       extension: 'tar.gz',
     );
-    await runProcess(
-      'tar',
-      [
-        '-czf',
-        artifactPath,
-        '-C',
-        filePath,
-        '.', // Cannot use asterisk with `-C` option, as it's evaluated by shell
-      ],
-    );
+    await runProcess('tar', [
+      '-czf',
+      artifactPath,
+      '-C',
+      filePath,
+      '.', // Cannot use asterisk with `-C` option, as it's evaluated by shell
+    ]);
 
     return artifactPath;
   }
@@ -66,11 +64,15 @@ class LinuxPlatformBuild extends PlatformBuild {
 
     final flutterArch = getFlutterCpuArchitecture(arch);
     final pathToFile = await FlutterToDebian.runBuild(
-        version: flutterBuild.buildVersion.canonicalizedVersion,
-        arch: flutterArch);
+      version: flutterBuild.buildVersion.canonicalizedVersion,
+      arch: flutterArch,
+    );
 
     final artifactPath = flutterBuild.getArtifactPath(
-        platform: 'linux', arch: arch, extension: 'deb');
+      platform: 'linux',
+      arch: arch,
+      extension: 'deb',
+    );
     final file = File(pathToFile);
     await file.rename(artifactPath);
     return artifactPath;

@@ -22,17 +22,11 @@ class WebPlatformBuild extends PlatformBuild {
     if (filePath == null) return null;
     final pathSegments = filePath.split('/');
 
-    final artifactPath =
-        flutterBuild.getArtifactPath(platform: 'web', extension: 'tar.gz');
-    await runProcess(
-      'tar',
-      [
-        '-czf',
-        artifactPath,
-        '-C',
-        ...pathSegments,
-      ],
+    final artifactPath = flutterBuild.getArtifactPath(
+      platform: 'web',
+      extension: 'tar.gz',
     );
+    await runProcess('tar', ['-czf', artifactPath, '-C', ...pathSegments]);
 
     return artifactPath;
   }
@@ -68,15 +62,12 @@ class WebServerDistributor extends PublishDistributor<WebPlatformBuild> {
 
     try {
       // Ensure files are at the correct path.
-      await runProcess(
-        'tar',
-        [
-          '-xzf',
-          outputFile.absolute.path,
-          '-C',
-          tmpFolder,
-        ],
-      );
+      await runProcess('tar', [
+        '-xzf',
+        outputFile.absolute.path,
+        '-C',
+        tmpFolder,
+      ]);
 
       await serverConnection.upload(
         // Must have a trailing slash to move folder contents only

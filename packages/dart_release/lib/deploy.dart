@@ -7,19 +7,14 @@ import 'package:dart_release/utils/process.dart';
 class DartDeploy {
   final bool isDryRun;
 
-  DartDeploy({
-    bool? isDryRun,
-  }) : isDryRun = isDryRun ?? false;
+  DartDeploy({bool? isDryRun}) : isDryRun = isDryRun ?? false;
 }
 
 abstract class Deployment {
   final DartDeploy dartDeploy;
   final DartBuild dartBuild;
 
-  Deployment({
-    required this.dartDeploy,
-    required this.dartBuild,
-  });
+  Deployment({required this.dartDeploy, required this.dartBuild});
 
   Future<void> deploy();
 }
@@ -53,21 +48,19 @@ class WebDeployment extends Deployment {
 
     try {
       // Extract files to the correct path.
-      await runProcess(
-        'tar',
-        [
-          '-xzf',
-          outputFile.absolute.path,
-          '-C',
-          appTmpFolder,
-        ],
-        printCall: true,
-      );
+      await runProcess('tar', [
+        '-xzf',
+        outputFile.absolute.path,
+        '-C',
+        appTmpFolder,
+      ], printCall: true);
 
       String sanitizedServerPath = webServerPath;
       if (sanitizedServerPath.endsWith('/')) {
-        sanitizedServerPath =
-            sanitizedServerPath.substring(0, sanitizedServerPath.length - 1);
+        sanitizedServerPath = sanitizedServerPath.substring(
+          0,
+          sanitizedServerPath.length - 1,
+        );
       }
 
       if (preScriptPath != null) {
@@ -161,46 +154,29 @@ class WebServerConnection {
     // User may already have a private key.
     if (sshPrivateKeyBase64 != null) {
       // Write keys to be able to login to server
-      final sshPrivateKeyFile =
-          File('$sshConfigFolder/id_ed25519_dart_release');
+      final sshPrivateKeyFile = File(
+        '$sshConfigFolder/id_ed25519_dart_release',
+      );
       await sshPrivateKeyFile.writeAsBytes(base64.decode(sshPrivateKeyBase64!));
 
       // Set permissions right for private ssh key
-      await runProcess(
-        'chmod',
-        [
-          '600',
-          sshPrivateKeyFile.path,
-        ],
-      );
+      await runProcess('chmod', ['600', sshPrivateKeyFile.path]);
 
-      final generatePublicKeyArgs = [
-        '-y',
-        '-f',
-        sshPrivateKeyFile.path,
-      ];
+      final generatePublicKeyArgs = ['-y', '-f', sshPrivateKeyFile.path];
       if (sshPrivateKeyPassphrase != null) {
         generatePublicKeyArgs
           ..add('-P')
           ..add(sshPrivateKeyPassphrase!);
       }
-      final result = await runProcess(
-        'ssh-keygen',
-        generatePublicKeyArgs,
-      );
+      final result = await runProcess('ssh-keygen', generatePublicKeyArgs);
 
-      final sshPublicKeyFile =
-          File('$sshConfigFolder/id_ed25519_dart_release.pub');
+      final sshPublicKeyFile = File(
+        '$sshConfigFolder/id_ed25519_dart_release.pub',
+      );
       await sshPublicKeyFile.writeAsString(result.stdout);
 
       // Set permissions right for public ssh key
-      await runProcess(
-        'chmod',
-        [
-          '644',
-          sshPublicKeyFile.path,
-        ],
-      );
+      await runProcess('chmod', ['644', sshPublicKeyFile.path]);
 
       sshArgs.addAll([
         '-o',
@@ -237,7 +213,8 @@ class WebServerConnection {
 
     if (webServerPath.endsWith('/')) {
       await run(
-          '[ -d $webServerPath ] || (echo Directory $webServerPath not found >&2 && false)');
+        '[ -d $webServerPath ] || (echo Directory $webServerPath not found >&2 && false)',
+      );
     }
 
     final rsyncArgs = [
@@ -249,9 +226,6 @@ class WebServerConnection {
       '$sshUser@$host:$webServerPath',
     ];
     if (isDryRun) rsyncArgs.add('--dry-run');
-    await runProcess(
-      'rsync',
-      rsyncArgs,
-    );
+    await runProcess('rsync', rsyncArgs);
   }
 }

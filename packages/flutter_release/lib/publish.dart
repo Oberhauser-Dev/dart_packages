@@ -4,10 +4,7 @@ class FlutterPublish {
   final bool isDryRun;
   final PublishStage? stage;
 
-  FlutterPublish({
-    this.stage,
-    bool? isDryRun,
-  }) : isDryRun = isDryRun ?? false;
+  FlutterPublish({this.stage, bool? isDryRun}) : isDryRun = isDryRun ?? false;
 }
 
 /// Enumerates the types of publishing platforms.

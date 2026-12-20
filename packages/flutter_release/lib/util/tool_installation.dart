@@ -22,11 +22,7 @@ Future<void> ensureInstalled(
 
 Future<bool> isInstalled(String processName) async {
   try {
-    await runProcess(
-      'which',
-      [processName],
-      runInShell: true,
-    );
+    await runProcess('which', [processName], runInShell: true);
     return true;
   } catch (_) {
     return false;
@@ -41,7 +37,8 @@ List<String> get _defaultInstallCommands {
     return ['sudo', 'apt-get', 'install', '-y'];
   }
   throw UnimplementedError(
-      'Windows is not supported providing a default package manager yet.');
+    'Windows is not supported providing a default package manager yet.',
+  );
 }
 
 bool _isDefaultPackageManagerUpdated = false;
@@ -49,10 +46,7 @@ bool _isDefaultPackageManagerUpdated = false;
 Future<void> _updateDefaultPackageManager() async {
   if (!_isDefaultPackageManagerUpdated) {
     if (Platform.isLinux) {
-      await runProcess(
-        'sudo',
-        ['apt-get', 'update'],
-      );
+      await runProcess('sudo', ['apt-get', 'update']);
     }
   }
 }

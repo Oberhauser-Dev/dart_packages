@@ -31,9 +31,9 @@ class DartBuild {
     String? buildFolder,
     String? executableName,
     String? dartSdkPath,
-  })  : dartSdkPath = dartSdkPath ?? 'dart',
-        releaseFolder = releaseFolder ?? 'build/releases',
-        includedPaths = includedPaths ?? [] {
+  }) : dartSdkPath = dartSdkPath ?? 'dart',
+       releaseFolder = releaseFolder ?? 'build/releases',
+       includedPaths = includedPaths ?? [] {
     _arch = getCpuArchitecture();
     final pubspecStr = File('pubspec.yaml').readAsStringSync();
     final pubspec = Pubspec.parse(pubspecStr);
@@ -79,14 +79,7 @@ class DartBuild {
     final executable = '$buildFolder/$executableName';
     await runAsyncProcess(
       dartSdkPath,
-      [
-        'compile',
-        'exe',
-        mainPath,
-        '-o',
-        executable,
-        ...buildArgs,
-      ],
+      ['compile', 'exe', mainPath, '-o', executable, ...buildArgs],
       printCall: true,
       // Must run in shell to correctly resolve paths on Windows
       runInShell: true,
@@ -101,31 +94,21 @@ class DartBuild {
       return await _bundleBash(executablePath: executablePath);
     } else {
       throw UnsupportedError(
-          'Platform ${Platform.operatingSystem} is not supported yet! We are open for contributions!');
+        'Platform ${Platform.operatingSystem} is not supported yet! We are open for contributions!',
+      );
     }
   }
 
   Future<String> _bundleBash({required String executablePath}) async {
-    await runBash(
-      'chmod',
-      [
-        '+x',
-        executablePath,
-      ],
-      printCall: true,
-    );
+    await runBash('chmod', ['+x', executablePath], printCall: true);
 
     final artifactPath = getArtifactPath(extension: 'tar.gz');
-    await runBash(
-      'tar',
-      [
-        '-czf',
-        artifactPath,
-        executablePath,
-        ...includedPaths,
-      ],
-      printCall: true,
-    );
+    await runBash('tar', [
+      '-czf',
+      artifactPath,
+      executablePath,
+      ...includedPaths,
+    ], printCall: true);
     return artifactPath;
   }
 

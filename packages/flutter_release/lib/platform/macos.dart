@@ -24,18 +24,18 @@ class MacOsPlatformBuild extends PlatformBuild {
 
     final cpuArchitecture = getCpuArchitecture();
     final artifactPath = flutterBuild.getArtifactPath(
-        platform: 'macos', arch: cpuArchitecture, extension: 'zip');
-    await runProcess(
-      'ditto',
-      [
-        '-c',
-        '-k',
-        '--sequesterRsrc',
-        '--keepParent',
-        filePath,
-        artifactPath,
-      ],
+      platform: 'macos',
+      arch: cpuArchitecture,
+      extension: 'zip',
     );
+    await runProcess('ditto', [
+      '-c',
+      '-k',
+      '--sequesterRsrc',
+      '--keepParent',
+      filePath,
+      artifactPath,
+    ]);
 
     return artifactPath;
   }

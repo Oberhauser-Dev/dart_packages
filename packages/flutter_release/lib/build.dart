@@ -97,19 +97,10 @@ class FlutterBuild {
         buildCmd,
         '--build-name',
         buildName,
-        if (buildNumber != null) ...[
-          '--build-number',
-          buildNumber,
-        ],
+        if (buildNumber != null) ...['--build-number', buildNumber],
         ...buildArgs,
-        if (mainPath != null) ...[
-          '-t',
-          mainPath!,
-        ],
-        if (flavor != null) ...[
-          '--flavor',
-          flavor!,
-        ],
+        if (mainPath != null) ...['-t', mainPath!],
+        if (flavor != null) ...['--flavor', flavor!],
       ],
       printCall: true,
       // Must run in shell to correctly resolve paths on Windows
@@ -209,10 +200,7 @@ abstract class PlatformBuild {
   final BuildType buildType;
   final FlutterBuild flutterBuild;
 
-  const PlatformBuild({
-    required this.buildType,
-    required this.flutterBuild,
-  });
+  const PlatformBuild({required this.buildType, required this.flutterBuild});
 
   /// Release the app for the given platform release type.
   /// Returns the absolute output path.

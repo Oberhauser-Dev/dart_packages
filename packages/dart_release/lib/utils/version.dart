@@ -44,13 +44,13 @@ extension VersionExt on Version {
       patch ?? this.patch,
       pre: pre == _undefined
           ? (preRelease.isNotEmpty
-              ? preRelease.map((p) => p.toString()).join('.')
-              : null)
+                ? preRelease.map((p) => p.toString()).join('.')
+                : null)
           : pre,
       build: build == _undefined
           ? (this.build.isNotEmpty
-              ? this.build.map((b) => b.toString()).join('.')
-              : null)
+                ? this.build.map((b) => b.toString()).join('.')
+                : null)
           : build,
     );
   }

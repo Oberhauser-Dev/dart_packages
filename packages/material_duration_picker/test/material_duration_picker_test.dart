@@ -4,10 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 const List<LocalizationsDelegate<dynamic>> _localizationsDelegates =
     <LocalizationsDelegate<dynamic>>[
-  DefaultMaterialDurationPickerLocalizations.delegate,
-  DefaultMaterialLocalizations.delegate,
-  DefaultWidgetsLocalizations.delegate,
-];
+      DefaultMaterialDurationPickerLocalizations.delegate,
+      DefaultMaterialLocalizations.delegate,
+      DefaultWidgetsLocalizations.delegate,
+    ];
 
 const Duration _initialDuration = Duration(hours: 1, minutes: 2, seconds: 3);
 
@@ -50,7 +50,8 @@ void main() {
     for (final size in <Size>[const Size(400, 900), const Size(900, 400)]) {
       for (final DurationPickerMode mode in DurationPickerMode.values) {
         for (final DurationPickerEntryMode entryMode in DurationPickerEntryMode.values) {
-          final description = 'renders ${mode.name} in ${entryMode.name} mode '
+          final description =
+              'renders ${mode.name} in ${entryMode.name} mode '
               '(M${useMaterial3 ? 3 : 2}, ${size.width > size.height ? 'landscape' : 'portrait'})';
           testWidgets(description, (WidgetTester tester) async {
             await _setSurfaceSize(tester, size);
@@ -67,7 +68,8 @@ void main() {
             await tester.pumpAndSettle();
             expect(tester.takeException(), isNull);
 
-            final bool isInput = entryMode == DurationPickerEntryMode.input ||
+            final bool isInput =
+                entryMode == DurationPickerEntryMode.input ||
                 entryMode == DurationPickerEntryMode.inputOnly;
             final int fieldCount = 1 + (mode.hasHours ? 1 : 0) + (mode.hasSeconds ? 1 : 0);
             expect(find.byType(TextField), findsNWidgets(isInput ? fieldCount : 0));
@@ -88,7 +90,8 @@ void main() {
               }
             }
 
-            final bool canSwitchMode = entryMode == DurationPickerEntryMode.dial ||
+            final bool canSwitchMode =
+                entryMode == DurationPickerEntryMode.dial ||
                 entryMode == DurationPickerEntryMode.input;
             expect(find.byType(IconButton), findsNWidgets(canSwitchMode ? 1 : 0));
           });

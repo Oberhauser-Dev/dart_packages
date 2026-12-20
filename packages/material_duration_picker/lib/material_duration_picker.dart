@@ -267,78 +267,81 @@ class _DialDurationPickerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(_debugDialDurationPickerEntryMode(context));
-    final DurationFormat durationFormat =
-        MaterialDurationPickerLocalizations.of(context).durationFormat();
+    final DurationFormat durationFormat = MaterialDurationPickerLocalizations.of(
+      context,
+    ).durationFormat();
 
     final RenderObjectWidget orientationSpecificHeader = switch (_DurationPickerModel.orientationOf(
       context,
     )) {
       Orientation.portrait => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Padding(
-              padding: EdgeInsetsDirectional.only(
-                bottom: _DurationPickerModel.useMaterial3Of(context) ? 20 : 24,
-              ),
-              child: Text(
-                helpText,
-                style: _DurationPickerModel.themeOf(context).helpTextStyle ??
-                    _DurationPickerModel.defaultThemeOf(context).helpTextStyle,
-              ),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: EdgeInsetsDirectional.only(
+              bottom: _DurationPickerModel.useMaterial3Of(context) ? 20 : 24,
             ),
-            Row(
-              // Hour/minutes should not change positions in RTL locales.
+            child: Text(
+              helpText,
+              style:
+                  _DurationPickerModel.themeOf(context).helpTextStyle ??
+                  _DurationPickerModel.defaultThemeOf(context).helpTextStyle,
+            ),
+          ),
+          Row(
+            // Hour/minutes should not change positions in RTL locales.
+            crossAxisAlignment: CrossAxisAlignment.start,
+            textDirection: TextDirection.ltr,
+            children: <Widget>[
+              if (durationPickerMode.hasHours) ...<Widget>[
+                const Expanded(child: _DialHourControl()),
+                _TimeSelectorSeparator(durationFormat: durationFormat),
+              ],
+              const Expanded(child: _DialMinuteControl()),
+              if (durationPickerMode.hasSeconds) ...<Widget>[
+                _TimeSelectorSeparator(durationFormat: durationFormat),
+                const Expanded(child: _DialSecondControl()),
+              ],
+            ],
+          ),
+        ],
+      ),
+      Orientation.landscape => SizedBox(
+        width: _kTimePickerHeaderLandscapeWidth,
+        child: Stack(
+          children: <Widget>[
+            Text(
+              helpText,
+              style:
+                  _DurationPickerModel.themeOf(context).helpTextStyle ??
+                  _DurationPickerModel.defaultThemeOf(context).helpTextStyle,
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
-              textDirection: TextDirection.ltr,
               children: <Widget>[
-                if (durationPickerMode.hasHours) ...<Widget>[
-                  const Expanded(child: _DialHourControl()),
-                  _TimeSelectorSeparator(durationFormat: durationFormat),
-                ],
-                const Expanded(child: _DialMinuteControl()),
-                if (durationPickerMode.hasSeconds) ...<Widget>[
-                  _TimeSelectorSeparator(durationFormat: durationFormat),
-                  const Expanded(child: _DialSecondControl()),
-                ],
+                // TODO(Gustl22): may can remove column above
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  // Hour/minutes should not change positions in RTL locales.
+                  textDirection: TextDirection.ltr,
+                  children: <Widget>[
+                    if (durationPickerMode.hasHours) ...<Widget>[
+                      const Expanded(child: _DialHourControl()),
+                      _TimeSelectorSeparator(durationFormat: durationFormat),
+                    ],
+                    const Expanded(child: _DialMinuteControl()),
+                    if (durationPickerMode.hasSeconds) ...<Widget>[
+                      _TimeSelectorSeparator(durationFormat: durationFormat),
+                      const Expanded(child: _DialSecondControl()),
+                    ],
+                  ],
+                ),
               ],
             ),
           ],
         ),
-      Orientation.landscape => SizedBox(
-          width: _kTimePickerHeaderLandscapeWidth,
-          child: Stack(
-            children: <Widget>[
-              Text(
-                helpText,
-                style: _DurationPickerModel.themeOf(context).helpTextStyle ??
-                    _DurationPickerModel.defaultThemeOf(context).helpTextStyle,
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  // TODO(Gustl22): may can remove column above
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    // Hour/minutes should not change positions in RTL locales.
-                    textDirection: TextDirection.ltr,
-                    children: <Widget>[
-                      if (durationPickerMode.hasHours) ...<Widget>[
-                        const Expanded(child: _DialHourControl()),
-                        _TimeSelectorSeparator(durationFormat: durationFormat),
-                      ],
-                      const Expanded(child: _DialMinuteControl()),
-                      if (durationPickerMode.hasSeconds) ...<Widget>[
-                        _TimeSelectorSeparator(durationFormat: durationFormat),
-                        const Expanded(child: _DialSecondControl()),
-                      ],
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
+      ),
     };
     return Semantics(
       label: MaterialDurationPickerLocalizations.of(
@@ -402,7 +405,9 @@ class _DialTimeSelectorControl extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           onDoubleTap: isSelected ? onDoubleTap : null,
-          child: Center(child: Text(text, style: effectiveStyle, textScaler: TextScaler.noScaling)),
+          child: Center(
+            child: Text(text, style: effectiveStyle, textScaler: TextScaler.noScaling),
+          ),
         ),
       ),
     );
@@ -492,17 +497,18 @@ class _TimeSelectorSeparator extends StatelessWidget {
   final DurationFormat durationFormat;
 
   String _timeSelectorSeparatorValue(DurationFormat durationFormat) => switch (durationFormat) {
-        DurationFormat.H_colon_mm || DurationFormat.HH_colon_mm => ':',
-        DurationFormat.HH_dot_mm => '.',
-        DurationFormat.frenchCanadian => 'h',
-      };
+    DurationFormat.H_colon_mm || DurationFormat.HH_colon_mm => ':',
+    DurationFormat.HH_dot_mm => '.',
+    DurationFormat.frenchCanadian => 'h',
+  };
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final TimePickerThemeData timePickerTheme = TimePickerTheme.of(context);
-    final _TimePickerDefaults defaultTheme =
-        theme.useMaterial3 ? _TimePickerDefaultsM3(context) : _TimePickerDefaultsM2(context);
+    final _TimePickerDefaults defaultTheme = theme.useMaterial3
+        ? _TimePickerDefaultsM3(context)
+        : _TimePickerDefaultsM2(context);
     final states = <WidgetState>{};
 
     final Color effectiveTextColor = WidgetStateProperty.resolveAs<Color>(
@@ -1023,7 +1029,8 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
           case _HourDialType.twentyFourHour:
             newHour = (fraction * Duration.hoursPerDay).round() % Duration.hoursPerDay;
           case _HourDialType.twentyFourHourDoubleRing:
-            newHour = (fraction * DurationExtension.hoursPerPeriod).round() %
+            newHour =
+                (fraction * DurationExtension.hoursPerPeriod).round() %
                 DurationExtension.hoursPerPeriod;
             if (radius < 0.5) {
               newHour = newHour + DurationExtension.hoursPerPeriod;
@@ -1069,8 +1076,11 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
       final double labelRadius = _dialSize!.shortestSide / 2 - _kTimePickerDialPadding;
       final double innerRadius = labelRadius - _kTimePickerInnerDialOffset;
       double angle = (math.atan2(offset.dx, offset.dy) - math.pi / 2) % _kTwoPi;
-      final double radius =
-          clampDouble((offset.distance - innerRadius) / _kTimePickerInnerDialOffset, 0, 1);
+      final double radius = clampDouble(
+        (offset.distance - innerRadius) / _kTimePickerInnerDialOffset,
+        0,
+        1,
+      );
       if (roundMinutes) {
         angle = _getThetaForTime(
           _getTimeForTheta(
@@ -1265,8 +1275,8 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
                 // The M3 specs for 24-hour ring show 0 hour as 00, but for 1-9,
                 // the specs show single digit.
                 duration.hour != 0
-                    ? materialLocalizations.formatDecimal(duration.hour)
-                    : localizations.formatDurationHour(duration),
+                ? materialLocalizations.formatDecimal(duration.hour)
+                : localizations.formatDurationHour(duration),
             onTap: () {
               _selectHour(duration.hour);
             },
@@ -1353,8 +1363,9 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
     assert(_debugDialDurationPickerEntryMode(context));
     final ThemeData theme = Theme.of(context);
     final TimePickerThemeData timePickerTheme = TimePickerTheme.of(context);
-    final _TimePickerDefaults defaultTheme =
-        theme.useMaterial3 ? _TimePickerDefaultsM3(context) : _TimePickerDefaultsM2(context);
+    final _TimePickerDefaults defaultTheme = theme.useMaterial3
+        ? _TimePickerDefaultsM3(context)
+        : _TimePickerDefaultsM2(context);
     final Color backgroundColor =
         timePickerTheme.dialBackgroundColor ?? defaultTheme.dialBackgroundColor;
     final Color dialHandColor = timePickerTheme.dialHandColor ?? defaultTheme.dialHandColor;
@@ -1665,8 +1676,9 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasMediaQuery(context));
-    final DurationFormat durationFormat =
-        MaterialDurationPickerLocalizations.of(context).durationFormat();
+    final DurationFormat durationFormat = MaterialDurationPickerLocalizations.of(
+      context,
+    ).durationFormat();
     final ThemeData theme = Theme.of(context);
     final TimePickerThemeData timePickerTheme = _DurationPickerModel.themeOf(context);
     final _TimePickerDefaults defaultTheme = _DurationPickerModel.defaultThemeOf(context);
@@ -1686,7 +1698,8 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
             ),
             child: Text(
               widget.helpText,
-              style: _DurationPickerModel.themeOf(context).helpTextStyle ??
+              style:
+                  _DurationPickerModel.themeOf(context).helpTextStyle ??
                   _DurationPickerModel.defaultThemeOf(context).helpTextStyle,
             ),
           ),
@@ -1715,7 +1728,8 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                                 validator: _validateHour,
                                 onSavedSubmitted: _handleHourSavedSubmitted,
                                 onChanged: _handleHourChanged,
-                                semanticHintText: widget.hourLabelText ??
+                                semanticHintText:
+                                    widget.hourLabelText ??
                                     MaterialLocalizations.of(context).timePickerHourLabel,
                                 durationMode: _DurationMode.hour,
                                 emptyInitialTime: widget.emptyInitialTime,
@@ -1752,7 +1766,8 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                               inputAction: TextInputAction.done,
                               validator: _validateMinute,
                               onSavedSubmitted: _handleMinuteSavedSubmitted,
-                              semanticHintText: widget.minuteLabelText ??
+                              semanticHintText:
+                                  widget.minuteLabelText ??
                                   MaterialLocalizations.of(context).timePickerMinuteLabel,
                               durationMode: _DurationMode.minute,
                               emptyInitialTime: widget.emptyInitialTime,
@@ -1788,9 +1803,11 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                                 inputAction: TextInputAction.done,
                                 validator: _validateSecond,
                                 onSavedSubmitted: _handleSecondSavedSubmitted,
-                                semanticHintText: widget.secondLabelText ??
-                                    MaterialDurationPickerLocalizations.of(context)
-                                        .timePickerSecondLabel,
+                                semanticHintText:
+                                    widget.secondLabelText ??
+                                    MaterialDurationPickerLocalizations.of(
+                                      context,
+                                    ).timePickerSecondLabel,
                                 durationMode: _DurationMode.second,
                                 emptyInitialTime: widget.emptyInitialTime,
                               ),
@@ -1801,8 +1818,9 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                               ExcludeSemantics(
                                 child: Text(
                                   widget.secondLabelText ??
-                                      MaterialDurationPickerLocalizations.of(context)
-                                          .timePickerSecondLabel,
+                                      MaterialDurationPickerLocalizations.of(
+                                        context,
+                                      ).timePickerSecondLabel,
                                   style: theme.textTheme.bodySmall,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -1928,8 +1946,9 @@ class _DurationTextFieldState extends State<_DurationTextField> with Restoration
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final TimePickerThemeData timePickerTheme = TimePickerTheme.of(context);
-    final _TimePickerDefaults defaultTheme =
-        theme.useMaterial3 ? _TimePickerDefaultsM3(context) : _TimePickerDefaultsM2(context);
+    final _TimePickerDefaults defaultTheme = theme.useMaterial3
+        ? _TimePickerDefaultsM3(context)
+        : _TimePickerDefaultsM2(context);
 
     final InputDecorationThemeData inputDecorationTheme =
         timePickerTheme.inputDecorationTheme ?? defaultTheme.inputDecorationTheme;
@@ -1952,7 +1971,8 @@ class _DurationTextFieldState extends State<_DurationTextField> with Restoration
     // timePickerTheme.hourMinuteColor, use that, and otherwise use the default.
     // We ignore the value in the fillColor of the input decoration in the
     // default theme here, but it's the same as the hourMinuteColor.
-    final Color startingFillColor = timePickerTheme.inputDecorationTheme?.fillColor ??
+    final Color startingFillColor =
+        timePickerTheme.inputDecorationTheme?.fillColor ??
         timePickerTheme.hourMinuteColor ??
         defaultTheme.hourMinuteColor;
     final Color fillColor;
@@ -2130,9 +2150,9 @@ class DurationPickerDialog extends StatefulWidget {
 class _DurationPickerDialogState extends State<DurationPickerDialog> with RestorationMixin {
   late final RestorableEnum<DurationPickerEntryMode> _entryMode =
       RestorableEnum<DurationPickerEntryMode>(
-    widget.initialEntryMode,
-    values: DurationPickerEntryMode.values,
-  );
+        widget.initialEntryMode,
+        values: DurationPickerEntryMode.values,
+      );
   late final RestorableDuration _selectedDuration = RestorableDuration(
     widget.initialDuration ?? Duration.zero,
   );
@@ -2258,8 +2278,9 @@ class _DurationPickerDialogState extends State<DurationPickerDialog> with Restor
           case DurationFormat.HH_dot_mm:
           case DurationFormat.frenchCanadian:
           case DurationFormat.H_colon_mm:
-            final _TimePickerDefaults defaultTheme =
-                useMaterial3 ? _TimePickerDefaultsM3(context) : _TimePickerDefaultsM2(context);
+            final _TimePickerDefaults defaultTheme = useMaterial3
+                ? _TimePickerDefaultsM3(context)
+                : _TimePickerDefaultsM2(context);
             timePickerWidth =
                 _kTimePickerMinInputSize.width - defaultTheme.dayPeriodPortraitSize.width - 12;
         }
@@ -2277,7 +2298,7 @@ class _DurationPickerDialogState extends State<DurationPickerDialog> with Restor
     const fontSizeToScale = 14.0;
     final double textScaleFactor =
         MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.1).scale(fontSizeToScale) /
-            fontSizeToScale;
+        fontSizeToScale;
 
     final Size timePickerSize;
     switch (_entryMode.value) {
@@ -2303,8 +2324,9 @@ class _DurationPickerDialogState extends State<DurationPickerDialog> with Restor
           case DurationFormat.HH_dot_mm:
           case DurationFormat.frenchCanadian:
           case DurationFormat.H_colon_mm:
-            final _TimePickerDefaults defaultTheme =
-                useMaterial3 ? _TimePickerDefaultsM3(context) : _TimePickerDefaultsM2(context);
+            final _TimePickerDefaults defaultTheme = useMaterial3
+                ? _TimePickerDefaultsM3(context)
+                : _TimePickerDefaultsM2(context);
             timePickerWidth =
                 _kTimePickerInputSize.width - defaultTheme.dayPeriodPortraitSize.width - 12;
         }
@@ -2318,8 +2340,9 @@ class _DurationPickerDialogState extends State<DurationPickerDialog> with Restor
     assert(debugCheckHasMediaQuery(context));
     final ThemeData theme = Theme.of(context);
     final TimePickerThemeData pickerTheme = TimePickerTheme.of(context);
-    final _TimePickerDefaults defaultTheme =
-        theme.useMaterial3 ? _TimePickerDefaultsM3(context) : _TimePickerDefaultsM2(context);
+    final _TimePickerDefaults defaultTheme = theme.useMaterial3
+        ? _TimePickerDefaultsM3(context)
+        : _TimePickerDefaultsM2(context);
     final ShapeBorder shape = pickerTheme.shape ?? defaultTheme.shape;
     final Color entryModeIconColor =
         pickerTheme.entryModeIconColor ?? defaultTheme.entryModeIconColor;
@@ -2396,7 +2419,8 @@ class _DurationPickerDialogState extends State<DurationPickerDialog> with Restor
       backgroundColor: pickerTheme.backgroundColor ?? defaultTheme.backgroundColor,
       insetPadding: EdgeInsets.symmetric(
         horizontal: 16,
-        vertical: (_entryMode.value == DurationPickerEntryMode.input ||
+        vertical:
+            (_entryMode.value == DurationPickerEntryMode.input ||
                 _entryMode.value == DurationPickerEntryMode.inputOnly)
             ? 0
             : 24,
@@ -2754,8 +2778,7 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
     final HourFormat durationHour = hourDurationFormat(of: durationFormat);
     final _HourDialType hourMode = switch (durationHour) {
       HourFormat.HH ||
-      HourFormat.H when theme.useMaterial3 =>
-        _HourDialType.twentyFourHourDoubleRing,
+      HourFormat.H when theme.useMaterial3 => _HourDialType.twentyFourHourDoubleRing,
       HourFormat.HH || HourFormat.H => _HourDialType.twentyFourHour,
       HourFormat.h => throw AssertionError('Duration cannot have an hour format `HourFormat.h`'),
     };
@@ -2765,7 +2788,8 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
     switch (widget.entryMode) {
       case DurationPickerEntryMode.dial:
       case DurationPickerEntryMode.dialOnly:
-        helpText = widget.helpText ??
+        helpText =
+            widget.helpText ??
             (theme.useMaterial3
                 ? localizations.durationPickerDialHelpText
                 : localizations.durationPickerDialHelpText.toUpperCase());
@@ -2846,7 +2870,8 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
         }
       case DurationPickerEntryMode.input:
       case DurationPickerEntryMode.inputOnly:
-        final String helpText = widget.helpText ??
+        final String helpText =
+            widget.helpText ??
             (theme.useMaterial3
                 ? localizations.durationPickerInputHelpText
                 : localizations.durationPickerInputHelpText.toUpperCase());
@@ -3655,11 +3680,9 @@ class _TimePickerDefaultsM3 extends _TimePickerDefaults {
       // This is using the correct text style from Material 3 spec.
       // https://m3.material.io/components/time-pickers/specs#fd0b6939-edab-4058-82e1-93d163945215
       return switch (entryMode) {
-        DurationPickerEntryMode.dial ||
-        DurationPickerEntryMode.dialOnly =>
+        DurationPickerEntryMode.dial || DurationPickerEntryMode.dialOnly =>
           _textTheme.displayLarge!.copyWith(color: _hourMinuteTextColor.resolve(states)),
-        DurationPickerEntryMode.input ||
-        DurationPickerEntryMode.inputOnly =>
+        DurationPickerEntryMode.input || DurationPickerEntryMode.inputOnly =>
           _textTheme.displayMedium!.copyWith(color: _hourMinuteTextColor.resolve(states)),
       };
     });

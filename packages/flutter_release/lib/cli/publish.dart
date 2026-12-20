@@ -113,10 +113,12 @@ abstract class CommonPublishCommand extends Command {
     await publishDistributor.publish();
     if (isDryRun ?? false) {
       stdout.writeln(
-          'Dry run for ${publishDistributor.distributorType.name} was successful!');
+        'Dry run for ${publishDistributor.distributorType.name} was successful!',
+      );
     } else {
       stdout.writeln(
-          'Publishing to ${publishDistributor.distributorType.name} was successful!');
+        'Publishing to ${publishDistributor.distributorType.name} was successful!',
+      );
     }
   }
 }
@@ -176,19 +178,25 @@ class PublishIosAppStoreCommand extends CommonPublishCommand {
       ..addOption(
         argIosContentProviderId,
         mandatory: true,
-        help: 'aka `itc_team_id`, see: '
+        help:
+            'aka `itc_team_id`, see: '
             'https://appstoreconnect.apple.com/WebObjects/iTunesConnect.woa/ra/user/detail',
       )
       ..addOption(argIosTeamId, mandatory: true, help: 'aka `team_id`')
       ..addFlag(argIosTeamEnterprise, help: 'aka `in_house`')
       ..addOption(argIosDistributionPrivateKeyBase64, mandatory: true)
       ..addOption(argIosDistributionCertificateBase64, mandatory: true)
-      ..addOption(argIosUpdateProvisioning,
-          help:
-              'fetch all provisioning profiles and try to match them with the bundle ids')
-      ..addOption(argXcodeScheme,
-          help: 'Scheme in XCode to build the project (useful for flavors). '
-              'By default it will use the "Runner" scheme.');
+      ..addOption(
+        argIosUpdateProvisioning,
+        help:
+            'fetch all provisioning profiles and try to match them with the bundle ids',
+      )
+      ..addOption(
+        argXcodeScheme,
+        help:
+            'Scheme in XCode to build the project (useful for flavors). '
+            'By default it will use the "Runner" scheme.',
+      );
   }
 
   @override
@@ -216,8 +224,9 @@ class PublishIosAppStoreCommand extends CommonPublishCommand {
           results[argIosDistributionPrivateKeyBase64] as String,
       distributionCertificateBase64:
           results[argIosDistributionCertificateBase64] as String,
-      updateProvisioning:
-          bool.parse(results[argIosUpdateProvisioning] ?? 'false'),
+      updateProvisioning: bool.parse(
+        results[argIosUpdateProvisioning] ?? 'false',
+      ),
       xcodeScheme: results[argXcodeScheme] as String?,
     );
   }
@@ -247,7 +256,8 @@ class PublishWindowsMsStoreCommand extends CommonPublishCommand {
       )
       ..addMultiOption(
         argMsStorePackage,
-        help: 'The MSIX packages (e.g. one per architecture) built via '
+        help:
+            'The MSIX packages (e.g. one per architecture) built via '
             '`build msix --store`. Multiple packages are published as bundle. '
             'Takes the packages of the app version in the release folder by default.',
       )
@@ -263,7 +273,8 @@ class PublishWindowsMsStoreCommand extends CommonPublishCommand {
         argReleaseStatus,
         allowed: WindowsReleaseStatus.values.map((s) => s.name),
         defaultsTo: WindowsReleaseStatus.draft.name,
-        help: 'The status of the submission, '
+        help:
+            'The status of the submission, '
             '"${WindowsReleaseStatus.completed.name}" submits it for certification.',
       );
   }
@@ -296,8 +307,9 @@ class PublishWindowsMsStoreCommand extends CommonPublishCommand {
       packageRolloutPercentage: rolloutPercentageStr == null
           ? null
           : double.parse(rolloutPercentageStr),
-      releaseStatus: WindowsReleaseStatus.values
-          .byName(results[argReleaseStatus] as String),
+      releaseStatus: WindowsReleaseStatus.values.byName(
+        results[argReleaseStatus] as String,
+      ),
     );
   }
 }

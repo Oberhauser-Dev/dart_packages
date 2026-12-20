@@ -57,12 +57,15 @@ class IosPrepareCreateCertificateCommand extends Command {
 
     final (p12PrivateKeyBase64, certBase64) = await IosSigningPrepare()
         .createCertificate(
-            isDevelopment: isDevelopmentCertificate, force: true);
+          isDevelopment: isDevelopmentCertificate,
+          force: true,
+        );
 
     print('Example command to set the environment variables:\n');
 
     final certType = isDevelopmentCertificate ? 'DEVELOPMENT' : 'DISTRIBUTION';
-    final exampleCommand = '''
+    final exampleCommand =
+        '''
 export \\
     IOS_${certType}_PRIVATE_KEY=$p12PrivateKeyBase64 \\
     IOS_${certType}_CERT=$certBase64\n

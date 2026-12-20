@@ -29,10 +29,7 @@ class RestorableDuration extends RestorableValue<Duration> {
   @override
   Duration fromPrimitives(Object? data) {
     final timeData = data! as List<Object?>;
-    return Duration(
-      minutes: timeData[0]! as int,
-      hours: timeData[1]! as int,
-    );
+    return Duration(minutes: timeData[0]! as int, hours: timeData[1]! as int);
   }
 
   @override
@@ -60,13 +57,7 @@ extension DurationExtension on Duration {
   int get day => inDays;
 
   /// Returns a new [Duration], which replaces the given remainders of this duration.
-  Duration replacing({
-    int? day,
-    int? hour,
-    int? minute,
-    int? second,
-    int? millisecond,
-  }) {
+  Duration replacing({int? day, int? hour, int? minute, int? second, int? millisecond}) {
     return Duration(
       days: day ?? this.day,
       hours: hour ?? this.hour,

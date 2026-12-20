@@ -89,18 +89,20 @@ class Home extends StatelessWidget {
                   icon: const Icon(Icons.date_range),
                   onPressed: () {
                     showDatePicker(
-                        context: context,
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime(DateTime.now().year + 1));
+                      context: context,
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime(DateTime.now().year + 1),
+                    );
                   },
                 ),
                 IconButton(
                   icon: const Icon(Icons.date_range),
                   onPressed: () {
                     showDateRangePicker(
-                        context: context,
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime(DateTime.now().year + 1));
+                      context: context,
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime(DateTime.now().year + 1),
+                    );
                   },
                 ),
               ],
@@ -141,9 +143,7 @@ class Home extends StatelessWidget {
               },
             ),
             const Divider(),
-            TimePickerDialog(
-              initialTime: TimeOfDay.now(),
-            ),
+            TimePickerDialog(initialTime: TimeOfDay.now()),
             TimePickerDialog(
               initialEntryMode: TimePickerEntryMode.input,
               initialTime: TimeOfDay.now(),

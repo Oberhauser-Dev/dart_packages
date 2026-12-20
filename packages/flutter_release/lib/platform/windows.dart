@@ -58,7 +58,8 @@ class WindowsPlatformBuild extends PlatformBuild {
       BuildType.windows => _buildWindows(arch: cpuArchitecture),
       BuildType.msix => _buildMsix(arch: cpuArchitecture),
       _ => throw UnsupportedError(
-          'BuildType $buildType is not available for Windows!'),
+        'BuildType $buildType is not available for Windows!',
+      ),
     };
   }
 
@@ -73,17 +74,14 @@ class WindowsPlatformBuild extends PlatformBuild {
       arch: arch,
       extension: 'zip',
     );
-    await runProcess(
-      'powershell',
-      [
-        'Compress-Archive',
-        '-Force',
-        '-Path',
-        filePath,
-        '-DestinationPath',
-        artifactPath.replaceAll('/', '\\'),
-      ],
-    );
+    await runProcess('powershell', [
+      'Compress-Archive',
+      '-Force',
+      '-Path',
+      filePath,
+      '-DestinationPath',
+      artifactPath.replaceAll('/', '\\'),
+    ]);
 
     return artifactPath;
   }
@@ -107,7 +105,8 @@ class WindowsPlatformBuild extends PlatformBuild {
     if (isStore) {
       if (certificateFileBase64 != null) {
         _logger.warning(
-            'Ignore certificate, as the Microsoft Store signs the installer.');
+          'Ignore certificate, as the Microsoft Store signs the installer.',
+        );
       }
     } else if (certificateFileBase64 != null) {
       _logger.fine('Prepare signing certificate');
@@ -215,8 +214,9 @@ class WindowsMsStoreDistributor
 
   @override
   Future<void> publish() async {
-    final packages =
-        this.packages.isNotEmpty ? this.packages : await _findPackages();
+    final packages = this.packages.isNotEmpty
+        ? this.packages
+        : await _findPackages();
     for (final package in packages) {
       if (!await File(package).exists()) {
         throw ArgumentError('MSIX package not found: $package');
@@ -224,34 +224,33 @@ class WindowsMsStoreDistributor
     }
     final stage = flutterPublish.stage;
     if (flightId == null && stage != null && stage != PublishStage.production) {
-      _logger.warning('Stage "${stage.name}" is ignored, '
-          'as no flight id is provided. Publish to the public.');
+      _logger.warning(
+        'Stage "${stage.name}" is ignored, '
+        'as no flight id is provided. Publish to the public.',
+      );
     }
 
     try {
       await runProcess('msstore', ['--version'], runInShell: true);
     } catch (_) {
       throw Exception(
-          'The Microsoft Store Developer CLI (msstore) is not installed, '
-          'see https://apps.microsoft.com/detail/9p53pc5s0phj');
+        'The Microsoft Store Developer CLI (msstore) is not installed, '
+        'see https://apps.microsoft.com/detail/9p53pc5s0phj',
+      );
     }
 
     _logger.info('Configure Microsoft Store credentials...');
-    await runProcess(
-      'msstore',
-      [
-        'reconfigure',
-        '--tenantId',
-        tenantId,
-        '--sellerId',
-        sellerId,
-        '--clientId',
-        clientId,
-        '--clientSecret',
-        clientSecret,
-      ],
-      runInShell: true,
-    );
+    await runProcess('msstore', [
+      'reconfigure',
+      '--tenantId',
+      tenantId,
+      '--sellerId',
+      sellerId,
+      '--clientId',
+      clientId,
+      '--clientSecret',
+      clientSecret,
+    ], runInShell: true);
     // Check the credentials and the product id.
     await runProcess('msstore', ['apps', 'get', productId], runInShell: true);
     await _checkArchitectures(packages);
@@ -269,15 +268,18 @@ class WindowsMsStoreDistributor
         packagePath = await _bundle(
           packages: packages,
           bundleDir: bundleDir,
-          outputPath:
-              path.join(path.dirname(packages.first), '$bundleName.msixbundle'),
+          outputPath: path.join(
+            path.dirname(packages.first),
+            '$bundleName.msixbundle',
+          ),
         );
         _logger.info('Bundle artifact path: $packagePath');
       }
 
       if (flutterPublish.isDryRun) {
-        _logger
-            .info('Did NOT publish: Remove `--dry-run` flag for publishing.');
+        _logger.info(
+          'Did NOT publish: Remove `--dry-run` flag for publishing.',
+        );
         return;
       }
 
@@ -304,11 +306,11 @@ class WindowsMsStoreDistributor
 
       if (releaseStatus == WindowsReleaseStatus.completed) {
         _logger.info('Submit for certification...');
-        await runAsyncProcess(
-          'msstore',
-          [..._submissionCommand, 'publish', ..._submissionIds],
-          printCall: true,
-        );
+        await runAsyncProcess('msstore', [
+          ..._submissionCommand,
+          'publish',
+          ..._submissionIds,
+        ], printCall: true);
       }
     } finally {
       await bundleDir?.delete(recursive: true);
@@ -319,16 +321,18 @@ class WindowsMsStoreDistributor
   List<String> get _submissionCommand =>
       flightId == null ? ['submission'] : ['flights', 'submission'];
 
-  List<String> get _submissionIds =>
-      [productId, if (flightId != null) flightId!];
+  List<String> get _submissionIds => [productId, ?flightId];
 
   String get _packagesKey =>
       flightId == null ? 'ApplicationPackages' : 'FlightPackages';
 
   /// Get the pending submission, or the last published one if there is none.
   Future<Map<String, dynamic>> _getSubmission() async {
-    final result = await runProcess(
-        'msstore', [..._submissionCommand, 'get', ..._submissionIds]);
+    final result = await runProcess('msstore', [
+      ..._submissionCommand,
+      'get',
+      ..._submissionIds,
+    ]);
     return jsonDecode(result.stdout as String) as Map<String, dynamic>;
   }
 
@@ -352,8 +356,10 @@ class WindowsMsStoreDistributor
           ? null
           : storeArchNames[CpuArchitecture.values.byName(match.group(1)!)];
       if (storeArchName == null) {
-        _logger.warning('Skip architecture check, '
-            'as the architecture of $package is unknown.');
+        _logger.warning(
+          'Skip architecture check, '
+          'as the architecture of $package is unknown.',
+        );
         return;
       }
       packageArchs.add(storeArchName);
@@ -371,9 +377,11 @@ class WindowsMsStoreDistributor
           .map((a) => a.trim().toLowerCase())
           .where((a) => a.isNotEmpty);
       if (archs.isEmpty || archs.any((a) => !storeArchNames.containsValue(a))) {
-        _logger.warning('Skip architecture check, as the architecture '
-            '"${storePackage['Architecture']}" of ${storePackage['FileName']} '
-            'in the Store is unknown.');
+        _logger.warning(
+          'Skip architecture check, as the architecture '
+          '"${storePackage['Architecture']}" of ${storePackage['FileName']} '
+          'in the Store is unknown.',
+        );
         return;
       }
       storeArchs.addAll(archs);
@@ -381,9 +389,11 @@ class WindowsMsStoreDistributor
 
     final missingArchs = storeArchs.difference(packageArchs);
     if (missingArchs.isNotEmpty) {
-      throw ArgumentError('The Store contains packages for the architectures '
-          '${missingArchs.join(', ')}, which are missing in the packages. '
-          'Add their packages, or remove the architectures in Partner Center first.');
+      throw ArgumentError(
+        'The Store contains packages for the architectures '
+        '${missingArchs.join(', ')}, which are missing in the packages. '
+        'Add their packages, or remove the architectures in Partner Center first.',
+      );
     }
   }
 
@@ -393,14 +403,15 @@ class WindowsMsStoreDistributor
   /// so packages of other architectures or a previous `.msix` (if a bundle is uploaded) would remain.
   Future<void> _removePreviousPackages(String packageName) async {
     final submission = await _getSubmission();
-    final storePackages =
-        (submission[_packagesKey] as List? ?? []).cast<Map<String, dynamic>>();
+    final storePackages = (submission[_packagesKey] as List? ?? [])
+        .cast<Map<String, dynamic>>();
     if (!storePackages.any((p) => p['FileName'] == packageName)) {
       throw Exception('Uploaded package $packageName not found in the draft.');
     }
 
     final previousPackages = storePackages.where(
-        (p) => p['FileName'] != packageName && p['FileStatus'] == 'Uploaded');
+      (p) => p['FileName'] != packageName && p['FileStatus'] == 'Uploaded',
+    );
     if (previousPackages.isEmpty) return;
     for (final previousPackage in previousPackages) {
       _logger.info('Remove previous package ${previousPackage['FileName']}');
@@ -430,8 +441,10 @@ class WindowsMsStoreDistributor
     final flutterBuild = platformBuild.flutterBuild;
     final releaseDir = Directory(flutterBuild.releaseFolder);
     final archNames = CpuArchitecture.values.map((a) => a.name).join('|');
-    final packageRegex = RegExp('^${RegExp.escape(flutterBuild.appName)}-(.+)'
-        '-windows-store-($archNames)\\.msix\$');
+    final packageRegex = RegExp(
+      '^${RegExp.escape(flutterBuild.appName)}-(.+)'
+      '-windows-store-($archNames)\\.msix\$',
+    );
 
     final packages = <String>[];
     final otherVersions = <String>{};
@@ -449,10 +462,11 @@ class WindowsMsStoreDistributor
     }
     if (packages.isEmpty) {
       throw ArgumentError(
-          'No MSIX package of version ${flutterBuild.appVersion} found in '
-          '${flutterBuild.releaseFolder}, build it via `build msix --store`'
-          '${otherVersions.isEmpty ? '' : ' or set the version via '
-              '`--app-version` (found: ${otherVersions.join(', ')})'}.');
+        'No MSIX package of version ${flutterBuild.appVersion} found in '
+        '${flutterBuild.releaseFolder}, build it via `build msix --store`'
+        '${otherVersions.isEmpty ? '' : ' or set the version via '
+                  '`--app-version` (found: ${otherVersions.join(', ')})'}.',
+      );
     }
     packages.sort();
     _logger.info('Found packages: ${packages.join(', ')}');
@@ -466,31 +480,29 @@ class WindowsMsStoreDistributor
     required String outputPath,
   }) async {
     for (final package in packages) {
-      await File(package)
-          .copy(path.join(bundleDir.path, path.basename(package)));
+      await File(
+        package,
+      ).copy(path.join(bundleDir.path, path.basename(package)));
     }
 
     // The msix package ships the MSIX Toolkit.
     final makeAppxUri = await Isolate.resolvePackageUri(
-        Uri.parse('package:msix/assets/MSIX-Toolkit/Redist.x64/MakeAppx.exe'));
+      Uri.parse('package:msix/assets/MSIX-Toolkit/Redist.x64/MakeAppx.exe'),
+    );
     if (makeAppxUri == null) throw Exception('MakeAppx.exe not found.');
 
     // Use the app version as bundle version.
     final version = platformBuild.flutterBuild.buildVersion;
-    await runProcess(
-      makeAppxUri.toFilePath(),
-      [
-        'bundle',
-        '/d',
-        bundleDir.path,
-        '/p',
-        path.absolute(outputPath),
-        '/bv',
-        '${version.major}.${version.minor}.${version.patch}.0',
-        '/o',
-      ],
-      printCall: true,
-    );
+    await runProcess(makeAppxUri.toFilePath(), [
+      'bundle',
+      '/d',
+      bundleDir.path,
+      '/p',
+      path.absolute(outputPath),
+      '/bv',
+      '${version.major}.${version.minor}.${version.patch}.0',
+      '/o',
+    ], printCall: true);
     return outputPath;
   }
 }

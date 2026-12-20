@@ -5,8 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'localizations.dart';
 
 /// The languages, which are supported by [GlobalMaterialDurationPickerLocalizations].
-final Set<String> kMaterialDurationPickerSupportedLanguages =
-    HashSet<String>.from(const <String>['en', 'de']);
+final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.from(const <String>[
+  'en',
+  'de',
+]);
 
 /// Implementation of localized strings for the duration picker using the
 /// translations of [kMaterialDurationPickerSupportedLanguages].
