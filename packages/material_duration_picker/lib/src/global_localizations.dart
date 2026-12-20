@@ -16,6 +16,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'bg',
   'bn',
   'bo',
+  'bs',
   'de',
 ]);
 
@@ -55,6 +56,7 @@ class _MaterialLocalizationsDelegate
         'bg' => MaterialDurationPickerLocalizationBg(),
         'bn' => MaterialDurationPickerLocalizationBn(),
         'bo' => MaterialDurationPickerLocalizationBo(),
+        'bs' => MaterialDurationPickerLocalizationBs(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -206,6 +208,21 @@ class MaterialDurationPickerLocalizationBo extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'སྐར་ཆ་འདེམས་པ།';
+}
+
+/// The Bosnian localization of the duration picker.
+class MaterialDurationPickerLocalizationBs extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Odaberite trajanje';
+
+  @override
+  String get durationPickerInputHelpText => 'Unesite trajanje';
+
+  @override
+  String get timePickerSecondLabel => 'Sekunda';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Odaberite sekunde';
 }
 
 /// The German localization of the duration picker.
