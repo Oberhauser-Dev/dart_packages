@@ -50,6 +50,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ko',
   'ky',
   'lo',
+  'lt',
   'tl',
 ]);
 
@@ -123,6 +124,7 @@ class _MaterialLocalizationsDelegate
         'ko' => MaterialDurationPickerLocalizationKo(),
         'ky' => MaterialDurationPickerLocalizationKy(),
         'lo' => MaterialDurationPickerLocalizationLo(),
+        'lt' => MaterialDurationPickerLocalizationLt(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -768,4 +770,19 @@ class MaterialDurationPickerLocalizationLo extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'ເລືອກວິນາທີ';
+}
+
+/// The Lithuanian localization of the duration picker.
+class MaterialDurationPickerLocalizationLt extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Pasirinkite trukmę';
+
+  @override
+  String get durationPickerInputHelpText => 'Įveskite trukmę';
+
+  @override
+  String get timePickerSecondLabel => 'Sekundės';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Pasirinkite sekundes';
 }
