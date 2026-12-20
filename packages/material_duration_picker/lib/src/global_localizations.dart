@@ -38,6 +38,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'hi',
   'hr',
   'hu',
+  'hy',
   'tl',
 ]);
 
@@ -99,6 +100,7 @@ class _MaterialLocalizationsDelegate
         'hi' => MaterialDurationPickerLocalizationHi(),
         'hr' => MaterialDurationPickerLocalizationHr(),
         'hu' => MaterialDurationPickerLocalizationHu(),
+        'hy' => MaterialDurationPickerLocalizationHy(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -564,4 +566,19 @@ class MaterialDurationPickerLocalizationHu extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Másodperc kiválasztása';
+}
+
+/// The Armenian localization of the duration picker.
+class MaterialDurationPickerLocalizationHy extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Ընտրեք տևողությունը';
+
+  @override
+  String get durationPickerInputHelpText => 'Մուտքագրեք տևողությունը';
+
+  @override
+  String get timePickerSecondLabel => 'Վայրկյան';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Ընտրեք վայրկյանները';
 }
