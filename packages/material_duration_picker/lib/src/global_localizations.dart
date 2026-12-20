@@ -35,6 +35,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'gsw',
   'gu',
   'he',
+  'hi',
   'tl',
 ]);
 
@@ -93,6 +94,7 @@ class _MaterialLocalizationsDelegate
         'gsw' => MaterialDurationPickerLocalizationDe(),
         'gu' => MaterialDurationPickerLocalizationGu(),
         'he' => MaterialDurationPickerLocalizationHe(),
+        'hi' => MaterialDurationPickerLocalizationHi(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -513,4 +515,19 @@ class MaterialDurationPickerLocalizationHe extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'בחירת שניות';
+}
+
+/// The Hindi localization of the duration picker.
+class MaterialDurationPickerLocalizationHi extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'अवधि चुनें';
+
+  @override
+  String get durationPickerInputHelpText => 'अवधि डालें';
+
+  @override
+  String get timePickerSecondLabel => 'सेकंड';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'सेकंड चुनें';
 }
