@@ -2110,10 +2110,10 @@ class DurationPickerDialog extends StatefulWidget {
   /// Callback called when the selected entry mode is changed.
   final DurationEntryModeChangeCallback? onEntryModeChanged;
 
-  /// {@macro flutter.material.time_picker.switchToInputEntryModeIcon}
+  /// {@macro material_duration_picker.duration_picker.switchToInputEntryModeIcon}
   final Icon? switchToInputEntryModeIcon;
 
-  /// {@macro flutter.material.time_picker.switchToTimerEntryModeIcon}
+  /// {@macro material_duration_picker.duration_picker.switchToTimerEntryModeIcon}
   final Icon? switchToTimerEntryModeIcon;
 
   /// If true and entry mode is [DurationPickerEntryMode.input], the hour,
@@ -2576,10 +2576,10 @@ class _TimePicker extends StatefulWidget {
   /// Callback called when the selected entry mode is changed.
   final DurationEntryModeChangeCallback? onEntryModeChanged;
 
-  /// {@macro flutter.material.time_picker.switchToInputEntryModeIcon}
+  /// {@macro material_duration_picker.duration_picker.switchToInputEntryModeIcon}
   final Icon? switchToInputEntryModeIcon;
 
-  /// {@macro flutter.material.time_picker.switchToTimerEntryModeIcon}
+  /// {@macro material_duration_picker.duration_picker.switchToTimerEntryModeIcon}
   final Icon? switchToTimerEntryModeIcon;
 
   /// If true, input fields start empty in input mode.
@@ -2896,15 +2896,18 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
 /// The returned Future resolves to the time selected by the user when the user
 /// closes the dialog. If the user cancels the dialog, null is returned.
 ///
-/// {@tool snippet} Show a dialog with [initialDuration] equal to the current time.
+/// <callout-box>
+///
+/// Show a dialog with [initialDuration] equal to 30 minutes.
 ///
 /// ```dart
 /// Future<Duration?> selectedDuration = showDurationPicker(
-///   initialDuration: Duration.now(),
+///   initialDuration: const Duration(minutes: 30),
 ///   context: context,
 /// );
 /// ```
-/// {@end-tool}
+///
+/// </callout-box>
 ///
 /// The [context], [barrierDismissible], [barrierColor], [barrierLabel],
 /// [useRootNavigator] and [routeSettings] arguments are passed to [showDialog],
@@ -2928,7 +2931,7 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
 /// parameter to override the default and force the dialog to appear in either
 /// portrait or landscape mode.
 ///
-/// {@template flutter.material.time_picker.switchToInputEntryModeIcon}
+/// {@template material_duration_picker.duration_picker.switchToInputEntryModeIcon}
 /// The optional [switchToInputEntryModeIcon] argument can be used to customize
 /// the input method icon that is shown when the [TimePickerEntryMode]
 /// is [TimePickerEntryMode.dial].
@@ -2936,7 +2939,7 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
 /// Defaults to an [Icon] widget with [Icons.keyboard_outlined] as icon.
 /// {@endtemplate}
 ///
-/// {@template flutter.material.time_picker.switchToTimerEntryModeIcon}
+/// {@template material_duration_picker.duration_picker.switchToTimerEntryModeIcon}
 /// The optional [switchToTimerEntryModeIcon] argument can be used to customize
 /// the input method icon that is shown when the [TimePickerEntryMode]
 /// is [TimePickerEntryMode.input].
@@ -2950,13 +2953,15 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
 /// [ColorScheme]. The time picker can be further customized by providing a
 /// [TimePickerThemeData] to the overall theme.
 ///
-/// {@tool snippet} Show a dialog with the text direction overridden to be
+/// <callout-box>
+///
+/// Show a dialog with the text direction overridden to be
 /// [TextDirection.rtl].
 ///
 /// ```dart
 /// Future<Duration?> selectedDurationRTL = showDurationPicker(
 ///   context: context,
-///   initialDuration: Duration.now(),
+///   initialDuration: const Duration(minutes: 30),
 ///   builder: (BuildContext context, Widget? child) {
 ///     return Directionality(
 ///       textDirection: TextDirection.rtl,
@@ -2965,31 +2970,17 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
 ///   },
 /// );
 /// ```
-/// {@end-tool}
 ///
-/// {@tool snippet} Show a dialog with time unconditionally displayed in 24 hour
-/// format.
+/// </callout-box>
 ///
-/// ```dart
-/// Future<Duration?> selectedDuration24Hour = showDurationPicker(
-///   context: context,
-///   initialDuration: const Duration(hours: 10, minutes: 47),
-///   builder: (BuildContext context, Widget? child) {
-///     return MediaQuery(
-///       data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-///       child: child!,
-///     );
-///   },
-/// );
-/// ```
-/// {@end-tool}
+/// <callout-box>
 ///
-/// {@tool dartpad}
-/// This example illustrates how to open a time picker, and allows exploring
-/// some of the variations in the types of time pickers that may be shown.
+/// This example illustrates how to open a duration picker, and allows exploring
+/// some of the variations in the types of duration pickers that may be shown.
 ///
-/// ** See code in examples/api/lib/material/time_picker/show_time_picker.0.dart **
-/// {@end-tool}
+/// {@example /example/lib/main.dart}
+///
+/// </callout-box>
 ///
 /// See also:
 ///
