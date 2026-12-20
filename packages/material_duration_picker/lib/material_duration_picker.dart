@@ -1735,10 +1735,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                           ],
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: _TimeSelectorSeparator(durationFormat: durationFormat),
-                      ),
+                      _TimeSelectorSeparator(durationFormat: durationFormat),
                     ],
                     Expanded(
                       child: Column(
