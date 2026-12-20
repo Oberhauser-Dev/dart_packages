@@ -73,6 +73,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'sk',
   'sl',
   'sq',
+  'sr',
   'tl',
 ]);
 
@@ -169,6 +170,8 @@ class _MaterialLocalizationsDelegate
         'sk' => MaterialDurationPickerLocalizationSk(),
         'sl' => MaterialDurationPickerLocalizationSl(),
         'sq' => MaterialDurationPickerLocalizationSq(),
+        'sr' when locale.scriptCode == 'Latn' => MaterialDurationPickerLocalizationSrLatn(),
+        'sr' => MaterialDurationPickerLocalizationSr(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1159,4 +1162,34 @@ class MaterialDurationPickerLocalizationSq extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Zgjidh sekondat';
+}
+
+/// The Serbian localization of the duration picker.
+class MaterialDurationPickerLocalizationSr extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Изаберите трајање';
+
+  @override
+  String get durationPickerInputHelpText => 'Унесите трајање';
+
+  @override
+  String get timePickerSecondLabel => 'Секунд';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Изаберите секунде';
+}
+
+/// The Serbian (Latin script) localization of the duration picker.
+class MaterialDurationPickerLocalizationSrLatn extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Izaberite trajanje';
+
+  @override
+  String get durationPickerInputHelpText => 'Unesite trajanje';
+
+  @override
+  String get timePickerSecondLabel => 'Sekund';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Izaberite sekunde';
 }
