@@ -14,6 +14,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'az',
   'be',
   'bg',
+  'bn',
   'de',
 ]);
 
@@ -51,6 +52,7 @@ class _MaterialLocalizationsDelegate
         'az' => MaterialDurationPickerLocalizationAz(),
         'be' => MaterialDurationPickerLocalizationBe(),
         'bg' => MaterialDurationPickerLocalizationBg(),
+        'bn' => MaterialDurationPickerLocalizationBn(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -172,6 +174,21 @@ class MaterialDurationPickerLocalizationBg extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Избиране на секунди';
+}
+
+/// The Bengali localization of the duration picker.
+class MaterialDurationPickerLocalizationBn extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'সময়কাল বেছে নিন';
+
+  @override
+  String get durationPickerInputHelpText => 'সময়কাল লিখুন';
+
+  @override
+  String get timePickerSecondLabel => 'সেকেন্ড';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'সেকেন্ড বেছে নিন';
 }
 
 /// The German localization of the duration picker.
