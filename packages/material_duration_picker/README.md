@@ -19,7 +19,7 @@ Therefore, your app has to use `material_ui` as well, see
 
 ## Usage
 
-Add the global localization delegate (not all languages are supported yet, english is used as fallback):
+Add the global localization delegate (all languages supported by Flutter are translated, English is used as fallback otherwise):
 
 ```dart
 import 'package:material_duration_picker/material_duration_picker.dart';
