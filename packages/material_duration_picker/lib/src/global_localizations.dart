@@ -40,6 +40,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'hu',
   'hy',
   'id',
+  'is',
   'tl',
 ]);
 
@@ -103,6 +104,7 @@ class _MaterialLocalizationsDelegate
         'hu' => MaterialDurationPickerLocalizationHu(),
         'hy' => MaterialDurationPickerLocalizationHy(),
         'id' => MaterialDurationPickerLocalizationId(),
+        'is' => MaterialDurationPickerLocalizationIs(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -598,4 +600,19 @@ class MaterialDurationPickerLocalizationId extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Pilih detik';
+}
+
+/// The Icelandic localization of the duration picker.
+class MaterialDurationPickerLocalizationIs extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Velja tímalengd';
+
+  @override
+  String get durationPickerInputHelpText => 'Færa inn tímalengd';
+
+  @override
+  String get timePickerSecondLabel => 'Sekúnda';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Velja sekúndur';
 }
