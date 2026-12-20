@@ -15,6 +15,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'be',
   'bg',
   'bn',
+  'bo',
   'de',
 ]);
 
@@ -53,6 +54,7 @@ class _MaterialLocalizationsDelegate
         'be' => MaterialDurationPickerLocalizationBe(),
         'bg' => MaterialDurationPickerLocalizationBg(),
         'bn' => MaterialDurationPickerLocalizationBn(),
+        'bo' => MaterialDurationPickerLocalizationBo(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -189,6 +191,21 @@ class MaterialDurationPickerLocalizationBn extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'সেকেন্ড বেছে নিন';
+}
+
+/// The Tibetan localization of the duration picker.
+class MaterialDurationPickerLocalizationBo extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'དུས་ཡུན་འདེམས་པ།';
+
+  @override
+  String get durationPickerInputHelpText => 'དུས་ཡུན་ནང་འཇུག';
+
+  @override
+  String get timePickerSecondLabel => 'སྐར་ཆ།';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'སྐར་ཆ་འདེམས་པ།';
 }
 
 /// The German localization of the duration picker.
