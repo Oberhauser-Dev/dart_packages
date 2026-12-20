@@ -58,6 +58,8 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'mr',
   'ms',
   'my',
+  'nb',
+  'no',
   'tl',
 ]);
 
@@ -139,6 +141,7 @@ class _MaterialLocalizationsDelegate
         'mr' => MaterialDurationPickerLocalizationMr(),
         'ms' => MaterialDurationPickerLocalizationMs(),
         'my' => MaterialDurationPickerLocalizationMy(),
+        'nb' || 'no' => MaterialDurationPickerLocalizationNb(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -904,4 +907,19 @@ class MaterialDurationPickerLocalizationMy extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'စက္ကန့်ကို ရွေးပါ';
+}
+
+/// The Norwegian Bokmål localization of the duration picker.
+class MaterialDurationPickerLocalizationNb extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Velg varighet';
+
+  @override
+  String get durationPickerInputHelpText => 'Angi en varighet';
+
+  @override
+  String get timePickerSecondLabel => 'Sekund';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Angi sekunder';
 }
