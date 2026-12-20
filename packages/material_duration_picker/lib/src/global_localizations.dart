@@ -54,6 +54,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'lv',
   'mk',
   'ml',
+  'mn',
   'tl',
 ]);
 
@@ -131,6 +132,7 @@ class _MaterialLocalizationsDelegate
         'lv' => MaterialDurationPickerLocalizationLv(),
         'mk' => MaterialDurationPickerLocalizationMk(),
         'ml' => MaterialDurationPickerLocalizationMl(),
+        'mn' => MaterialDurationPickerLocalizationMn(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -836,4 +838,19 @@ class MaterialDurationPickerLocalizationMl extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'സെക്കൻഡ് തിരഞ്ഞെടുക്കുക';
+}
+
+/// The Mongolian localization of the duration picker.
+class MaterialDurationPickerLocalizationMn extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Үргэлжлэх хугацаа сонгох';
+
+  @override
+  String get durationPickerInputHelpText => 'Үргэлжлэх хугацаа оруулах';
+
+  @override
+  String get timePickerSecondLabel => 'Секунд';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Секунд сонгоно уу';
 }
