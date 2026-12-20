@@ -77,6 +77,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'sv',
   'sw',
   'ta',
+  'te',
   'tl',
 ]);
 
@@ -178,6 +179,7 @@ class _MaterialLocalizationsDelegate
         'sv' => MaterialDurationPickerLocalizationSv(),
         'sw' => MaterialDurationPickerLocalizationSw(),
         'ta' => MaterialDurationPickerLocalizationTa(),
+        'te' => MaterialDurationPickerLocalizationTe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1243,4 +1245,19 @@ class MaterialDurationPickerLocalizationTa extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'வினாடிகளைத் தேர்ந்தெடுக்கவும்';
+}
+
+/// The Telugu localization of the duration picker.
+class MaterialDurationPickerLocalizationTe extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'వ్యవధిని ఎంచుకోండి';
+
+  @override
+  String get durationPickerInputHelpText => 'వ్యవధిని ఎంటర్ చేయండి';
+
+  @override
+  String get timePickerSecondLabel => 'సెకను';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'సెకన్లను ఎంచుకోండి';
 }
