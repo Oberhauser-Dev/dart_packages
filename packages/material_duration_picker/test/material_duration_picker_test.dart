@@ -222,4 +222,48 @@ void main() {
 
     expect(result, const Duration(hours: 2, minutes: 45, seconds: 7));
   });
+
+  for (final invalidField in <int>[0, 1, 2]) {
+    testWidgets('shows error for invalid input of field $invalidField', (
+      WidgetTester tester,
+    ) async {
+      Duration? result;
+      var closed = false;
+      await tester.pumpWidget(
+        _buildApp(
+          home: Builder(
+            builder: (BuildContext context) {
+              return TextButton(
+                onPressed: () async {
+                  result = await showDurationPicker(
+                    context: context,
+                    initialDuration: _initialDuration,
+                    initialEntryMode: DurationPickerEntryMode.input,
+                  );
+                  closed = true;
+                },
+                child: const Text('Open'),
+              );
+            },
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).at(invalidField), '75');
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      expect(closed, isFalse);
+      expect(find.text('Enter a valid time'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField).at(invalidField), '04');
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      expect(closed, isTrue);
+      expect(result, isNotNull);
+    });
+  }
 }

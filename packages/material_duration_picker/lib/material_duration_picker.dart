@@ -1710,7 +1710,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
   String? _validateSecond(String? value) {
     final int? newSecond = _parseSecond(value);
     setState(() {
-      minuteHasError.value = newSecond == null;
+      secondHasError.value = newSecond == null;
     });
     // This is used as the validator for the [TextFormField].
     // Returning an empty string allows the field to go into an error state.
@@ -1880,7 +1880,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
               ),
             ],
           ),
-          if (hourHasError.value || minuteHasError.value)
+          if (hourHasError.value || minuteHasError.value || secondHasError.value)
             Text(
               widget.errorInvalidText ?? MaterialLocalizations.of(context).invalidTimeLabel,
               style: theme.textTheme.bodyMedium!.copyWith(color: theme.colorScheme.error),
