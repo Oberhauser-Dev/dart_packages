@@ -72,6 +72,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'si',
   'sk',
   'sl',
+  'sq',
   'tl',
 ]);
 
@@ -167,6 +168,7 @@ class _MaterialLocalizationsDelegate
         'si' => MaterialDurationPickerLocalizationSi(),
         'sk' => MaterialDurationPickerLocalizationSk(),
         'sl' => MaterialDurationPickerLocalizationSl(),
+        'sq' => MaterialDurationPickerLocalizationSq(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1142,4 +1144,19 @@ class MaterialDurationPickerLocalizationSl extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Izberite sekunde';
+}
+
+/// The Albanian localization of the duration picker.
+class MaterialDurationPickerLocalizationSq extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Zgjidh kohëzgjatjen';
+
+  @override
+  String get durationPickerInputHelpText => 'Fut kohëzgjatjen';
+
+  @override
+  String get timePickerSecondLabel => 'Sekonda';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Zgjidh sekondat';
 }
