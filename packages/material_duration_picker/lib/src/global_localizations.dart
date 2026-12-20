@@ -66,6 +66,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'pa',
   'pl',
   'ps',
+  'pt',
   'tl',
 ]);
 
@@ -154,6 +155,8 @@ class _MaterialLocalizationsDelegate
         'pa' => MaterialDurationPickerLocalizationPa(),
         'pl' => MaterialDurationPickerLocalizationPl(),
         'ps' => MaterialDurationPickerLocalizationPs(),
+        'pt' when locale.countryCode == 'PT' => MaterialDurationPickerLocalizationPtPt(),
+        'pt' => MaterialDurationPickerLocalizationPt(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1024,4 +1027,34 @@ class MaterialDurationPickerLocalizationPs extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'ثانیې وټاکئ';
+}
+
+/// The Portuguese localization of the duration picker.
+class MaterialDurationPickerLocalizationPt extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Selecione a duração';
+
+  @override
+  String get durationPickerInputHelpText => 'Insira a duração';
+
+  @override
+  String get timePickerSecondLabel => 'Segundo';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Selecione os segundos';
+}
+
+/// The European Portuguese localization of the duration picker.
+class MaterialDurationPickerLocalizationPtPt extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Selecionar duração';
+
+  @override
+  String get durationPickerInputHelpText => 'Introduzir duração';
+
+  @override
+  String get timePickerSecondLabel => 'Segundo';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Selecionar segundos';
 }
