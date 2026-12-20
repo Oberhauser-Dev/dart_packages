@@ -41,6 +41,7 @@ class RestorableDuration extends RestorableValue<Duration> {
 
 /// Frequently used operations for Duration.
 extension DurationExtension on Duration {
+  /// The number of hours in one day period (am or pm).
   static const int hoursPerPeriod = 12;
 
   /// Extract the millisecond remainder.
@@ -58,6 +59,7 @@ extension DurationExtension on Duration {
   /// Extract the day remainder.
   int get day => inDays;
 
+  /// Returns a new [Duration], which replaces the given remainders of this duration.
   Duration replacing({
     int? day,
     int? hour,

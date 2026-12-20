@@ -82,8 +82,10 @@ enum DurationPickerMode {
   /// Mode that shows the timer duration in hour, minute, and second.
   hms;
 
+  /// Whether the mode includes hours.
   bool get hasHours => this == DurationPickerMode.hm || this == DurationPickerMode.hms;
 
+  /// Whether the mode includes seconds.
   bool get hasSeconds => this == DurationPickerMode.ms || this == DurationPickerMode.hms;
 }
 
