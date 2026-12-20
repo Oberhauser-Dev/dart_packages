@@ -57,6 +57,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'mn',
   'mr',
   'ms',
+  'my',
   'tl',
 ]);
 
@@ -137,6 +138,7 @@ class _MaterialLocalizationsDelegate
         'mn' => MaterialDurationPickerLocalizationMn(),
         'mr' => MaterialDurationPickerLocalizationMr(),
         'ms' => MaterialDurationPickerLocalizationMs(),
+        'my' => MaterialDurationPickerLocalizationMy(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -887,4 +889,19 @@ class MaterialDurationPickerLocalizationMs extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Pilih saat';
+}
+
+/// The Burmese localization of the duration picker.
+class MaterialDurationPickerLocalizationMy extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'ကြာချိန်ရွေးရန်';
+
+  @override
+  String get durationPickerInputHelpText => 'ကြာချိန်ထည့်ရန်';
+
+  @override
+  String get timePickerSecondLabel => 'စက္ကန့်';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'စက္ကန့်ကို ရွေးပါ';
 }
