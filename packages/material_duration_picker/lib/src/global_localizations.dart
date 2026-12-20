@@ -30,6 +30,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'fi',
   'fil',
   'fr',
+  'ga',
   'tl',
 ]);
 
@@ -83,6 +84,7 @@ class _MaterialLocalizationsDelegate
         'fi' => MaterialDurationPickerLocalizationFi(),
         'fil' || 'tl' => MaterialDurationPickerLocalizationFil(),
         'fr' => MaterialDurationPickerLocalizationFr(),
+        'ga' => MaterialDurationPickerLocalizationGa(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -443,4 +445,19 @@ class MaterialDurationPickerLocalizationFr extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Sélectionner des secondes';
+}
+
+/// The Irish localization of the duration picker.
+class MaterialDurationPickerLocalizationGa extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Roghnaigh fad';
+
+  @override
+  String get durationPickerInputHelpText => 'Cuir isteach fad';
+
+  @override
+  String get timePickerSecondLabel => 'Soicind';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Roghnaigh soicindí';
 }
