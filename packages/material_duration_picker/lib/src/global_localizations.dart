@@ -45,6 +45,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ja',
   'ka',
   'kk',
+  'km',
   'tl',
 ]);
 
@@ -113,6 +114,7 @@ class _MaterialLocalizationsDelegate
         'ja' => MaterialDurationPickerLocalizationJa(),
         'ka' => MaterialDurationPickerLocalizationKa(),
         'kk' => MaterialDurationPickerLocalizationKk(),
+        'km' => MaterialDurationPickerLocalizationKm(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -683,4 +685,19 @@ class MaterialDurationPickerLocalizationKk extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Секундтарды таңдаңыз';
+}
+
+/// The Khmer localization of the duration picker.
+class MaterialDurationPickerLocalizationKm extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'ជ្រើសរើសរយៈពេល';
+
+  @override
+  String get durationPickerInputHelpText => 'បញ្ចូលរយៈពេល';
+
+  @override
+  String get timePickerSecondLabel => 'វិនាទី';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'ជ្រើសរើសវិនាទី';
 }
