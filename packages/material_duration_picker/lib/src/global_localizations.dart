@@ -51,6 +51,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ky',
   'lo',
   'lt',
+  'lv',
   'tl',
 ]);
 
@@ -125,6 +126,7 @@ class _MaterialLocalizationsDelegate
         'ky' => MaterialDurationPickerLocalizationKy(),
         'lo' => MaterialDurationPickerLocalizationLo(),
         'lt' => MaterialDurationPickerLocalizationLt(),
+        'lv' => MaterialDurationPickerLocalizationLv(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -785,4 +787,19 @@ class MaterialDurationPickerLocalizationLt extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Pasirinkite sekundes';
+}
+
+/// The Latvian localization of the duration picker.
+class MaterialDurationPickerLocalizationLv extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Atlasiet ilgumu';
+
+  @override
+  String get durationPickerInputHelpText => 'Ievadiet ilgumu';
+
+  @override
+  String get timePickerSecondLabel => 'Sekunde';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Atlasiet sekundes';
 }
