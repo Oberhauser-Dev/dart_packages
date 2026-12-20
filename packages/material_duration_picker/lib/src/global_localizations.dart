@@ -25,6 +25,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'el',
   'es',
   'et',
+  'eu',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -72,6 +73,7 @@ class _MaterialLocalizationsDelegate
         'el' => MaterialDurationPickerLocalizationEl(),
         'es' => MaterialDurationPickerLocalizationEs(),
         'et' => MaterialDurationPickerLocalizationEt(),
+        'eu' => MaterialDurationPickerLocalizationEu(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -357,4 +359,19 @@ class MaterialDurationPickerLocalizationEt extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Sekundite valimine';
+}
+
+/// The Basque localization of the duration picker.
+class MaterialDurationPickerLocalizationEu extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Hautatu iraupena';
+
+  @override
+  String get durationPickerInputHelpText => 'Idatzi iraupena';
+
+  @override
+  String get timePickerSecondLabel => 'Segundoa';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Hautatu segundoak';
 }
