@@ -489,17 +489,11 @@ class _TimeSelectorSeparator extends StatelessWidget {
 
   final DurationFormat durationFormat;
 
-  String _timeSelectorSeparatorValue(DurationFormat durationFormat) {
-    switch (durationFormat) {
-      case DurationFormat.H_colon_mm:
-      case DurationFormat.HH_colon_mm:
-        return ':';
-      case DurationFormat.HH_dot_mm:
-        return '.';
-      case DurationFormat.frenchCanadian:
-        return 'h';
-    }
-  }
+  String _timeSelectorSeparatorValue(DurationFormat durationFormat) => switch (durationFormat) {
+        DurationFormat.H_colon_mm || DurationFormat.HH_colon_mm => ':',
+        DurationFormat.HH_dot_mm => '.',
+        DurationFormat.frenchCanadian => 'h',
+      };
 
   @override
   Widget build(BuildContext context) {
