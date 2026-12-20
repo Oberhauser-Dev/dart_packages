@@ -1454,6 +1454,7 @@ class _TimePickerInput extends StatefulWidget {
     required this.autofocusMinute,
     required this.autofocusSecond,
     required this.durationPickerMode,
+    required this.emptyInitialTime,
     this.restorationId,
   });
 
@@ -1490,6 +1491,13 @@ class _TimePickerInput extends StatefulWidget {
   /// The state of this widget is persisted in a [RestorationBucket] claimed
   /// from the surrounding [RestorationScope] using the provided restoration ID.
   final String? restorationId;
+
+  /// If true and [DurationPickerEntryMode.input] is used, hour, minute and
+  /// second fields start empty instead of using [initialSelectedDuration].
+  ///
+  /// Useful when users prefer manual input without clearing pre-filled values.
+  /// Ignored in dial mode.
+  final bool emptyInitialTime;
 
   @override
   _TimePickerInputState createState() => _TimePickerInputState();
@@ -1709,6 +1717,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                                 semanticHintText: widget.hourLabelText ??
                                     MaterialLocalizations.of(context).timePickerHourLabel,
                                 durationMode: _DurationMode.hour,
+                                emptyInitialTime: widget.emptyInitialTime,
                               ),
                             ),
                             if (!hourHasError.value &&
@@ -1748,6 +1757,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                               semanticHintText: widget.minuteLabelText ??
                                   MaterialLocalizations.of(context).timePickerMinuteLabel,
                               durationMode: _DurationMode.minute,
+                              emptyInitialTime: widget.emptyInitialTime,
                               onChanged: _handleMinuteChanged,
                             ),
                           ),
@@ -1784,6 +1794,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
                                     MaterialDurationPickerLocalizations.of(context)
                                         .timePickerSecondLabel,
                                 durationMode: _DurationMode.second,
+                                emptyInitialTime: widget.emptyInitialTime,
                               ),
                             ),
                             if (!hourHasError.value &&
@@ -1832,6 +1843,7 @@ class _DurationTextField extends StatefulWidget {
     required this.validator,
     required this.onSavedSubmitted,
     this.restorationId,
+    required this.emptyInitialTime,
     this.onChanged,
   });
 
@@ -1845,6 +1857,7 @@ class _DurationTextField extends StatefulWidget {
   final ValueChanged<String?> onSavedSubmitted;
   final ValueChanged<String>? onChanged;
   final String? restorationId;
+  final bool emptyInitialTime;
 
   @override
   _DurationTextFieldState createState() => _DurationTextFieldState();
@@ -1877,9 +1890,12 @@ class _DurationTextFieldState extends State<_DurationTextField> with Restoration
     super.didChangeDependencies();
     // Only set the text value if it has not been populated with a localized
     // version yet.
+    // If emptyInitialTime is true, set it to an empty string to indicate no
+    // initial time.
     if (!controllerHasBeenSet.value) {
       controllerHasBeenSet.value = true;
-      controller.value.value = TextEditingValue(text: _formattedValue);
+      final String initialTextValue = widget.emptyInitialTime ? '' : _formattedValue;
+      controller.value.value = TextEditingValue(text: initialTextValue);
     }
   }
 
@@ -1929,7 +1945,8 @@ class _DurationTextFieldState extends State<_DurationTextField> with Restoration
     ).applyDefaults(inputDecorationTheme);
     // Remove the hint text when focused because the centered cursor
     // appears odd above the hint text.
-    final String? hintText = focusNode.hasFocus ? null : _formattedValue;
+    // Clear the hint text when emptyInitialTime is true.
+    final String? hintText = focusNode.hasFocus || widget.emptyInitialTime ? null : _formattedValue;
 
     // Because the fill color is specified in both the inputDecorationTheme and
     // the TimePickerTheme, if there's one in the user's input decoration theme,
@@ -2028,6 +2045,7 @@ class DurationPickerDialog extends StatefulWidget {
     this.onEntryModeChanged,
     this.switchToInputEntryModeIcon,
     this.switchToTimerEntryModeIcon,
+    this.emptyInitialInput = false,
   });
 
   /// The time initially selected when the dialog is shown.
@@ -2099,6 +2117,13 @@ class DurationPickerDialog extends StatefulWidget {
 
   /// {@macro flutter.material.time_picker.switchToTimerEntryModeIcon}
   final Icon? switchToTimerEntryModeIcon;
+
+  /// If true and entry mode is [DurationPickerEntryMode.input], the hour,
+  /// minute and second fields will be empty on start instead of pre-filled
+  /// with [initialDuration].
+  ///
+  /// Has no effect in dial mode.
+  final bool emptyInitialInput;
 
   @override
   State<DurationPickerDialog> createState() => _DurationPickerDialogState();
@@ -2431,6 +2456,7 @@ class _DurationPickerDialogState extends State<DurationPickerDialog> with Restor
                               onEntryModeChanged: _handleEntryModeChanged,
                               switchToInputEntryModeIcon: widget.switchToInputEntryModeIcon,
                               switchToTimerEntryModeIcon: widget.switchToTimerEntryModeIcon,
+                              emptyInitialInput: widget.emptyInitialInput,
                             ),
                           );
                           if (_entryMode.value != DurationPickerEntryMode.input &&
@@ -2477,6 +2503,7 @@ class _TimePicker extends StatefulWidget {
     this.onEntryModeChanged,
     this.switchToInputEntryModeIcon,
     this.switchToTimerEntryModeIcon,
+    required this.emptyInitialInput,
   });
 
   /// Optionally provide your own text for the help text at the top of the
@@ -2556,6 +2583,9 @@ class _TimePicker extends StatefulWidget {
 
   /// {@macro flutter.material.time_picker.switchToTimerEntryModeIcon}
   final Icon? switchToTimerEntryModeIcon;
+
+  /// If true, input fields start empty in input mode.
+  final bool emptyInitialInput;
 
   @override
   State<_TimePicker> createState() => _DurationPickerState();
@@ -2846,6 +2876,7 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
               autofocusMinute: _autofocusMinute.value,
               autofocusSecond: _autofocusSecond.value,
               restorationId: 'time_picker_input',
+              emptyInitialTime: widget.emptyInitialInput,
             ),
           ],
         );
@@ -3001,6 +3032,7 @@ Future<Duration?> showDurationPicker({
   Orientation? orientation,
   Icon? switchToInputEntryModeIcon,
   Icon? switchToTimerEntryModeIcon,
+  bool emptyInitialInput = false,
 }) async {
   assert(debugCheckHasMaterialLocalizations(context));
 
@@ -3019,6 +3051,7 @@ Future<Duration?> showDurationPicker({
     switchToInputEntryModeIcon: switchToInputEntryModeIcon,
     switchToTimerEntryModeIcon: switchToTimerEntryModeIcon,
     durationPickerMode: durationPickerMode,
+    emptyInitialInput: emptyInitialInput,
   );
   return showDialog<Duration>(
     context: context,
