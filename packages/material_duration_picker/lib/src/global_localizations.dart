@@ -37,6 +37,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'he',
   'hi',
   'hr',
+  'hu',
   'tl',
 ]);
 
@@ -97,6 +98,7 @@ class _MaterialLocalizationsDelegate
         'he' => MaterialDurationPickerLocalizationHe(),
         'hi' => MaterialDurationPickerLocalizationHi(),
         'hr' => MaterialDurationPickerLocalizationHr(),
+        'hu' => MaterialDurationPickerLocalizationHu(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -547,4 +549,19 @@ class MaterialDurationPickerLocalizationHr extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Odaberite sekunde';
+}
+
+/// The Hungarian localization of the duration picker.
+class MaterialDurationPickerLocalizationHu extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Időtartam kiválasztása';
+
+  @override
+  String get durationPickerInputHelpText => 'Időtartam megadása';
+
+  @override
+  String get timePickerSecondLabel => 'Másodperc';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Másodperc kiválasztása';
 }
