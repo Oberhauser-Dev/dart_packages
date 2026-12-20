@@ -12,6 +12,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ar',
   'as',
   'az',
+  'be',
   'de',
 ]);
 
@@ -47,6 +48,7 @@ class _MaterialLocalizationsDelegate
         'ar' => MaterialDurationPickerLocalizationAr(),
         'as' => MaterialDurationPickerLocalizationAs(),
         'az' => MaterialDurationPickerLocalizationAz(),
+        'be' => MaterialDurationPickerLocalizationBe(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -138,6 +140,21 @@ class MaterialDurationPickerLocalizationAz extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Saniyə seçin';
+}
+
+/// The Belarusian localization of the duration picker.
+class MaterialDurationPickerLocalizationBe extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Выберыце працягласць';
+
+  @override
+  String get durationPickerInputHelpText => 'Увядзіце працягласць';
+
+  @override
+  String get timePickerSecondLabel => 'Секунда';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Выберыце секунды';
 }
 
 /// The German localization of the duration picker.
