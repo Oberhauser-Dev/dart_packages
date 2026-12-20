@@ -86,6 +86,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ur',
   'uz',
   'vi',
+  'zh',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -194,6 +195,11 @@ class _MaterialLocalizationsDelegate
         'ur' => MaterialDurationPickerLocalizationUr(),
         'uz' => MaterialDurationPickerLocalizationUz(),
         'vi' => MaterialDurationPickerLocalizationVi(),
+        'zh'
+            when locale.scriptCode == 'Hant' ||
+                const <String?>{'HK', 'MO', 'TW'}.contains(locale.countryCode) =>
+          MaterialDurationPickerLocalizationZhHant(),
+        'zh' => MaterialDurationPickerLocalizationZh(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1379,4 +1385,34 @@ class MaterialDurationPickerLocalizationVi extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Chọn giây';
+}
+
+/// The Chinese localization of the duration picker.
+class MaterialDurationPickerLocalizationZh extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => '选择时长';
+
+  @override
+  String get durationPickerInputHelpText => '输入时长';
+
+  @override
+  String get timePickerSecondLabel => '秒';
+
+  @override
+  String get timePickerSecondModeAnnouncement => '选择秒数';
+}
+
+/// The Traditional Chinese localization of the duration picker.
+class MaterialDurationPickerLocalizationZhHant extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => '選取時長';
+
+  @override
+  String get durationPickerInputHelpText => '輸入時長';
+
+  @override
+  String get timePickerSecondLabel => '秒';
+
+  @override
+  String get timePickerSecondModeAnnouncement => '選取秒數';
 }
