@@ -369,7 +369,7 @@ class _DialTimeSelectorControl extends StatelessWidget {
     final Color backgroundColor = timePickerTheme.hourMinuteColor ?? defaultTheme.hourMinuteColor;
     final ShapeBorder shape = timePickerTheme.hourMinuteShape ?? defaultTheme.hourMinuteShape;
 
-    final Set<WidgetState> states = <WidgetState>{if (isSelected) WidgetState.selected};
+    final states = <WidgetState>{if (isSelected) WidgetState.selected};
     final Color effectiveTextColor = WidgetStateProperty.resolveAs<Color>(
       _DurationPickerModel.themeOf(context).hourMinuteTextColor ??
           _DurationPickerModel.defaultThemeOf(context).hourMinuteTextColor,
@@ -507,7 +507,7 @@ class _TimeSelectorSeparator extends StatelessWidget {
     final TimePickerThemeData timePickerTheme = TimePickerTheme.of(context);
     final _TimePickerDefaults defaultTheme =
         theme.useMaterial3 ? _TimePickerDefaultsM3(context) : _TimePickerDefaultsM2(context);
-    final Set<WidgetState> states = <WidgetState>{};
+    final states = <WidgetState>{};
 
     final Color effectiveTextColor = WidgetStateProperty.resolveAs<Color>(
       timePickerTheme.timeSelectorSeparatorColor?.resolve(states) ??
@@ -790,8 +790,8 @@ class _DialPainter extends CustomPainter {
       _kTimePickerDialMinRadius,
       double.infinity,
     );
-    final Offset center = Offset(size.width / 2, size.height / 2);
-    final Offset centerPoint = center;
+    final center = Offset(size.width / 2, size.height / 2);
+    final centerPoint = center;
     canvas.drawCircle(centerPoint, dialRadius, Paint()..color = backgroundColor);
 
     Offset getOffsetForTheta(double theta, double radius) {
@@ -805,9 +805,9 @@ class _DialPainter extends CustomPainter {
       final double labelThetaIncrement = -_kTwoPi / labels.length;
       double labelTheta = math.pi / 2;
 
-      for (final _TappableLabel label in labels) {
+      for (final label in labels) {
         final TextPainter labelPainter = label.painter;
-        final Offset labelOffset = Offset(-labelPainter.width / 2, -labelPainter.height / 2);
+        final labelOffset = Offset(-labelPainter.width / 2, -labelPainter.height / 2);
         labelPainter.paint(canvas, getOffsetForTheta(labelTheta, radius) + labelOffset);
         labelTheta += labelThetaIncrement;
       }
@@ -824,7 +824,7 @@ class _DialPainter extends CustomPainter {
 
     paintInnerOuterLabels(primaryLabels);
 
-    final Paint selectorPaint = Paint()..color = handColor;
+    final selectorPaint = Paint()..color = handColor;
     final Offset focusedPoint = getOffsetForTheta(theta, handleRadius);
     canvas.drawCircle(centerPoint, centerRadius, selectorPaint);
     canvas.drawCircle(focusedPoint, dotRadius, selectorPaint);
@@ -840,7 +840,7 @@ class _DialPainter extends CustomPainter {
       canvas.drawCircle(focusedPoint, 2, selectorPaint..color = dotColor);
     }
 
-    final Rect focusedRect = Rect.fromCircle(center: focusedPoint, radius: dotRadius);
+    final focusedRect = Rect.fromCircle(center: focusedPoint, radius: dotRadius);
     canvas
       ..save()
       ..clipPath(Path()..addOval(focusedRect));
@@ -1102,7 +1102,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   void _handlePanStart(DragStartDetails details) {
     assert(!_dragging);
     _dragging = true;
-    final RenderBox box = context.findRenderObject()! as RenderBox;
+    final box = context.findRenderObject()! as RenderBox;
     _position = box.globalToLocal(details.globalPosition);
     _dialSize = box.size;
     _center = _dialSize!.center(Offset.zero);
@@ -1136,7 +1136,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   }
 
   void _handleTapUp(TapUpDetails details) {
-    final RenderBox box = context.findRenderObject()! as RenderBox;
+    final box = context.findRenderObject()! as RenderBox;
     _position = box.globalToLocal(details.globalPosition);
     _center = box.size.center(Offset.zero);
     _dialSize = box.size;
@@ -1291,7 +1291,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   }
 
   List<_TappableLabel> _buildMinutes({required TextStyle? textStyle, required int selectedValue}) {
-    const List<Duration> minuteMarkerValues = <Duration>[
+    const minuteMarkerValues = <Duration>[
       Duration.zero,
       Duration(minutes: 5),
       Duration(minutes: 10),
@@ -1322,7 +1322,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   }
 
   List<_TappableLabel> _buildSeconds({required TextStyle? textStyle, required int selectedValue}) {
-    const List<Duration> secondMarkerValues = <Duration>[
+    const secondMarkerValues = <Duration>[
       Duration.zero,
       Duration(seconds: 5),
       Duration(seconds: 10),
@@ -1375,7 +1375,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
       color: dialTextUnselectedColor,
     );
     final TextStyle resolvedSelectedLabelStyle = labelStyle.copyWith(color: dialTextSelectedColor);
-    final Color dotColor = dialTextSelectedColor;
+    final dotColor = dialTextSelectedColor;
 
     List<_TappableLabel> primaryLabels;
     List<_TappableLabel> selectedLabels;
@@ -1971,7 +1971,7 @@ class _DurationTextFieldState extends State<_DurationTextField> with Restoration
 
     inputDecoration = inputDecoration.copyWith(hintText: hintText, fillColor: fillColor);
 
-    final Set<WidgetState> states = <WidgetState>{
+    final states = <WidgetState>{
       if (focusNode.hasFocus) WidgetState.focused,
       if (focusNode.hasFocus) WidgetState.selected,
     };
@@ -2278,7 +2278,7 @@ class _DurationPickerDialogState extends State<DurationPickerDialog> with Restor
     // to 1.1 as that provides enough space to reasonably fit all the content.
     //
     // 14 is a common font size used to compute the effective text scale.
-    const double fontSizeToScale = 14.0;
+    const fontSizeToScale = 14.0;
     final double textScaleFactor =
         MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.1).scale(fontSizeToScale) /
             fontSizeToScale;
@@ -2410,7 +2410,7 @@ class _DurationPickerDialogState extends State<DurationPickerDialog> with Restor
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
             final Size constrainedSize = constraints.constrain(dialogSize);
-            final Size allowedSize = Size(
+            final allowedSize = Size(
               constrainedSize.width < minDialogSize.width
                   ? minDialogSize.width
                   : constrainedSize.width,
@@ -3572,10 +3572,10 @@ class _TimePickerDefaultsM3 extends _TimePickerDefaults {
         if (states.contains(WidgetState.pressed)) {
           overlayColor = _colors.onPrimaryContainer;
         } else if (states.contains(WidgetState.hovered)) {
-          const double hoverOpacity = 0.08;
+          const hoverOpacity = 0.08;
           overlayColor = _colors.onPrimaryContainer.withOpacity(hoverOpacity);
         } else if (states.contains(WidgetState.focused)) {
-          const double focusOpacity = 0.1;
+          const focusOpacity = 0.1;
           overlayColor = _colors.onPrimaryContainer.withOpacity(focusOpacity);
         }
         return Color.alphaBlend(overlayColor, _colors.primaryContainer);
@@ -3584,10 +3584,10 @@ class _TimePickerDefaultsM3 extends _TimePickerDefaults {
         if (states.contains(WidgetState.pressed)) {
           overlayColor = _colors.onSurface;
         } else if (states.contains(WidgetState.hovered)) {
-          const double hoverOpacity = 0.08;
+          const hoverOpacity = 0.08;
           overlayColor = _colors.onSurface.withOpacity(hoverOpacity);
         } else if (states.contains(WidgetState.focused)) {
-          const double focusOpacity = 0.1;
+          const focusOpacity = 0.1;
           overlayColor = _colors.onSurface.withOpacity(focusOpacity);
         }
         return Color.alphaBlend(overlayColor, _colors.surfaceContainerHighest);

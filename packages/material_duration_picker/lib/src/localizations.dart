@@ -123,7 +123,7 @@ class DefaultMaterialDurationPickerLocalizations implements MaterialDurationPick
 
   @override
   String formatDuration(Duration duration) {
-    final StringBuffer buffer = StringBuffer();
+    final buffer = StringBuffer();
 
     // Add hour:minute.
     buffer
