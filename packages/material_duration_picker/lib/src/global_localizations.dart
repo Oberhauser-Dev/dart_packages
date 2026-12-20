@@ -22,6 +22,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'cy',
   'da',
   'de',
+  'el',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -66,6 +67,7 @@ class _MaterialLocalizationsDelegate
         'cy' => MaterialDurationPickerLocalizationCy(),
         'da' => MaterialDurationPickerLocalizationDa(),
         'de' => MaterialDurationPickerLocalizationDe(),
+        'el' => MaterialDurationPickerLocalizationEl(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -306,4 +308,19 @@ class MaterialDurationPickerLocalizationDe extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Sekunden auswählen';
+}
+
+/// The Greek localization of the duration picker.
+class MaterialDurationPickerLocalizationEl extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Επιλογή διάρκειας';
+
+  @override
+  String get durationPickerInputHelpText => 'Εισαγωγή διάρκειας';
+
+  @override
+  String get timePickerSecondLabel => 'Δευτερόλεπτο';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Επιλογή δευτερολέπτων';
 }
