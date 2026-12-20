@@ -211,12 +211,8 @@ class _MaterialLocalizationsDelegate
   bool shouldReload(_MaterialLocalizationsDelegate old) => false;
 
   @override
-  bool isSupported(Locale locale) {
-    // Act like it would support every language, so the package is still usable in other languages.
-    // This can be changed as soon as the majority is translated, so we can fill the gaps.
-    return true;
-    // return kMaterialDurationPickerSupportedLanguages.contains(locale.languageCode);
-  }
+  bool isSupported(Locale locale) =>
+      kMaterialDurationPickerSupportedLanguages.contains(locale.languageCode);
 }
 
 /// The Afrikaans localization of the duration picker.

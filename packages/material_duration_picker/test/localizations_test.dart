@@ -33,9 +33,18 @@ void main() {
     }
   });
 
-  test('unsupported languages fall back to English', () async {
-    final MaterialDurationPickerLocalizations localizations = await _load(const Locale('xx'));
-    expect(localizations.durationPickerDialHelpText, 'Select duration');
+  test('supports every language of the material localizations', () {
+    expect(
+      kMaterialSupportedLanguages.difference(kMaterialDurationPickerSupportedLanguages),
+      isEmpty,
+    );
+  });
+
+  test('only supported languages are reported as supported', () {
+    const LocalizationsDelegate<MaterialDurationPickerLocalizations> delegate =
+        GlobalMaterialDurationPickerLocalizations.delegate;
+    expect(delegate.isSupported(const Locale('de', 'CH')), isTrue);
+    expect(delegate.isSupported(const Locale('xx')), isFalse);
   });
 
   test('regional variants are resolved', () async {
