@@ -1522,6 +1522,18 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
   final RestorableBool hourHasError = RestorableBool(false);
   final RestorableBool minuteHasError = RestorableBool(false);
   final RestorableBool secondHasError = RestorableBool(false);
+  Map<String, int>? _cachedNumbers;
+  Locale? _cachedLocale;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final Locale locale = Localizations.localeOf(context);
+    if (_cachedLocale != locale) {
+      _cachedNumbers = null;
+      _cachedLocale = locale;
+    }
+  }
 
   @override
   void dispose() {
@@ -1548,7 +1560,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
       return null;
     }
 
-    final int? newHour = int.tryParse(value);
+    final int? newHour = _tryParseLocalizedNumber(value);
     if (newHour == null) {
       return null;
     }
@@ -1564,7 +1576,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
       return null;
     }
 
-    final int? newMinute = int.tryParse(value);
+    final int? newMinute = _tryParseLocalizedNumber(value);
     if (newMinute == null) {
       return null;
     }
@@ -1580,7 +1592,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
       return null;
     }
 
-    final int? newSecond = int.tryParse(value);
+    final int? newSecond = _tryParseLocalizedNumber(value);
     if (newSecond == null) {
       return null;
     }
@@ -1589,6 +1601,36 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
       return newSecond;
     }
     return null;
+  }
+
+  int? _tryParseLocalizedNumber(String number) {
+    final int? parsedNumber = int.tryParse(number);
+    if (parsedNumber != null) {
+      return parsedNumber;
+    }
+
+    final Map<String, int> cachedNumbers = _cachedNumbers ??= _generateLocalizedNumbers();
+
+    final String trimmedNumber = _removeLeadingZeros(number);
+
+    return cachedNumbers[trimmedNumber];
+  }
+
+  Map<String, int> _generateLocalizedNumbers() {
+    final MaterialLocalizations localizations = MaterialLocalizations.of(context);
+
+    // Supports 0 - 59.
+    final numbers = <String, int>{for (int i = 0; i < 60; i++) localizations.formatDecimal(i): i};
+
+    return numbers;
+  }
+
+  String _removeLeadingZeros(String value) {
+    final String localizedZero = MaterialLocalizations.of(context).formatDecimal(0);
+    while (value.startsWith(localizedZero) && value.length > localizedZero.length) {
+      value = value.substring(localizedZero.length);
+    }
+    return value;
   }
 
   void _handleHourSavedSubmitted(String? value) {
@@ -1611,7 +1653,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
   void _handleMinuteSavedSubmitted(String? value) {
     final int? newMinute = _parseMinute(value);
     if (newMinute != null) {
-      _selectedDuration.value = _selectedDuration.value.replacing(minute: int.parse(value!));
+      _selectedDuration.value = _selectedDuration.value.replacing(minute: newMinute);
       _DurationPickerModel.setSelectedTime(context, _selectedDuration.value);
       if (widget.durationPickerMode.hasSeconds) {
         FocusScope.of(context).requestFocus();
@@ -1634,7 +1676,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
   void _handleSecondSavedSubmitted(String? value) {
     final int? newSecond = _parseSecond(value);
     if (newSecond != null) {
-      _selectedDuration.value = _selectedDuration.value.replacing(second: int.parse(value!));
+      _selectedDuration.value = _selectedDuration.value.replacing(second: newSecond);
       _DurationPickerModel.setSelectedTime(context, _selectedDuration.value);
       FocusScope.of(context).unfocus();
     }
