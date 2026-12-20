@@ -53,6 +53,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'lt',
   'lv',
   'mk',
+  'ml',
   'tl',
 ]);
 
@@ -129,6 +130,7 @@ class _MaterialLocalizationsDelegate
         'lt' => MaterialDurationPickerLocalizationLt(),
         'lv' => MaterialDurationPickerLocalizationLv(),
         'mk' => MaterialDurationPickerLocalizationMk(),
+        'ml' => MaterialDurationPickerLocalizationMl(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -819,4 +821,19 @@ class MaterialDurationPickerLocalizationMk extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Изберете секунди';
+}
+
+/// The Malayalam localization of the duration picker.
+class MaterialDurationPickerLocalizationMl extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'ദൈർഘ്യം തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get durationPickerInputHelpText => 'ദൈർഘ്യം നൽകുക';
+
+  @override
+  String get timePickerSecondLabel => 'സെക്കൻഡ്';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'സെക്കൻഡ് തിരഞ്ഞെടുക്കുക';
 }
