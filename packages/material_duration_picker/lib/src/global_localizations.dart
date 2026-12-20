@@ -8,6 +8,7 @@ import 'localizations.dart';
 final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.from(const <String>[
   'en',
   'af',
+  'am',
   'de',
 ]);
 
@@ -39,6 +40,7 @@ class _MaterialLocalizationsDelegate
     return _loadedTranslations.putIfAbsent(locale, () async {
       return switch (locale.languageCode) {
         'af' => MaterialDurationPickerLocalizationAf(),
+        'am' => MaterialDurationPickerLocalizationAm(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -70,6 +72,21 @@ class MaterialDurationPickerLocalizationAf extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Kies sekondes';
+}
+
+/// The Amharic localization of the duration picker.
+class MaterialDurationPickerLocalizationAm extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'የቆይታ ጊዜ ይምረጡ';
+
+  @override
+  String get durationPickerInputHelpText => 'የቆይታ ጊዜ ያስገቡ';
+
+  @override
+  String get timePickerSecondLabel => 'ሰከንድ';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'ሰከንዶችን ይምረጡ';
 }
 
 /// The German localization of the duration picker.
