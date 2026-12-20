@@ -59,6 +59,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ms',
   'my',
   'nb',
+  'ne',
   'no',
   'tl',
 ]);
@@ -142,6 +143,7 @@ class _MaterialLocalizationsDelegate
         'ms' => MaterialDurationPickerLocalizationMs(),
         'my' => MaterialDurationPickerLocalizationMy(),
         'nb' || 'no' => MaterialDurationPickerLocalizationNb(),
+        'ne' => MaterialDurationPickerLocalizationNe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -922,4 +924,19 @@ class MaterialDurationPickerLocalizationNb extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Angi sekunder';
+}
+
+/// The Nepali localization of the duration picker.
+class MaterialDurationPickerLocalizationNe extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'अवधि चयन गर्नुहोस्';
+
+  @override
+  String get durationPickerInputHelpText => 'अवधि हाल्नुहोस्';
+
+  @override
+  String get timePickerSecondLabel => 'सेकेन्ड';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'सेकेन्ड चयन गर्नुहोस्';
 }
