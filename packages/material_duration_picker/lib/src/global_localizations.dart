@@ -85,6 +85,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'uk',
   'ur',
   'uz',
+  'vi',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -192,6 +193,7 @@ class _MaterialLocalizationsDelegate
         'uk' => MaterialDurationPickerLocalizationUk(),
         'ur' => MaterialDurationPickerLocalizationUr(),
         'uz' => MaterialDurationPickerLocalizationUz(),
+        'vi' => MaterialDurationPickerLocalizationVi(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1362,4 +1364,19 @@ class MaterialDurationPickerLocalizationUz extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Soniyani tanlang';
+}
+
+/// The Vietnamese localization of the duration picker.
+class MaterialDurationPickerLocalizationVi extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Chọn khoảng thời gian';
+
+  @override
+  String get durationPickerInputHelpText => 'Nhập khoảng thời gian';
+
+  @override
+  String get timePickerSecondLabel => 'Giây';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Chọn giây';
 }
