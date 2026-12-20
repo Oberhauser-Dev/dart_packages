@@ -39,6 +39,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'hr',
   'hu',
   'hy',
+  'id',
   'tl',
 ]);
 
@@ -101,6 +102,7 @@ class _MaterialLocalizationsDelegate
         'hr' => MaterialDurationPickerLocalizationHr(),
         'hu' => MaterialDurationPickerLocalizationHu(),
         'hy' => MaterialDurationPickerLocalizationHy(),
+        'id' => MaterialDurationPickerLocalizationId(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -581,4 +583,19 @@ class MaterialDurationPickerLocalizationHy extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Ընտրեք վայրկյանները';
+}
+
+/// The Indonesian localization of the duration picker.
+class MaterialDurationPickerLocalizationId extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Pilih durasi';
+
+  @override
+  String get durationPickerInputHelpText => 'Masukkan durasi';
+
+  @override
+  String get timePickerSecondLabel => 'Detik';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Pilih detik';
 }
