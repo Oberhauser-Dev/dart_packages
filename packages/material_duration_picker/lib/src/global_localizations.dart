@@ -24,6 +24,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'de',
   'el',
   'es',
+  'et',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -70,6 +71,7 @@ class _MaterialLocalizationsDelegate
         'de' => MaterialDurationPickerLocalizationDe(),
         'el' => MaterialDurationPickerLocalizationEl(),
         'es' => MaterialDurationPickerLocalizationEs(),
+        'et' => MaterialDurationPickerLocalizationEt(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -340,4 +342,19 @@ class MaterialDurationPickerLocalizationEs extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Seleccionar segundos';
+}
+
+/// The Estonian localization of the duration picker.
+class MaterialDurationPickerLocalizationEt extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Valige kestus';
+
+  @override
+  String get durationPickerInputHelpText => 'Sisestage kestus';
+
+  @override
+  String get timePickerSecondLabel => 'Sekund';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Sekundite valimine';
 }
