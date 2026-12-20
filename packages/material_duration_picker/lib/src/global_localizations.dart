@@ -65,6 +65,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'or',
   'pa',
   'pl',
+  'ps',
   'tl',
 ]);
 
@@ -152,6 +153,7 @@ class _MaterialLocalizationsDelegate
         'or' => MaterialDurationPickerLocalizationOr(),
         'pa' => MaterialDurationPickerLocalizationPa(),
         'pl' => MaterialDurationPickerLocalizationPl(),
+        'ps' => MaterialDurationPickerLocalizationPs(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1007,4 +1009,19 @@ class MaterialDurationPickerLocalizationPl extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Wybierz sekundy';
+}
+
+/// The Pashto localization of the duration picker.
+class MaterialDurationPickerLocalizationPs extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'موده وټاکئ';
+
+  @override
+  String get durationPickerInputHelpText => 'موده دننه کړئ';
+
+  @override
+  String get timePickerSecondLabel => 'ثانیه';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'ثانیې وټاکئ';
 }
