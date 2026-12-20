@@ -17,8 +17,10 @@ Future<ProcessResult> runProcess(
   Encoding? stderrEncoding = systemEncoding,
   bool printCall = false,
 }) async {
-  _runProcessLogger.log(printCall ? Level.INFO : Level.FINE,
-      '$executable ${arguments.join(' ')}');
+  _runProcessLogger.log(
+    printCall ? Level.INFO : Level.FINE,
+    '$executable ${arguments.join(' ')}',
+  );
   final result = await Process.run(
     executable,
     arguments,
@@ -51,8 +53,10 @@ Future<ProcessResult> runAsyncProcess(
   bool runInShell = false,
   bool printCall = false,
 }) async {
-  _runAsyncProcessLogger.log(printCall ? Level.INFO : Level.FINE,
-      '$executable ${arguments.join(' ')}');
+  _runAsyncProcessLogger.log(
+    printCall ? Level.INFO : Level.FINE,
+    '$executable ${arguments.join(' ')}',
+  );
   final result = await Process.start(
     executable,
     arguments,
@@ -102,8 +106,10 @@ Future<ProcessResult> runBash(
   Encoding? stderrEncoding = systemEncoding,
   bool printCall = false,
 }) async {
-  _runAsyncProcessLogger.log(printCall ? Level.INFO : Level.FINE,
-      '$executable ${arguments.join(' ')}');
+  _runAsyncProcessLogger.log(
+    printCall ? Level.INFO : Level.FINE,
+    '$executable ${arguments.join(' ')}',
+  );
   final result = await Process.run(
     'bash',
     ['-c', '$executable ${arguments.join(' ')}'],

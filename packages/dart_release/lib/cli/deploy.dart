@@ -45,9 +45,7 @@ class DeployCommand extends Command {
 
     final isDryRun = results[argDryRun] as bool?;
 
-    final dartDeploy = DartDeploy(
-      isDryRun: isDryRun,
-    );
+    final dartDeploy = DartDeploy(isDryRun: isDryRun);
 
     final dartBuild = DartBuild(
       appName: results[argAppName] as String,
@@ -64,7 +62,10 @@ class DeployCommand extends Command {
     );
 
     final deploy = getDeploy(
-        results: results, dartDeploy: dartDeploy, dartBuild: dartBuild);
+      results: results,
+      dartDeploy: dartDeploy,
+      dartBuild: dartBuild,
+    );
     await deploy.deploy();
     if (isDryRun ?? false) {
       stdout.writeln('Dry run for ${deploy.runtimeType} was successful!');

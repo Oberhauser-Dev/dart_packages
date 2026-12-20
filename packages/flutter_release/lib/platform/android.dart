@@ -34,8 +34,10 @@ class AndroidPlatformBuild extends PlatformBuild {
   static Future<String?> _buildAndroidApk(FlutterBuild flutterBuild) async {
     final filePath = await flutterBuild.build(buildCmd: 'apk');
 
-    final artifactPath =
-        flutterBuild.getArtifactPath(platform: 'android', extension: 'apk');
+    final artifactPath = flutterBuild.getArtifactPath(
+      platform: 'android',
+      extension: 'apk',
+    );
     if (filePath == null) return null;
     final file = File(filePath);
     await file.rename(artifactPath);
@@ -46,8 +48,10 @@ class AndroidPlatformBuild extends PlatformBuild {
   static Future<String?> _buildAndroidAab(FlutterBuild flutterBuild) async {
     final filePath = await flutterBuild.build(buildCmd: 'appbundle');
 
-    final artifactPath =
-        flutterBuild.getArtifactPath(platform: 'android', extension: 'aab');
+    final artifactPath = flutterBuild.getArtifactPath(
+      platform: 'android',
+      extension: 'aab',
+    );
     if (filePath == null) return null;
     final file = File(filePath);
     await file.rename(artifactPath);
@@ -61,7 +65,8 @@ class AndroidPlatformBuild extends PlatformBuild {
         keyAlias != null &&
         keyPassword != null) {
       _logger.fine(
-          'Prepare Signing credentials in file "$_androidDirectory/key.properties"');
+        'Prepare Signing credentials in file "$_androidDirectory/key.properties"',
+      );
 
       // Check if key signing is configured in build.gradle
       var buildGradleFile = File('$_androidDirectory/app/build.gradle.kts');
@@ -84,35 +89,41 @@ class AndroidPlatformBuild extends PlatformBuild {
       final keyStoreFile = File('$_androidDirectory/$_keyStoreFile');
       await keyStoreFile.writeAsBytes(base64.decode(keyStoreFileBase64!));
 
-      final signingKeys = '''
+      final signingKeys =
+          '''
 storePassword=$keyStorePassword
 keyPassword=$keyPassword
 keyAlias=$keyAlias
 storeFile=${keyStoreFile.absolute.path}
     ''';
-      await File('$_androidDirectory/key.properties')
-          .writeAsString(signingKeys);
+      await File(
+        '$_androidDirectory/key.properties',
+      ).writeAsString(signingKeys);
     } else {
       _logger.fine('Skip signing.');
     }
 
     FlutterBuild flutterBuild = this.flutterBuild;
-    final buildMetadata =
-        flutterBuild.buildVersion.build.map((b) => b.toString()).join('.');
+    final buildMetadata = flutterBuild.buildVersion.build
+        .map((b) => b.toString())
+        .join('.');
     if (int.tryParse(buildMetadata) == null) {
       if (buildMetadata.isNotEmpty) {
         _logger.warning(
-            'Non integer values for build metadata are not supported on Android. Omitting "$buildMetadata".');
+          'Non integer values for build metadata are not supported on Android. Omitting "$buildMetadata".',
+        );
       }
       flutterBuild = flutterBuild.copyWith(
-          buildVersion: flutterBuild.buildVersion.copyWith(build: null));
+        buildVersion: flutterBuild.buildVersion.copyWith(build: null),
+      );
     }
 
     return switch (buildType) {
       BuildType.aab => _buildAndroidAab(flutterBuild),
       BuildType.apk => _buildAndroidApk(flutterBuild),
       _ => throw UnsupportedError(
-          'BuildType $buildType is not available for Android!'),
+        'BuildType $buildType is not available for Android!',
+      ),
     };
   }
 
@@ -175,15 +186,15 @@ class AndroidGooglePlayDistributor
     final configPlatformBuild = platformBuild.copyWith(
       // Only apk supports `config-only` flag
       buildType: BuildType.apk,
-      flutterBuild: platformBuild.flutterBuild.copyWith(buildArgs: [
-        ...platformBuild.flutterBuild.buildArgs,
-        '--config-only'
-      ]),
+      flutterBuild: platformBuild.flutterBuild.copyWith(
+        buildArgs: [...platformBuild.flutterBuild.buildArgs, '--config-only'],
+      ),
     );
     await configPlatformBuild.build();
 
-    final getApplicationIdScript =
-        await getPackageFileUri('gradle/get_android_app_id.gradle');
+    final getApplicationIdScript = await getPackageFileUri(
+      'gradle/get_android_app_id.gradle',
+    );
     // On Unix the executable path must be marked relative!
     final gradlew = Platform.isWindows ? 'gradlew.bat' : './gradlew';
     final result = await runProcess(
@@ -212,12 +223,15 @@ class AndroidGooglePlayDistributor
     _logger.info('Used Application Id: $packageName');
 
     // Save Google play store credentials file
-    final fastlaneSecretsJsonFile =
-        File('$_androidDirectory/$_fastlaneSecretsJsonFile');
-    await fastlaneSecretsJsonFile
-        .writeAsBytes(base64.decode(fastlaneSecretsJsonBase64));
+    final fastlaneSecretsJsonFile = File(
+      '$_androidDirectory/$_fastlaneSecretsJsonFile',
+    );
+    await fastlaneSecretsJsonFile.writeAsBytes(
+      base64.decode(fastlaneSecretsJsonBase64),
+    );
 
-    final fastlaneAppfile = '''
+    final fastlaneAppfile =
+        '''
 json_key_file("${fastlaneSecretsJsonFile.absolute.path}")
 package_name("$packageName")
     ''';
@@ -253,10 +267,12 @@ package_name("$packageName")
         );
 
         platformBuild = platformBuild.copyWith(
-            flutterBuild: platformBuild.flutterBuild.copyWith(
-                buildVersion: platformBuild.flutterBuild.buildVersion.copyWith(
-          build: versionCode.toString(),
-        )));
+          flutterBuild: platformBuild.flutterBuild.copyWith(
+            buildVersion: platformBuild.flutterBuild.buildVersion.copyWith(
+              build: versionCode.toString(),
+            ),
+          ),
+        );
       }
     } else {
       _logger.info(
@@ -298,15 +314,12 @@ package_name("$packageName")
   }
 
   Future<int?> _getLastVersionCodeFromGooglePlay(String track) async {
-    final versionCodesStr = await runFastlaneProcess(
-      [
-        'run',
-        'google_play_track_version_codes',
-        // 'package_name: app_identifier',
-        'track:$track',
-      ],
-      workingDirectory: _androidDirectory,
-    );
+    final versionCodesStr = await runFastlaneProcess([
+      'run',
+      'google_play_track_version_codes',
+      // 'package_name: app_identifier',
+      'track:$track',
+    ], workingDirectory: _androidDirectory);
 
     // Get latest version code
     if (versionCodesStr == null) return null;
@@ -315,9 +328,4 @@ package_name("$packageName")
   }
 }
 
-enum ReleaseStatus {
-  completed,
-  draft,
-  halted,
-  inProgress,
-}
+enum ReleaseStatus { completed, draft, halted, inProgress }

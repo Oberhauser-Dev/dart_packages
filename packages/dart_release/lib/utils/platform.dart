@@ -27,11 +27,4 @@ CpuArchitecture getCpuArchitecture() {
   throw UnimplementedError('Cpu architecture $cpu is not supported by Dart.');
 }
 
-enum CpuArchitecture {
-  amd32,
-  amd64,
-  arm32,
-  arm64,
-  riscv32,
-  riscv64,
-}
+enum CpuArchitecture { amd32, amd64, arm32, arm64, riscv32, riscv64 }

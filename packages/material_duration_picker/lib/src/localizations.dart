@@ -66,7 +66,9 @@ abstract class MaterialDurationPickerLocalizations {
   /// ```
   static MaterialDurationPickerLocalizations of(BuildContext context) {
     return Localizations.of<MaterialDurationPickerLocalizations>(
-        context, MaterialDurationPickerLocalizations)!;
+      context,
+      MaterialDurationPickerLocalizations,
+    )!;
   }
 }
 
@@ -172,6 +174,7 @@ class DefaultMaterialDurationPickerLocalizations implements MaterialDurationPick
   /// The [MaterialApp] does so by default.
   static Future<MaterialDurationPickerLocalizations> load(Locale locale) {
     return SynchronousFuture<MaterialDurationPickerLocalizations>(
-        const DefaultMaterialDurationPickerLocalizations());
+      const DefaultMaterialDurationPickerLocalizations(),
+    );
   }
 }

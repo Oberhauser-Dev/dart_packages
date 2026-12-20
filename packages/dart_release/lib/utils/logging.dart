@@ -8,8 +8,9 @@ void setupLogging(bool isVerbose) {
   }
   Logger.root.onRecord.listen((record) {
     final errorStr = record.error != null ? ': ${record.error}' : '';
-    final stackTraceStr =
-        record.stackTrace != null ? '\n${record.stackTrace}' : '';
+    final stackTraceStr = record.stackTrace != null
+        ? '\n${record.stackTrace}'
+        : '';
     final res =
         '[${record.level.name}] ${record.time}: ${record.message}$errorStr$stackTraceStr\n';
     if (record.level >= Level.SEVERE) {

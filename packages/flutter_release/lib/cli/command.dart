@@ -10,8 +10,10 @@ const verboseFlagArg = 'verbose';
 
 class FlutterReleaseCommandRunner extends CommandRunner<void> {
   FlutterReleaseCommandRunner()
-      : super('flutter_release',
-            'A command line tool to build, release and publish Flutter applications.') {
+    : super(
+        'flutter_release',
+        'A command line tool to build, release and publish Flutter applications.',
+      ) {
     argParser.addFlag(
       verboseFlagArg,
       negatable: false,

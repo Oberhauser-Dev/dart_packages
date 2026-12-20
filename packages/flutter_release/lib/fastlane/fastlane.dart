@@ -8,8 +8,9 @@ String? parseFastlaneResult(String output) {
   const splitter = LineSplitter();
   final lines = splitter.convert(output);
   final resultSearchStr = 'Result:';
-  final resultLine =
-      lines.lastWhereOrNull((line) => line.contains(resultSearchStr));
+  final resultLine = lines.lastWhereOrNull(
+    (line) => line.contains(resultSearchStr),
+  );
   if (resultLine == null) return null;
   final indexOfResult = resultLine.indexOf(resultSearchStr);
   if (indexOfResult < 0) return null;
@@ -72,8 +73,9 @@ eval_gemfile(plugins_path) if File.exist?(plugins_path)
 
   final pluginFile = File('$workingDirectory/fastlane/Pluginfile');
   if (await pluginFile.exists() &&
-      (await pluginFile.readAsString())
-          .contains('fastlane-plugin-$pluginName')) {
+      (await pluginFile.readAsString()).contains(
+        'fastlane-plugin-$pluginName',
+      )) {
     // Plugin already installed
     return;
   }

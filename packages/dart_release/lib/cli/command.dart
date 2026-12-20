@@ -9,8 +9,10 @@ const verboseFlagArg = 'verbose';
 
 class DartReleaseCommandRunner extends CommandRunner<void> {
   DartReleaseCommandRunner()
-      : super('dart_release',
-            'A command line tool to build, release and deploy Dart applications.') {
+    : super(
+        'dart_release',
+        'A command line tool to build, release and deploy Dart applications.',
+      ) {
     argParser.addFlag(
       verboseFlagArg,
       negatable: false,

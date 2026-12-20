@@ -15,7 +15,9 @@ const apiKeyJsonFileName = 'ApiAuth.json';
 final _logger = Logger('iOS');
 
 FileSystemEntity? _getLatestFileByExtension(
-    List<FileSystemEntity> entities, String extension) {
+  List<FileSystemEntity> entities,
+  String extension,
+) {
   return entities
       .where((file) => file.uri.pathSegments.last.endsWith(extension))
       .toList()
@@ -30,7 +32,8 @@ Future<String> generateApiKeyJson({
   bool isTeamEnterprise = false,
   required String workingDirectory,
 }) async {
-  final apiKeyJsonContent = '''
+  final apiKeyJsonContent =
+      '''
 {
   "key_id": "$apiKeyId",
   "issuer_id": "$apiIssuerId",
@@ -56,13 +59,9 @@ class IosSigningPrepare {
     await ensureInstalled('fastlane');
 
     if (!(await File('$_fastlaneDirectory/Appfile').exists())) {
-      await runProcess(
-        'fastlane',
-        [
-          'release',
-        ],
-        workingDirectory: _iosDirectory,
-      );
+      await runProcess('fastlane', [
+        'release',
+      ], workingDirectory: _iosDirectory);
       _logger.info('Created fastlane config in `ios` directory.');
     }
 
@@ -80,17 +79,22 @@ class IosSigningPrepare {
     }
 
     print(
-        'Enter your personal apple ID / username (apple_id, exported as IOS_APPLE_USERNAME):');
+      'Enter your personal apple ID / username (apple_id, exported as IOS_APPLE_USERNAME):',
+    );
     final appleUsername = readInput();
 
     final apiPrivateKeyFileName = apiPrivateKeyFile.uri.pathSegments.last;
     final apiKeyId = apiPrivateKeyFileName.substring(
-        'AuthKey_'.length, apiPrivateKeyFileName.indexOf('.p8'));
+      'AuthKey_'.length,
+      apiPrivateKeyFileName.indexOf('.p8'),
+    );
     print(
-        'The API Key id is (api-key-id, exported as IOS_API_KEY_ID):\n$apiKeyId\n');
+      'The API Key id is (api-key-id, exported as IOS_API_KEY_ID):\n$apiKeyId\n',
+    );
 
     print(
-        'Enter the issuer id of the API key (api-issuer-id, exported as IOS_API_ISSUER_ID):');
+      'Enter the issuer id of the API key (api-issuer-id, exported as IOS_API_ISSUER_ID):',
+    );
     final apiIssuerId = readInput();
 
     print('Is the team enterprise y/n (team-enterprise, default:"n"):');
@@ -100,8 +104,9 @@ class IosSigningPrepare {
       isTeamEnterprise = true;
     }
 
-    final apiPrivateKeyBase64 =
-        base64Encode(await File.fromUri(apiPrivateKeyFile.uri).readAsBytes());
+    final apiPrivateKeyBase64 = base64Encode(
+      await File.fromUri(apiPrivateKeyFile.uri).readAsBytes(),
+    );
 
     final absoluteApiKeyJsonPath = await generateApiKeyJson(
       apiPrivateKeyBase64: apiPrivateKeyBase64,
@@ -112,23 +117,29 @@ class IosSigningPrepare {
     );
 
     print(
-        'Enter your content provider id (team_id, exported as IOS_TEAM_ID), see https://developer.apple.com/account#MembershipDetailsCard:');
+      'Enter your content provider id (team_id, exported as IOS_TEAM_ID), see https://developer.apple.com/account#MembershipDetailsCard:',
+    );
     final teamId = readInput();
 
     print(
-        'Enter your content provider id (itc_team_id, exported as IOS_CONTENT_PROVIDER_ID), see https://appstoreconnect.apple.com/WebObjects/iTunesConnect.woa/ra/user/detail:');
+      'Enter your content provider id (itc_team_id, exported as IOS_CONTENT_PROVIDER_ID), see https://appstoreconnect.apple.com/WebObjects/iTunesConnect.woa/ra/user/detail:',
+    );
     final contentProviderId = readInput();
 
     print(
-        'Base64 Private Key for App Store connect API (api-private-key-base64, exported as IOS_API_PRIVATE_KEY):\n');
+      'Base64 Private Key for App Store connect API (api-private-key-base64, exported as IOS_API_PRIVATE_KEY):\n',
+    );
     print('$apiPrivateKeyBase64\n');
 
     final (p12PrivateKeyBase64, certBase64) = await createCertificate(
-        isDevelopment: false, apiKeyJsonPath: absoluteApiKeyJsonPath);
+      isDevelopment: false,
+      apiKeyJsonPath: absoluteApiKeyJsonPath,
+    );
 
     print('Example command to publish the iOS app via flutter_release:\n');
 
-    var exampleCommand = '''
+    var exampleCommand =
+        '''
 export \\
     IOS_DISTRIBUTION_PRIVATE_KEY=$p12PrivateKeyBase64 \\
     IOS_DISTRIBUTION_CERT=$certBase64 \\
@@ -168,15 +179,20 @@ flutter_release publish ios-app-store \
     final iosDir = Directory(_iosDirectory);
     final entities = await iosDir.list().toList();
 
-    final apiKeyJsonFile =
-        File(apiKeyJsonPath ?? '$_iosDirectory/$apiKeyJsonFileName');
+    final apiKeyJsonFile = File(
+      apiKeyJsonPath ?? '$_iosDirectory/$apiKeyJsonFileName',
+    );
     if (!await apiKeyJsonFile.exists()) {
-      throw Exception('API Key JSON file not found at ${apiKeyJsonFile.path}.\n'
-          'Please provide one e.g. by calling `prepare` or `publish`.');
+      throw Exception(
+        'API Key JSON file not found at ${apiKeyJsonFile.path}.\n'
+        'Please provide one e.g. by calling `prepare` or `publish`.',
+      );
     }
 
-    FileSystemEntity? privateKeyFile =
-        _getLatestFileByExtension(entities, '.p12');
+    FileSystemEntity? privateKeyFile = _getLatestFileByExtension(
+      entities,
+      '.p12',
+    );
     FileSystemEntity? certFile = _getLatestFileByExtension(entities, '.cer');
     if (force || privateKeyFile == null || certFile == null) {
       // Download and install a new certificate
@@ -199,16 +215,20 @@ flutter_release publish ios-app-store \
 
     final certType = isDevelopment ? 'Development' : 'Distribution';
 
-    final p12PrivateKeyBase64 =
-        base64Encode(await File.fromUri(privateKeyFile.uri).readAsBytes());
+    final p12PrivateKeyBase64 = base64Encode(
+      await File.fromUri(privateKeyFile.uri).readAsBytes(),
+    );
     print(
-        'Base64 Private Key for $certType (${certType.toLowerCase()}-private-key-base64, exported as IOS_${certType.toUpperCase()}_PRIVATE_KEY):\n');
+      'Base64 Private Key for $certType (${certType.toLowerCase()}-private-key-base64, exported as IOS_${certType.toUpperCase()}_PRIVATE_KEY):\n',
+    );
     print('$p12PrivateKeyBase64\n');
 
-    final certBase64 =
-        base64Encode(await File.fromUri(certFile.uri).readAsBytes());
+    final certBase64 = base64Encode(
+      await File.fromUri(certFile.uri).readAsBytes(),
+    );
     print(
-        'Base64 Certificate for $certType (${certType.toLowerCase()}-cert-base64, exported as IOS_${certType.toUpperCase()}_CERT):\n');
+      'Base64 Certificate for $certType (${certType.toLowerCase()}-cert-base64, exported as IOS_${certType.toUpperCase()}_CERT):\n',
+    );
     print('$certBase64\n');
 
     return (p12PrivateKeyBase64, certBase64);
@@ -227,19 +247,18 @@ class IosPlatformBuild extends PlatformBuild {
     // TODO: Signing without App Store not feasible at the moment
     final filePath = await flutterBuild.build(buildCmd: 'ios');
 
-    final artifactPath =
-        flutterBuild.getArtifactPath(platform: 'ios', extension: 'zip');
-    await runProcess(
-      'ditto',
-      [
-        '-c',
-        '-k',
-        '--sequesterRsrc',
-        '--keepParent',
-        filePath ?? 'build/ios/iphoneos/Runner.app',
-        artifactPath,
-      ],
+    final artifactPath = flutterBuild.getArtifactPath(
+      platform: 'ios',
+      extension: 'zip',
     );
+    await runProcess('ditto', [
+      '-c',
+      '-k',
+      '--sequesterRsrc',
+      '--keepParent',
+      filePath ?? 'build/ios/iphoneos/Runner.app',
+      artifactPath,
+    ]);
 
     return artifactPath;
   }
@@ -263,8 +282,10 @@ class IosPlatformBuild extends PlatformBuild {
     if (ipaEntity == null) {
       return null;
     }
-    artifactPath =
-        flutterBuild.getArtifactPath(platform: 'ios', extension: 'ipa');
+    artifactPath = flutterBuild.getArtifactPath(
+      platform: 'ios',
+      extension: 'ipa',
+    );
     await ipaEntity.rename(artifactPath);
     return artifactPath;
   }
@@ -273,22 +294,26 @@ class IosPlatformBuild extends PlatformBuild {
   @override
   Future<String?> build() async {
     FlutterBuild flutterBuild = this.flutterBuild;
-    final buildMetadata =
-        flutterBuild.buildVersion.build.map((b) => b.toString()).join('.');
+    final buildMetadata = flutterBuild.buildVersion.build
+        .map((b) => b.toString())
+        .join('.');
     if (int.tryParse(buildMetadata) == null) {
       if (buildMetadata.isNotEmpty) {
         _logger.warning(
-            'Non integer values for build metadata are not supported on iOS. Omitting "$buildMetadata".');
+          'Non integer values for build metadata are not supported on iOS. Omitting "$buildMetadata".',
+        );
       }
       flutterBuild = flutterBuild.copyWith(
-          buildVersion: flutterBuild.buildVersion.copyWith(build: null));
+        buildVersion: flutterBuild.buildVersion.copyWith(build: null),
+      );
     }
 
     return switch (buildType) {
       BuildType.ios => _buildIosApp(flutterBuild),
       BuildType.ipa => _buildIosIpa(flutterBuild),
       _ => throw UnsupportedError(
-          'BuildType $buildType is not available for iOS!'),
+        'BuildType $buildType is not available for iOS!',
+      ),
     };
   }
 
@@ -338,11 +363,11 @@ class IosAppStoreDistributor extends PublishDistributor<IosPlatformBuild> {
     required this.distributionCertificateBase64,
     required bool? updateProvisioning,
     String? xcodeScheme,
-  })  : isTeamEnterprise = isTeamEnterprise ?? false,
-        updateProvisioning = updateProvisioning ?? false,
-        xcodeScheme =
-            xcodeScheme ?? platformBuild.flutterBuild.flavor ?? 'Runner',
-        super(distributorType: PublishDistributorType.iosAppStore);
+  }) : isTeamEnterprise = isTeamEnterprise ?? false,
+       updateProvisioning = updateProvisioning ?? false,
+       xcodeScheme =
+           xcodeScheme ?? platformBuild.flutterBuild.flavor ?? 'Runner',
+       super(distributorType: PublishDistributorType.iosAppStore);
 
   @override
   Future<void> publish() async {
@@ -355,45 +380,37 @@ class IosAppStoreDistributor extends PublishDistributor<IosPlatformBuild> {
     // Create tmp keychain to be able to run non interactively,
     // see https://github.com/fastlane/fastlane/blob/df12128496a9a0ad349f8cf8efe6f9288612f2cb/fastlane/lib/fastlane/actions/setup_ci.rb#L37
     final fastlaneKeychainName = 'fastlane_tmp_keychain';
-    final resultStr = await runFastlaneProcess(
-      [
-        'run',
-        'is_ci',
-      ],
-      workingDirectory: _iosDirectory,
-    );
+    final resultStr = await runFastlaneProcess([
+      'run',
+      'is_ci',
+    ], workingDirectory: _iosDirectory);
     final isCi = bool.parse(resultStr ?? 'false');
     if (isCi) {
-      await runProcess(
-        'fastlane',
-        [
-          'run',
-          'setup_ci',
-        ],
-        workingDirectory: _iosDirectory,
-      );
+      await runProcess('fastlane', [
+        'run',
+        'setup_ci',
+      ], workingDirectory: _iosDirectory);
     } else {
       _logger.warning(
-          'Not on CI: Create keychain "$fastlaneKeychainName" manually.');
-      await runProcess(
-        'fastlane',
-        [
-          'run',
-          'create_keychain',
-          'name:$fastlaneKeychainName',
-          'default_keychain:true',
-          'unlock:true',
-          'timeout:3600',
-          'lock_when_sleeps:true',
-          'password:',
-        ],
-        workingDirectory: _iosDirectory,
+        'Not on CI: Create keychain "$fastlaneKeychainName" manually.',
       );
+      await runProcess('fastlane', [
+        'run',
+        'create_keychain',
+        'name:$fastlaneKeychainName',
+        'default_keychain:true',
+        'unlock:true',
+        'timeout:3600',
+        'lock_when_sleeps:true',
+        'password:',
+      ], workingDirectory: _iosDirectory);
     }
 
     // Determine app bundle id
-    await installFastlanePlugin('get_product_bundle_id',
-        workingDirectory: _iosDirectory);
+    await installFastlanePlugin(
+      'get_product_bundle_id',
+      workingDirectory: _iosDirectory,
+    );
 
     String buildConfiguration = _isDevelopment ? 'Debug' : 'Release';
     if (xcodeScheme != 'Runner') {
@@ -415,7 +432,8 @@ class IosAppStoreDistributor extends PublishDistributor<IosPlatformBuild> {
 
     _logger.info('Use app bundle id: $bundleId');
 
-    final fastlaneAppfile = '''
+    final fastlaneAppfile =
+        '''
 app_identifier("$bundleId")
 apple_id("$appleUsername")
 itc_team_id("$contentProviderId")
@@ -438,73 +456,61 @@ team_id("$teamId")
       final codeSigningIdentity =
           'iPhone ${isDevelopment ? 'Developer' : 'Distribution'}';
       // Disable automatic code signing
-      await runProcess(
-        'fastlane',
-        [
-          'run',
-          'update_code_signing_settings',
-          'use_automatic_signing:false',
-          'path:Runner.xcodeproj',
-          'code_sign_identity:$codeSigningIdentity',
-          'sdk:iphoneos*',
-        ],
-        workingDirectory: _iosDirectory,
-      );
+      await runProcess('fastlane', [
+        'run',
+        'update_code_signing_settings',
+        'use_automatic_signing:false',
+        'path:Runner.xcodeproj',
+        'code_sign_identity:$codeSigningIdentity',
+        'sdk:iphoneos*',
+      ], workingDirectory: _iosDirectory);
 
-      final p12PrivateKeyBytes =
-          base64Decode(isDevelopment ? '' : distributionPrivateKeyBase64);
-      final distributionPrivateKeyFile =
-          File('$_iosDirectory/$signingIdentity.p12');
+      final p12PrivateKeyBytes = base64Decode(
+        isDevelopment ? '' : distributionPrivateKeyBase64,
+      );
+      final distributionPrivateKeyFile = File(
+        '$_iosDirectory/$signingIdentity.p12',
+      );
       await distributionPrivateKeyFile.writeAsBytes(p12PrivateKeyBytes);
 
       // Import private key
-      await runProcess(
-        'fastlane',
-        [
-          'run',
-          'import_certificate',
-          'certificate_path:$signingIdentity.p12',
-          'keychain_name:$fastlaneKeychainName',
-        ],
-        workingDirectory: _iosDirectory,
-      );
+      await runProcess('fastlane', [
+        'run',
+        'import_certificate',
+        'certificate_path:$signingIdentity.p12',
+        'keychain_name:$fastlaneKeychainName',
+      ], workingDirectory: _iosDirectory);
 
-      final certBytes =
-          base64Decode(isDevelopment ? '' : distributionCertificateBase64);
+      final certBytes = base64Decode(
+        isDevelopment ? '' : distributionCertificateBase64,
+      );
       final certFile = File('$_iosDirectory/$signingIdentity.cer');
       await certFile.writeAsBytes(certBytes);
 
       // Import certificate
-      await runProcess(
-        'fastlane',
-        [
-          'run',
-          'import_certificate',
-          'certificate_path:$signingIdentity.cer',
-          'keychain_name:$fastlaneKeychainName',
-        ],
-        workingDirectory: _iosDirectory,
-      );
+      await runProcess('fastlane', [
+        'run',
+        'import_certificate',
+        'certificate_path:$signingIdentity.cer',
+        'keychain_name:$fastlaneKeychainName',
+      ], workingDirectory: _iosDirectory);
 
       // Download provisioning profile
-      await runProcess(
-        'fastlane',
-        [
-          'sigh',
-          'download_all',
-          if (isDevelopment) '--development',
-          // get_provisioning_profile
-          //'filename:$signingIdentity.mobileprovision', // only works for newly created profiles
-          '--api_key_path',
-          apiKeyJsonPath,
-        ],
-        workingDirectory: _iosDirectory,
-      );
+      await runProcess('fastlane', [
+        'sigh',
+        'download_all',
+        if (isDevelopment) '--development',
+        // get_provisioning_profile
+        //'filename:$signingIdentity.mobileprovision', // only works for newly created profiles
+        '--api_key_path',
+        apiKeyJsonPath,
+      ], workingDirectory: _iosDirectory);
 
       final iosDir = Directory(_iosDirectory);
       final entities = await iosDir.list().toList();
-      Iterable<FileSystemEntity> provisioningProfilePaths =
-          entities.where((file) {
+      Iterable<FileSystemEntity> provisioningProfilePaths = entities.where((
+        file,
+      ) {
         final fileName = file.uri.pathSegments.last;
         return fileName.endsWith('.mobileprovision');
       });
@@ -519,52 +525,42 @@ team_id("$teamId")
             provisionParams[provisionParams.length > 2 ? 2 : 1];
 
         // Install provisioning profile
-        await runProcess(
-          'fastlane',
-          [
-            'run',
-            'install_provisioning_profile',
-            'path:$filePath',
-          ],
-          workingDirectory: _iosDirectory,
-        );
+        await runProcess('fastlane', [
+          'run',
+          'install_provisioning_profile',
+          'path:$filePath',
+        ], workingDirectory: _iosDirectory);
 
         if (!updateProvisioning) continue;
 
         // Update provisioning profile
         // Need to get the target (product) name of the bundle ids in order to update the provisioning profiles.
         // As there's no easy way to do this in fastlane, a script handles this.
-        final getBundleIdFromProductRubyFile =
-            await getPackageFileUri('fastlane/get_bundle_id_product.rb');
-        var result = await runProcess(
-          'ruby',
-          [
-            getBundleIdFromProductRubyFile!.path,
-            'Runner.xcodeproj',
-            provisionBundleId,
-            buildConfiguration,
-          ],
-          workingDirectory: _iosDirectory,
+        final getBundleIdFromProductRubyFile = await getPackageFileUri(
+          'fastlane/get_bundle_id_product.rb',
         );
+        var result = await runProcess('ruby', [
+          getBundleIdFromProductRubyFile!.path,
+          'Runner.xcodeproj',
+          provisionBundleId,
+          buildConfiguration,
+        ], workingDirectory: _iosDirectory);
         final target = result.stdout.trim();
         _logger.info('Target "$target" has bundle id "$provisionBundleId"');
 
-        result = await runProcess(
-          'fastlane',
-          [
-            'run',
-            'update_project_provisioning',
-            'xcodeproj:Runner.xcodeproj',
-            // 'build_configuration:${isDevelopment ? '/Debug|Profile/gm' : 'Release'}',
-            // 'build_configuration:${isDevelopment ? 'Debug' : 'Release'}',
-            'target_filter:${target.replaceAll('.', '\\.')}',
-            'profile:$filePath',
-            'code_signing_identity:$codeSigningIdentity',
-          ],
-          workingDirectory: _iosDirectory,
-        );
+        result = await runProcess('fastlane', [
+          'run',
+          'update_project_provisioning',
+          'xcodeproj:Runner.xcodeproj',
+          // 'build_configuration:${isDevelopment ? '/Debug|Profile/gm' : 'Release'}',
+          // 'build_configuration:${isDevelopment ? 'Debug' : 'Release'}',
+          'target_filter:${target.replaceAll('.', '\\.')}',
+          'profile:$filePath',
+          'code_signing_identity:$codeSigningIdentity',
+        ], workingDirectory: _iosDirectory);
         _logger.info(
-            'Updating provisioning profile $filePath ($provisionBundleId)');
+          'Updating provisioning profile $filePath ($provisionBundleId)',
+        );
         _logger.info(result.stdout);
       }
     }
@@ -572,16 +568,12 @@ team_id("$teamId")
     // await installCertificates(isDevelopment: true);
     await installCertificates(isDevelopment: _isDevelopment);
 
-    await runProcess(
-      'fastlane',
-      [
-        'run',
-        'update_project_team',
-        'path:Runner.xcodeproj',
-        'teamid:$teamId',
-      ],
-      workingDirectory: _iosDirectory,
-    );
+    await runProcess('fastlane', [
+      'run',
+      'update_project_team',
+      'path:Runner.xcodeproj',
+      'teamid:$teamId',
+    ], workingDirectory: _iosDirectory);
 
     IosPlatformBuild platformBuild = this.platformBuild;
 
@@ -591,8 +583,10 @@ team_id("$teamId")
       // See: https://github.com/flutter/flutter/issues/27589
       if (buildVersion.isPreRelease) {
         platformBuild = platformBuild.copyWith(
-            flutterBuild: platformBuild.flutterBuild
-                .copyWith(buildVersion: buildVersion.copyWith(pre: null)));
+          flutterBuild: platformBuild.flutterBuild.copyWith(
+            buildVersion: buildVersion.copyWith(pre: null),
+          ),
+        );
         _logger.info(
           'Build version was truncated from $buildVersion to '
           '${platformBuild.flutterBuild.buildVersion} as required by app store',
@@ -613,10 +607,12 @@ team_id("$teamId")
         );
 
         platformBuild = platformBuild.copyWith(
-            flutterBuild: platformBuild.flutterBuild.copyWith(
-                buildVersion: platformBuild.flutterBuild.buildVersion.copyWith(
-          build: versionCode.toString(),
-        )));
+          flutterBuild: platformBuild.flutterBuild.copyWith(
+            buildVersion: platformBuild.flutterBuild.buildVersion.copyWith(
+              build: versionCode.toString(),
+            ),
+          ),
+        );
       }
     } else {
       _logger.info(
@@ -631,11 +627,13 @@ team_id("$teamId")
     File? outputFile;
 
     if (outputPath == null) {
-      _logger.warning('Build via flutter command finished failed silently. '
-          'This can happen using manual signing with provisioning profiles.\n'
-          'Therefore the app is now build again with fastlane. '
-          'See: https://docs.flutter.dev/deployment/cd, '
-          'and https://github.com/flutter/flutter/issues/106612');
+      _logger.warning(
+        'Build via flutter command finished failed silently. '
+        'This can happen using manual signing with provisioning profiles.\n'
+        'Therefore the app is now build again with fastlane. '
+        'See: https://docs.flutter.dev/deployment/cd, '
+        'and https://github.com/flutter/flutter/issues/106612',
+      );
 
       // Build signed ipa
       // https://docs.flutter.dev/deployment/cd
@@ -675,10 +673,7 @@ team_id("$teamId")
             '--skip_waiting_for_build_processing',
             '--api_key_path',
             apiKeyJsonPath,
-            if (outputFile != null) ...[
-              '--ipa',
-              outputFile.absolute.path,
-            ],
+            if (outputFile != null) ...['--ipa', outputFile.absolute.path],
           ],
           workingDirectory: _iosDirectory,
           printCall: true,
@@ -693,37 +688,31 @@ team_id("$teamId")
       }
     }
     // Clean up
-    await runProcess(
-      'fastlane',
-      [
-        'run',
-        'delete_keychain',
-        'name:$fastlaneKeychainName',
-      ],
-      workingDirectory: _iosDirectory,
-    );
+    await runProcess('fastlane', [
+      'run',
+      'delete_keychain',
+      'name:$fastlaneKeychainName',
+    ], workingDirectory: _iosDirectory);
   }
 
   Future<int?> _getLastVersionCodeFromAppStoreConnect({
     required bool isProduction,
     required String apiKeyJsonPath,
   }) async {
-    final versionCodesStr = await runFastlaneProcess(
-      [
-        'run',
-        'app_store_build_number',
-        'live:$isProduction',
-        'api_key_path:$apiKeyJsonPath',
-      ],
-      workingDirectory: _iosDirectory,
-    );
+    final versionCodesStr = await runFastlaneProcess([
+      'run',
+      'app_store_build_number',
+      'live:$isProduction',
+      'api_key_path:$apiKeyJsonPath',
+    ], workingDirectory: _iosDirectory);
 
     // Get latest version code
     if (versionCodesStr == null) return null;
     final versionCode = int.tryParse(versionCodesStr);
     if (versionCode == null) {
       _logger.warning(
-          'Could not parse version code from App Store Connect: $versionCodesStr. You should set it manually.');
+        'Could not parse version code from App Store Connect: $versionCodesStr. You should set it manually.',
+      );
       return null;
     }
     return versionCode;

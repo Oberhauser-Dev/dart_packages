@@ -107,7 +107,9 @@ abstract class AndroidBuildCommand extends CommonBuildCommand {
 
   @override
   PlatformBuild getPlatformBuild(
-      ArgResults results, FlutterBuild flutterBuild) {
+    ArgResults results,
+    FlutterBuild flutterBuild,
+  ) {
     return AndroidPlatformBuild(
       buildType: buildType,
       flutterBuild: flutterBuild,
@@ -144,7 +146,9 @@ class WindowsBuildCommand extends CommonBuildCommand {
 
   @override
   PlatformBuild getPlatformBuild(
-      ArgResults results, FlutterBuild flutterBuild) {
+    ArgResults results,
+    FlutterBuild flutterBuild,
+  ) {
     return WindowsPlatformBuild(
       buildType: buildType,
       flutterBuild: flutterBuild,
@@ -159,7 +163,8 @@ class WindowsMsixBuildCommand extends CommonBuildCommand {
       ..addOption(argCertificatePassword)
       ..addFlag(
         argStore,
-        help: 'Build an unsigned installer for the Microsoft Store, '
+        help:
+            'Build an unsigned installer for the Microsoft Store, '
             'requires a publisher.',
       )
       ..addOption(
@@ -167,10 +172,7 @@ class WindowsMsixBuildCommand extends CommonBuildCommand {
         help:
             'The publisher (e.g. CN=...). Must match the certificate subject when signing.',
       )
-      ..addOption(
-        argIdentityName,
-        help: 'The identity name.',
-      )
+      ..addOption(argIdentityName, help: 'The identity name.')
       ..addOption(
         argPublisherDisplayName,
         help: 'The display name of the publisher.',
@@ -189,7 +191,9 @@ class WindowsMsixBuildCommand extends CommonBuildCommand {
 
   @override
   PlatformBuild getPlatformBuild(
-      ArgResults results, FlutterBuild flutterBuild) {
+    ArgResults results,
+    FlutterBuild flutterBuild,
+  ) {
     return WindowsPlatformBuild(
       buildType: buildType,
       flutterBuild: flutterBuild,
@@ -212,11 +216,10 @@ class LinuxBuildCommand extends CommonBuildCommand {
 
   @override
   PlatformBuild getPlatformBuild(
-      ArgResults results, FlutterBuild flutterBuild) {
-    return LinuxPlatformBuild(
-      buildType: buildType,
-      flutterBuild: flutterBuild,
-    );
+    ArgResults results,
+    FlutterBuild flutterBuild,
+  ) {
+    return LinuxPlatformBuild(buildType: buildType, flutterBuild: flutterBuild);
   }
 }
 
@@ -237,11 +240,10 @@ class WebBuildCommand extends CommonBuildCommand {
 
   @override
   PlatformBuild getPlatformBuild(
-      ArgResults results, FlutterBuild flutterBuild) {
-    return WebPlatformBuild(
-      buildType: buildType,
-      flutterBuild: flutterBuild,
-    );
+    ArgResults results,
+    FlutterBuild flutterBuild,
+  ) {
+    return WebPlatformBuild(buildType: buildType, flutterBuild: flutterBuild);
   }
 }
 
@@ -254,11 +256,10 @@ class MacOsBuildCommand extends CommonBuildCommand {
 
   @override
   PlatformBuild getPlatformBuild(
-      ArgResults results, FlutterBuild flutterBuild) {
-    return MacOsPlatformBuild(
-      buildType: buildType,
-      flutterBuild: flutterBuild,
-    );
+    ArgResults results,
+    FlutterBuild flutterBuild,
+  ) {
+    return MacOsPlatformBuild(buildType: buildType, flutterBuild: flutterBuild);
   }
 }
 
@@ -269,13 +270,12 @@ abstract class IosBuildCommand extends CommonBuildCommand {
 
   @override
   PlatformBuild getPlatformBuild(
-      ArgResults results, FlutterBuild flutterBuild) {
+    ArgResults results,
+    FlutterBuild flutterBuild,
+  ) {
     // TODO: Signing without App Store not feasible at the moment
     flutterBuild.buildArgs.add('--no-codesign');
-    return IosPlatformBuild(
-      buildType: buildType,
-      flutterBuild: flutterBuild,
-    );
+    return IosPlatformBuild(buildType: buildType, flutterBuild: flutterBuild);
   }
 
   IosBuildCommand() {
