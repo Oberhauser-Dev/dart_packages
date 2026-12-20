@@ -83,6 +83,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'tr',
   'ug',
   'uk',
+  'ur',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -188,6 +189,7 @@ class _MaterialLocalizationsDelegate
         'tr' => MaterialDurationPickerLocalizationTr(),
         'ug' => MaterialDurationPickerLocalizationUg(),
         'uk' => MaterialDurationPickerLocalizationUk(),
+        'ur' => MaterialDurationPickerLocalizationUr(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1328,4 +1330,19 @@ class MaterialDurationPickerLocalizationUk extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Виберіть секунди';
+}
+
+/// The Urdu localization of the duration picker.
+class MaterialDurationPickerLocalizationUr extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'دورانیہ منتخب کریں';
+
+  @override
+  String get durationPickerInputHelpText => 'دورانیہ درج کریں';
+
+  @override
+  String get timePickerSecondLabel => 'سیکنڈ';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'سیکنڈ منتخب کریں';
 }
