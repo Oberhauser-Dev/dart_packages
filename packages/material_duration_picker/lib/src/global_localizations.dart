@@ -63,6 +63,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'nl',
   'no',
   'or',
+  'pa',
   'tl',
 ]);
 
@@ -148,6 +149,7 @@ class _MaterialLocalizationsDelegate
         'ne' => MaterialDurationPickerLocalizationNe(),
         'nl' => MaterialDurationPickerLocalizationNl(),
         'or' => MaterialDurationPickerLocalizationOr(),
+        'pa' => MaterialDurationPickerLocalizationPa(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -973,4 +975,19 @@ class MaterialDurationPickerLocalizationOr extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'ସେକେଣ୍ଡ ଚୟନ କରନ୍ତୁ';
+}
+
+/// The Punjabi localization of the duration picker.
+class MaterialDurationPickerLocalizationPa extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'ਮਿਆਦ ਚੁਣੋ';
+
+  @override
+  String get durationPickerInputHelpText => 'ਮਿਆਦ ਦਾਖਲ ਕਰੋ';
+
+  @override
+  String get timePickerSecondLabel => 'ਸਕਿੰਟ';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'ਸਕਿੰਟ ਚੁਣੋ';
 }
