@@ -26,6 +26,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'es',
   'et',
   'eu',
+  'fa',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -74,6 +75,7 @@ class _MaterialLocalizationsDelegate
         'es' => MaterialDurationPickerLocalizationEs(),
         'et' => MaterialDurationPickerLocalizationEt(),
         'eu' => MaterialDurationPickerLocalizationEu(),
+        'fa' => MaterialDurationPickerLocalizationFa(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -374,4 +376,19 @@ class MaterialDurationPickerLocalizationEu extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Hautatu segundoak';
+}
+
+/// The Persian localization of the duration picker.
+class MaterialDurationPickerLocalizationFa extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'انتخاب مدت';
+
+  @override
+  String get durationPickerInputHelpText => 'وارد کردن مدت';
+
+  @override
+  String get timePickerSecondLabel => 'ثانیه';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'انتخاب ثانیه';
 }
