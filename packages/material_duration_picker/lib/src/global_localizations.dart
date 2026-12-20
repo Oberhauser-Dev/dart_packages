@@ -82,6 +82,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'tl',
   'tr',
   'ug',
+  'uk',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -186,6 +187,7 @@ class _MaterialLocalizationsDelegate
         'th' => MaterialDurationPickerLocalizationTh(),
         'tr' => MaterialDurationPickerLocalizationTr(),
         'ug' => MaterialDurationPickerLocalizationUg(),
+        'uk' => MaterialDurationPickerLocalizationUk(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1311,4 +1313,19 @@ class MaterialDurationPickerLocalizationUg extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'سېكۇنت تاللاش';
+}
+
+/// The Ukrainian localization of the duration picker.
+class MaterialDurationPickerLocalizationUk extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Вибрати тривалість';
+
+  @override
+  String get durationPickerInputHelpText => 'Ввести тривалість';
+
+  @override
+  String get timePickerSecondLabel => 'Секунди';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Виберіть секунди';
 }
