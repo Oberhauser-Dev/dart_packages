@@ -87,6 +87,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'uz',
   'vi',
   'zh',
+  'zu',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -200,6 +201,7 @@ class _MaterialLocalizationsDelegate
                 const <String?>{'HK', 'MO', 'TW'}.contains(locale.countryCode) =>
           MaterialDurationPickerLocalizationZhHant(),
         'zh' => MaterialDurationPickerLocalizationZh(),
+        'zu' => MaterialDurationPickerLocalizationZu(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1415,4 +1417,19 @@ class MaterialDurationPickerLocalizationZhHant extends DefaultMaterialDurationPi
 
   @override
   String get timePickerSecondModeAnnouncement => '選取秒數';
+}
+
+/// The Zulu localization of the duration picker.
+class MaterialDurationPickerLocalizationZu extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Khetha ubude besikhathi';
+
+  @override
+  String get durationPickerInputHelpText => 'Faka ubude besikhathi';
+
+  @override
+  String get timePickerSecondLabel => 'Isekhondi';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Khetha amasekhondi';
 }
