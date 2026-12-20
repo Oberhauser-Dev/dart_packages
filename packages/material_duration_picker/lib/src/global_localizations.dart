@@ -60,6 +60,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'my',
   'nb',
   'ne',
+  'nl',
   'no',
   'tl',
 ]);
@@ -144,6 +145,7 @@ class _MaterialLocalizationsDelegate
         'my' => MaterialDurationPickerLocalizationMy(),
         'nb' || 'no' => MaterialDurationPickerLocalizationNb(),
         'ne' => MaterialDurationPickerLocalizationNe(),
+        'nl' => MaterialDurationPickerLocalizationNl(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -939,4 +941,19 @@ class MaterialDurationPickerLocalizationNe extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'सेकेन्ड चयन गर्नुहोस्';
+}
+
+/// The Dutch localization of the duration picker.
+class MaterialDurationPickerLocalizationNl extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Duur selecteren';
+
+  @override
+  String get durationPickerInputHelpText => 'Duur opgeven';
+
+  @override
+  String get timePickerSecondLabel => 'Seconde';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Seconden selecteren';
 }
