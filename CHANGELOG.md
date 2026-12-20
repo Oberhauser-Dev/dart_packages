@@ -11,6 +11,105 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 Packages with breaking changes:
 
+ - [`material_duration_picker` - `v0.3.0`](#material_duration_picker---v030)
+
+Packages with other changes:
+
+ - There are no other changes in this release.
+
+---
+
+#### `material_duration_picker` - `v0.3.0`
+
+ - **FEAT**: Add Dutch (nl) localization to material_duration_picker. ([602a95f6](https://github.com/Oberhauser-Dev/dart_packages/commit/602a95f6ce0e0cfb30da3549588ee4ee9d2f2801))
+ - **FEAT**: Add Zulu (zu) localization to material_duration_picker. ([a2c4b687](https://github.com/Oberhauser-Dev/dart_packages/commit/a2c4b687188951d03a4e4e392efda303c7708b23))
+ - **FEAT**: Add Chinese (zh) localization to material_duration_picker. ([c9648f6b](https://github.com/Oberhauser-Dev/dart_packages/commit/c9648f6bd66ba193dd213a6efa1fcf26f83219c5))
+ - **FEAT**: Add Vietnamese (vi) localization to material_duration_picker. ([77ca7105](https://github.com/Oberhauser-Dev/dart_packages/commit/77ca710593cd58d95d3a99d0c0149b8e797a642e))
+ - **FEAT**: Add Uzbek (uz) localization to material_duration_picker. ([da548403](https://github.com/Oberhauser-Dev/dart_packages/commit/da548403674adcac12989951b1ce0cde6e14f8f8))
+ - **FEAT**: Add Urdu (ur) localization to material_duration_picker. ([43707a82](https://github.com/Oberhauser-Dev/dart_packages/commit/43707a8214701e1c27e5199b20735c411992484f))
+ - **FEAT**: Add Ukrainian (uk) localization to material_duration_picker. ([4ed24012](https://github.com/Oberhauser-Dev/dart_packages/commit/4ed24012b3f60105ecddacc6287e9546d24677b8))
+ - **FEAT**: Add Uyghur (ug) localization to material_duration_picker. ([10348385](https://github.com/Oberhauser-Dev/dart_packages/commit/10348385315aae894741cc7fddccac1a02aebeb1))
+ - **FEAT**: Add Turkish (tr) localization to material_duration_picker. ([fa87aca5](https://github.com/Oberhauser-Dev/dart_packages/commit/fa87aca52307dbccd697bfc2f86f863986f36153))
+ - **FEAT**: Add Thai (th) localization to material_duration_picker. ([c5722982](https://github.com/Oberhauser-Dev/dart_packages/commit/c5722982a780fbcc931491fbcca5374b8a89cb2c))
+ - **FEAT**: Add Telugu (te) localization to material_duration_picker. ([d5d210db](https://github.com/Oberhauser-Dev/dart_packages/commit/d5d210db51a8b53214175a1e0380e8d591033781))
+ - **FEAT**: Add Tamil (ta) localization to material_duration_picker. ([6b6a12f7](https://github.com/Oberhauser-Dev/dart_packages/commit/6b6a12f764c6f794194006e86a9ed2fc389cc5af))
+ - **FEAT**: Add Swahili (sw) localization to material_duration_picker. ([acf69bb5](https://github.com/Oberhauser-Dev/dart_packages/commit/acf69bb5a7d04ca4394d57f5cd1085a824c52520))
+ - **FEAT**: Add Swedish (sv) localization to material_duration_picker. ([310f3185](https://github.com/Oberhauser-Dev/dart_packages/commit/310f31853d92db06e663af964d59c376c84b2671))
+ - **FEAT**: Add Serbian (sr) localization to material_duration_picker. ([6cdb973c](https://github.com/Oberhauser-Dev/dart_packages/commit/6cdb973cb732bf12d84b7836a918525b1d6adeb7))
+ - **FEAT**: Add Albanian (sq) localization to material_duration_picker. ([6d5a6b8a](https://github.com/Oberhauser-Dev/dart_packages/commit/6d5a6b8ae8e42232ccbbd6f9a37bd2571a423270))
+ - **FEAT**: Add Slovenian (sl) localization to material_duration_picker. ([d33ead1b](https://github.com/Oberhauser-Dev/dart_packages/commit/d33ead1b77452c5c5fd9382533befed4bc57cf74))
+ - **FEAT**: Add Slovak (sk) localization to material_duration_picker. ([57d4316b](https://github.com/Oberhauser-Dev/dart_packages/commit/57d4316b3ddbf80041147355e19c221903678fb4))
+ - **FEAT**: Add Sinhala (si) localization to material_duration_picker. ([d9f54b2d](https://github.com/Oberhauser-Dev/dart_packages/commit/d9f54b2d58b29a41d8bc5e7fb1f6be8caa482c70))
+ - **FEAT**: Add Russian (ru) localization to material_duration_picker. ([f55e188b](https://github.com/Oberhauser-Dev/dart_packages/commit/f55e188b4c99c615ba48a2893a31b120039db71e))
+ - **FEAT**: Add Romanian (ro) localization to material_duration_picker. ([e18d34b1](https://github.com/Oberhauser-Dev/dart_packages/commit/e18d34b161d3fea7ee25449bb4dcee17ec6c2cf0))
+ - **FEAT**: Add Portuguese (pt) localization to material_duration_picker. ([76e95277](https://github.com/Oberhauser-Dev/dart_packages/commit/76e9527749db9579677bc8726539c8671033b959))
+ - **FEAT**: Add Pashto (ps) localization to material_duration_picker. ([f7c7a3c3](https://github.com/Oberhauser-Dev/dart_packages/commit/f7c7a3c372eca1c886c41fc0e14a281580c44650))
+ - **FEAT**: Add Polish (pl) localization to material_duration_picker. ([b6ce20cf](https://github.com/Oberhauser-Dev/dart_packages/commit/b6ce20cff95710c9eddc7cda020568b40d0e51a1))
+ - **FEAT**: Add Punjabi (pa) localization to material_duration_picker. ([a21060a6](https://github.com/Oberhauser-Dev/dart_packages/commit/a21060a69fafb95a88f5247c913d629ec4757c44))
+ - **FEAT**: Add Odia (or) localization to material_duration_picker. ([a44a9ebc](https://github.com/Oberhauser-Dev/dart_packages/commit/a44a9ebc5c8e4185cadda4d66574486b34cd55f2))
+ - **FEAT**: Add Amharic (am) localization to material_duration_picker. ([ab0902df](https://github.com/Oberhauser-Dev/dart_packages/commit/ab0902dfdbaa45d0f17ea185f66e72f038d6ef10))
+ - **FEAT**: Add Nepali (ne) localization to material_duration_picker. ([ee07e970](https://github.com/Oberhauser-Dev/dart_packages/commit/ee07e97070cdd69e7c7ca1be4a5b9f08cef4c359))
+ - **FEAT**: Add Norwegian Bokmål (nb) localization to material_duration_picker. ([c673a333](https://github.com/Oberhauser-Dev/dart_packages/commit/c673a33377b35eed8e83f3640309be8ff93d36fb))
+ - **FEAT**: Add Burmese (my) localization to material_duration_picker. ([4304aed2](https://github.com/Oberhauser-Dev/dart_packages/commit/4304aed2c6fe616a344ff1d032ab06fbe54c2a1c))
+ - **FEAT**: Add Malay (ms) localization to material_duration_picker. ([f32d1be6](https://github.com/Oberhauser-Dev/dart_packages/commit/f32d1be6dcb931037bcc6b95cbd5ec1f5f33cba3))
+ - **FEAT**: Add Marathi (mr) localization to material_duration_picker. ([7f892a6f](https://github.com/Oberhauser-Dev/dart_packages/commit/7f892a6fd5372b53521835b1751df57ef1ff2193))
+ - **FEAT**: Add Mongolian (mn) localization to material_duration_picker. ([5d1852ea](https://github.com/Oberhauser-Dev/dart_packages/commit/5d1852ea146bedf05bab450faee8cf9d9bfe1efc))
+ - **FEAT**: Add Malayalam (ml) localization to material_duration_picker. ([ce65e32a](https://github.com/Oberhauser-Dev/dart_packages/commit/ce65e32acaaa66acb24864c48a1c8615ed162833))
+ - **FEAT**: Add Macedonian (mk) localization to material_duration_picker. ([175128e6](https://github.com/Oberhauser-Dev/dart_packages/commit/175128e62f6b9c4666631e11612baa108f9028e1))
+ - **FEAT**: Add Latvian (lv) localization to material_duration_picker. ([cd366dc0](https://github.com/Oberhauser-Dev/dart_packages/commit/cd366dc0393ac3c087cd0231ab93a57522d8df17))
+ - **FEAT**: Add Lithuanian (lt) localization to material_duration_picker. ([5d5f3f66](https://github.com/Oberhauser-Dev/dart_packages/commit/5d5f3f66f5febb7ba8ebbebe65d5fedc7772e0b9))
+ - **FEAT**: Add Lao (lo) localization to material_duration_picker. ([1bfc8555](https://github.com/Oberhauser-Dev/dart_packages/commit/1bfc8555aca4eb5fc3faab81c37d6a0b58ebaebb))
+ - **FEAT**: Add Kyrgyz (ky) localization to material_duration_picker. ([7b7556c3](https://github.com/Oberhauser-Dev/dart_packages/commit/7b7556c3a783a79ab8db0d95a606d519ff7185c7))
+ - **FEAT**: Add Korean (ko) localization to material_duration_picker. ([3104fac4](https://github.com/Oberhauser-Dev/dart_packages/commit/3104fac4ee40b4095422919c89a55eac2d0fc2b7))
+ - **FEAT**: Add Kannada (kn) localization to material_duration_picker. ([89a4f445](https://github.com/Oberhauser-Dev/dart_packages/commit/89a4f4459046b67c8209cceaf3e97e0e54c360cd))
+ - **FEAT**: Add Khmer (km) localization to material_duration_picker. ([a869fba8](https://github.com/Oberhauser-Dev/dart_packages/commit/a869fba879bfcebbc68b6a261238f264548ec5cd))
+ - **FEAT**: Add Kazakh (kk) localization to material_duration_picker. ([f0d4d7be](https://github.com/Oberhauser-Dev/dart_packages/commit/f0d4d7be1756bb49c2ddcb494627259001bd4389))
+ - **FEAT**: Add Georgian (ka) localization to material_duration_picker. ([b0795166](https://github.com/Oberhauser-Dev/dart_packages/commit/b0795166223587cdb9c3d2c33ed11c68481e8626))
+ - **FEAT**: Add Japanese (ja) localization to material_duration_picker. ([62b755bb](https://github.com/Oberhauser-Dev/dart_packages/commit/62b755bb52a6736a6dfc2614452fa484c21707fb))
+ - **FEAT**: Add Italian (it) localization to material_duration_picker. ([9111c23a](https://github.com/Oberhauser-Dev/dart_packages/commit/9111c23a75aa75298df26c2845a1862f0460a24b))
+ - **FEAT**: Add Icelandic (is) localization to material_duration_picker. ([2a2541be](https://github.com/Oberhauser-Dev/dart_packages/commit/2a2541beea8c47b1010a151e40630ff7d998a84e))
+ - **FEAT**: Add Indonesian (id) localization to material_duration_picker. ([b43c289c](https://github.com/Oberhauser-Dev/dart_packages/commit/b43c289cb689b39911fb4af58440cb21e828ef85))
+ - **FEAT**: Add Armenian (hy) localization to material_duration_picker. ([d8579aad](https://github.com/Oberhauser-Dev/dart_packages/commit/d8579aad24c3d44833911a41915ec822dc21dc73))
+ - **FEAT**: Add Hungarian (hu) localization to material_duration_picker. ([d042d2d9](https://github.com/Oberhauser-Dev/dart_packages/commit/d042d2d91a165a570697cc7f9d843cf1e9daa9a0))
+ - **FEAT**: Add Croatian (hr) localization to material_duration_picker. ([13a650a8](https://github.com/Oberhauser-Dev/dart_packages/commit/13a650a8aa138267f69999d4e2bcc45965a6c320))
+ - **FEAT**: Add Hindi (hi) localization to material_duration_picker. ([db069d2c](https://github.com/Oberhauser-Dev/dart_packages/commit/db069d2cdf58c984cbfcc06c711dcccab849c6d6))
+ - **FEAT**: Add Afrikaans (af) localization to material_duration_picker. ([821e750d](https://github.com/Oberhauser-Dev/dart_packages/commit/821e750d586c43256cd1459bf70d99f4db2cf19c))
+ - **FEAT**: Add Gujarati (gu) localization to material_duration_picker. ([27bf22f2](https://github.com/Oberhauser-Dev/dart_packages/commit/27bf22f27019965eaeb8a29f1a43092328a23c85))
+ - **FEAT**: Add Swiss German (gsw) localization to material_duration_picker. ([222affd4](https://github.com/Oberhauser-Dev/dart_packages/commit/222affd4a776b79abec1ef1f35715fefb8242874))
+ - **FEAT**: Add Galician (gl) localization to material_duration_picker. ([19fd861a](https://github.com/Oberhauser-Dev/dart_packages/commit/19fd861a6feba1862e15fdd49df0cbdf36574c41))
+ - **FEAT**: Add Irish (ga) localization to material_duration_picker. ([fe142b57](https://github.com/Oberhauser-Dev/dart_packages/commit/fe142b578b90f5a5e670b9dc668bc546246210cc))
+ - **FEAT**: Add French (fr) localization to material_duration_picker. ([ee1ea563](https://github.com/Oberhauser-Dev/dart_packages/commit/ee1ea56397b1cfd6547fc59e22a22dc94429e9c5))
+ - **FEAT**: Add Filipino (fil) localization to material_duration_picker. ([c7524f25](https://github.com/Oberhauser-Dev/dart_packages/commit/c7524f2573b703957a63f87c46bc2627a96b26db))
+ - **FEAT**: Add Finnish (fi) localization to material_duration_picker. ([2d4030a2](https://github.com/Oberhauser-Dev/dart_packages/commit/2d4030a27e6ff22d8b0e3c1867125be040653049))
+ - **FEAT**: Add Persian (fa) localization to material_duration_picker. ([aeaecc82](https://github.com/Oberhauser-Dev/dart_packages/commit/aeaecc823984bcfdae8472d41f53e1bf723eb76f))
+ - **FEAT**: Add Basque (eu) localization to material_duration_picker. ([5ffbb47a](https://github.com/Oberhauser-Dev/dart_packages/commit/5ffbb47af43225c980a8e5ca1776ec7928c6837f))
+ - **FEAT**: Add Estonian (et) localization to material_duration_picker. ([815f90ee](https://github.com/Oberhauser-Dev/dart_packages/commit/815f90ee22bbafc7c6474eb76b35d27c0b2e40db))
+ - **FEAT**: Add Spanish (es) localization to material_duration_picker. ([e5aa16fb](https://github.com/Oberhauser-Dev/dart_packages/commit/e5aa16fb5eca613c636378f911827752223c233c))
+ - **FEAT**: Add Greek (el) localization to material_duration_picker. ([d6644a26](https://github.com/Oberhauser-Dev/dart_packages/commit/d6644a26995c55e6ee21c37dee5aeb44cd514e66))
+ - **FEAT**: Add Danish (da) localization to material_duration_picker. ([a22bd21e](https://github.com/Oberhauser-Dev/dart_packages/commit/a22bd21e007b668fa1894be9379023331ec0f920))
+ - **FEAT**: Add Welsh (cy) localization to material_duration_picker. ([558efc46](https://github.com/Oberhauser-Dev/dart_packages/commit/558efc468e25ffd0aa247c93933ac8a9762d1a17))
+ - **FEAT**: Add Czech (cs) localization to material_duration_picker. ([fe8992c6](https://github.com/Oberhauser-Dev/dart_packages/commit/fe8992c652c9a5ef0aaec2a08443ef04ef7ae568))
+ - **FEAT**: Add Catalan (ca) localization to material_duration_picker. ([c2dd4f9c](https://github.com/Oberhauser-Dev/dart_packages/commit/c2dd4f9ce4761b3f2edc8eba8dcf1ab95e17af53))
+ - **FEAT**: Add Bosnian (bs) localization to material_duration_picker. ([76b0d89d](https://github.com/Oberhauser-Dev/dart_packages/commit/76b0d89d4c86c62cd5b47511838b9b0e1449d1ee))
+ - **FEAT**: Add Tibetan (bo) localization to material_duration_picker. ([ec804b19](https://github.com/Oberhauser-Dev/dart_packages/commit/ec804b19600a56675b35b9b3e1b8ee9dcd9ea0a8))
+ - **FEAT**: Add Bengali (bn) localization to material_duration_picker. ([3d5ee807](https://github.com/Oberhauser-Dev/dart_packages/commit/3d5ee80756b350af6e9084a0c48c8222e67c466b))
+ - **FEAT**: Add Bulgarian (bg) localization to material_duration_picker. ([42895f6c](https://github.com/Oberhauser-Dev/dart_packages/commit/42895f6cbc13eb66aaf79eb5443581c5f978290b))
+ - **FEAT**: Add Belarusian (be) localization to material_duration_picker. ([bdd44400](https://github.com/Oberhauser-Dev/dart_packages/commit/bdd44400c4971efea7769fe0ca249ed1d1565c54))
+ - **FEAT**: Add Azerbaijani (az) localization to material_duration_picker. ([46b60782](https://github.com/Oberhauser-Dev/dart_packages/commit/46b60782674d4f11bb75e65fb662da6dec990799))
+ - **FEAT**: Add Assamese (as) localization to material_duration_picker. ([a5163b60](https://github.com/Oberhauser-Dev/dart_packages/commit/a5163b60e83904dc7e3488fc0c585b1152615916))
+ - **FEAT**: Add Arabic (ar) localization to material_duration_picker. ([ca3cccda](https://github.com/Oberhauser-Dev/dart_packages/commit/ca3cccdab9fdd8fa005ccfb8777328f65860fcda))
+ - **FEAT**: Add Hebrew (he) localization to material_duration_picker. ([e86779e8](https://github.com/Oberhauser-Dev/dart_packages/commit/e86779e8f5ab6a2ca78fd33187b1bb358a352ad5))
+ - **BREAKING** **FEAT**: Only support languages with a translation in material_duration_picker. ([6a365350](https://github.com/Oberhauser-Dev/dart_packages/commit/6a36535013a0c8bb8cdfeea9dd3335de31e9f461))
+
+
+## 2026-12-20
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
  - [`material_duration_picker` - `v0.2.0`](#material_duration_picker---v020)
 
 Packages with other changes:
