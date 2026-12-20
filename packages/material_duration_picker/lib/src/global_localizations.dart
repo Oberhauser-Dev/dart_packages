@@ -70,6 +70,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ro',
   'ru',
   'si',
+  'sk',
   'tl',
 ]);
 
@@ -163,6 +164,7 @@ class _MaterialLocalizationsDelegate
         'ro' => MaterialDurationPickerLocalizationRo(),
         'ru' => MaterialDurationPickerLocalizationRu(),
         'si' => MaterialDurationPickerLocalizationSi(),
+        'sk' => MaterialDurationPickerLocalizationSk(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1108,4 +1110,19 @@ class MaterialDurationPickerLocalizationSi extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'තත්පර ගණන තෝරන්න';
+}
+
+/// The Slovak localization of the duration picker.
+class MaterialDurationPickerLocalizationSk extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Vybrať trvanie';
+
+  @override
+  String get durationPickerInputHelpText => 'Zadať trvanie';
+
+  @override
+  String get timePickerSecondLabel => 'Sekunda';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Vybrať sekundy';
 }
