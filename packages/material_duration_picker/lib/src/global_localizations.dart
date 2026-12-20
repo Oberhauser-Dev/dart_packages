@@ -64,6 +64,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'no',
   'or',
   'pa',
+  'pl',
   'tl',
 ]);
 
@@ -150,6 +151,7 @@ class _MaterialLocalizationsDelegate
         'nl' => MaterialDurationPickerLocalizationNl(),
         'or' => MaterialDurationPickerLocalizationOr(),
         'pa' => MaterialDurationPickerLocalizationPa(),
+        'pl' => MaterialDurationPickerLocalizationPl(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -990,4 +992,19 @@ class MaterialDurationPickerLocalizationPa extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'ਸਕਿੰਟ ਚੁਣੋ';
+}
+
+/// The Polish localization of the duration picker.
+class MaterialDurationPickerLocalizationPl extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Wybierz czas trwania';
+
+  @override
+  String get durationPickerInputHelpText => 'Wpisz czas trwania';
+
+  @override
+  String get timePickerSecondLabel => 'Sekunda';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Wybierz sekundy';
 }
