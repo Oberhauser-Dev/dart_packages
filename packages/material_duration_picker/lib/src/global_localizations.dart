@@ -75,6 +75,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'sq',
   'sr',
   'sv',
+  'sw',
   'tl',
 ]);
 
@@ -174,6 +175,7 @@ class _MaterialLocalizationsDelegate
         'sr' when locale.scriptCode == 'Latn' => MaterialDurationPickerLocalizationSrLatn(),
         'sr' => MaterialDurationPickerLocalizationSr(),
         'sv' => MaterialDurationPickerLocalizationSv(),
+        'sw' => MaterialDurationPickerLocalizationSw(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1209,4 +1211,19 @@ class MaterialDurationPickerLocalizationSv extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Välj sekunder';
+}
+
+/// The Swahili localization of the duration picker.
+class MaterialDurationPickerLocalizationSw extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Chagua kipindi cha muda';
+
+  @override
+  String get durationPickerInputHelpText => 'Weka kipindi cha muda';
+
+  @override
+  String get timePickerSecondLabel => 'Sekunde';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Chagua sekunde';
 }
