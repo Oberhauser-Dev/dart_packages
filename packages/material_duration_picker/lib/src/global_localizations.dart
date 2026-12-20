@@ -29,6 +29,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'fa',
   'fi',
   'fil',
+  'fr',
   'tl',
 ]);
 
@@ -81,6 +82,7 @@ class _MaterialLocalizationsDelegate
         'fa' => MaterialDurationPickerLocalizationFa(),
         'fi' => MaterialDurationPickerLocalizationFi(),
         'fil' || 'tl' => MaterialDurationPickerLocalizationFil(),
+        'fr' => MaterialDurationPickerLocalizationFr(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -426,4 +428,19 @@ class MaterialDurationPickerLocalizationFil extends DefaultMaterialDurationPicke
 
   @override
   String get timePickerSecondModeAnnouncement => 'Pumili ng mga segundo';
+}
+
+/// The French localization of the duration picker.
+class MaterialDurationPickerLocalizationFr extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Sélectionner une durée';
+
+  @override
+  String get durationPickerInputHelpText => 'Saisir une durée';
+
+  @override
+  String get timePickerSecondLabel => 'Seconde';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Sélectionner des secondes';
 }
