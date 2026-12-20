@@ -62,6 +62,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'ne',
   'nl',
   'no',
+  'or',
   'tl',
 ]);
 
@@ -146,6 +147,7 @@ class _MaterialLocalizationsDelegate
         'nb' || 'no' => MaterialDurationPickerLocalizationNb(),
         'ne' => MaterialDurationPickerLocalizationNe(),
         'nl' => MaterialDurationPickerLocalizationNl(),
+        'or' => MaterialDurationPickerLocalizationOr(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -956,4 +958,19 @@ class MaterialDurationPickerLocalizationNl extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Seconden selecteren';
+}
+
+/// The Odia localization of the duration picker.
+class MaterialDurationPickerLocalizationOr extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'ଅବଧି ଚୟନ କରନ୍ତୁ';
+
+  @override
+  String get durationPickerInputHelpText => 'ଅବଧି ଲେଖନ୍ତୁ';
+
+  @override
+  String get timePickerSecondLabel => 'ସେକେଣ୍ଡ';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'ସେକେଣ୍ଡ ଚୟନ କରନ୍ତୁ';
 }
