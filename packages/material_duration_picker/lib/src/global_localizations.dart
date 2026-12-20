@@ -31,6 +31,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'fil',
   'fr',
   'ga',
+  'gl',
   'tl',
 ]);
 
@@ -85,6 +86,7 @@ class _MaterialLocalizationsDelegate
         'fil' || 'tl' => MaterialDurationPickerLocalizationFil(),
         'fr' => MaterialDurationPickerLocalizationFr(),
         'ga' => MaterialDurationPickerLocalizationGa(),
+        'gl' => MaterialDurationPickerLocalizationGl(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -460,4 +462,19 @@ class MaterialDurationPickerLocalizationGa extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Roghnaigh soicindí';
+}
+
+/// The Galician localization of the duration picker.
+class MaterialDurationPickerLocalizationGl extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Seleccionar duración';
+
+  @override
+  String get durationPickerInputHelpText => 'Indicar duración';
+
+  @override
+  String get timePickerSecondLabel => 'Segundo';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Seleccionar segundos';
 }
