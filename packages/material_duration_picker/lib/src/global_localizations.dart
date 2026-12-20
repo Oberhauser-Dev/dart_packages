@@ -28,6 +28,8 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'eu',
   'fa',
   'fi',
+  'fil',
+  'tl',
 ]);
 
 /// Implementation of localized strings for the duration picker using the
@@ -78,6 +80,7 @@ class _MaterialLocalizationsDelegate
         'eu' => MaterialDurationPickerLocalizationEu(),
         'fa' => MaterialDurationPickerLocalizationFa(),
         'fi' => MaterialDurationPickerLocalizationFi(),
+        'fil' || 'tl' => MaterialDurationPickerLocalizationFil(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -408,4 +411,19 @@ class MaterialDurationPickerLocalizationFi extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Valitse sekunnit';
+}
+
+/// The Filipino localization of the duration picker.
+class MaterialDurationPickerLocalizationFil extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Pumili ng tagal';
+
+  @override
+  String get durationPickerInputHelpText => 'Maglagay ng tagal';
+
+  @override
+  String get timePickerSecondLabel => 'Segundo';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Pumili ng mga segundo';
 }
