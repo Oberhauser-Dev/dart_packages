@@ -9,6 +9,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'en',
   'af',
   'am',
+  'ar',
   'de',
 ]);
 
@@ -41,6 +42,7 @@ class _MaterialLocalizationsDelegate
       return switch (locale.languageCode) {
         'af' => MaterialDurationPickerLocalizationAf(),
         'am' => MaterialDurationPickerLocalizationAm(),
+        'ar' => MaterialDurationPickerLocalizationAr(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -87,6 +89,21 @@ class MaterialDurationPickerLocalizationAm extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'ሰከንዶችን ይምረጡ';
+}
+
+/// The Arabic localization of the duration picker.
+class MaterialDurationPickerLocalizationAr extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'اختيار المدة';
+
+  @override
+  String get durationPickerInputHelpText => 'إدخال المدة';
+
+  @override
+  String get timePickerSecondLabel => 'ثانية';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'اختيار الثواني';
 }
 
 /// The German localization of the duration picker.
