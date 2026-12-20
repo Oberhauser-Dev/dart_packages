@@ -1,5 +1,5 @@
 # Copy of https://github.com/flutter/packages/blob/main/packages/material_ui/analysis_options.yaml
-# (as of flutter/packages@3c2b1d85c), only the path of the include is adapted.
+# (as of flutter/packages@7410ce73a), only the path of the include is adapted.
 # Keep this file in sync when applying upstream changes.
 
 include: analysis_options_flutter_packages.yaml
@@ -30,6 +30,7 @@ linter:
   rules:
     # TODO(dkwingsmt): Remove when https://github.com/dart-lang/sdk/issues/63777 is fixed.
     unintended_html_in_doc_comment: false
+    parameter_assignments: true
 
 # These are repeated from ../../analysis_options.yaml because pana cannot see
 # the shared options when the package is published.
