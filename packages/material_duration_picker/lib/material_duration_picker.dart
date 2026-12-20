@@ -1639,7 +1639,7 @@ class _TimePickerInputState extends State<_TimePickerInput> with RestorationMixi
   void _handleHourSavedSubmitted(String? value) {
     final int? newHour = _parseHour(value);
     if (newHour != null) {
-      _selectedDuration.value = Duration(hours: newHour, minutes: _selectedDuration.value.minute);
+      _selectedDuration.value = _selectedDuration.value.replacing(hour: newHour);
       _DurationPickerModel.setSelectedTime(context, _selectedDuration.value);
       FocusScope.of(context).requestFocus();
     }
