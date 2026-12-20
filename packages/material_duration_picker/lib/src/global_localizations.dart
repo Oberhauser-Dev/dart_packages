@@ -19,6 +19,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'bs',
   'ca',
   'cs',
+  'cy',
   'de',
 ]);
 
@@ -61,6 +62,7 @@ class _MaterialLocalizationsDelegate
         'bs' => MaterialDurationPickerLocalizationBs(),
         'ca' => MaterialDurationPickerLocalizationCa(),
         'cs' => MaterialDurationPickerLocalizationCs(),
+        'cy' => MaterialDurationPickerLocalizationCy(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -257,6 +259,21 @@ class MaterialDurationPickerLocalizationCs extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Vyberte sekundy';
+}
+
+/// The Welsh localization of the duration picker.
+class MaterialDurationPickerLocalizationCy extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Dewiswch hyd';
+
+  @override
+  String get durationPickerInputHelpText => 'Rhowch hyd';
+
+  @override
+  String get timePickerSecondLabel => 'Eiliad';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Dewis eiliadau';
 }
 
 /// The German localization of the duration picker.
