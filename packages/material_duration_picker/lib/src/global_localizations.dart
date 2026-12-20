@@ -32,6 +32,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'fr',
   'ga',
   'gl',
+  'gsw',
   'tl',
 ]);
 
@@ -87,6 +88,7 @@ class _MaterialLocalizationsDelegate
         'fr' => MaterialDurationPickerLocalizationFr(),
         'ga' => MaterialDurationPickerLocalizationGa(),
         'gl' => MaterialDurationPickerLocalizationGl(),
+        'gsw' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
