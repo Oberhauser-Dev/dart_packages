@@ -255,15 +255,16 @@ class _DurationPickerModel extends InheritedModel<_DurationPickerAspect> {
   }
 }
 
-// TODO(Gustl22): only used for dial, should also be renamed in TimePickerHeader to _TimePickerDialHeader, https://github.com/flutter/flutter/pull/173188
-class _DurationPickerHeader extends StatelessWidget {
-  const _DurationPickerHeader({required this.durationPickerMode, required this.helpText});
+/// The header for the duration picker in dial mode.
+class _DialDurationPickerHeader extends StatelessWidget {
+  const _DialDurationPickerHeader({required this.durationPickerMode, required this.helpText});
 
   final String helpText;
   final DurationPickerMode durationPickerMode;
 
   @override
   Widget build(BuildContext context) {
+    assert(_debugDialDurationPickerEntryMode(context));
     final DurationFormat durationFormat =
         MaterialDurationPickerLocalizations.of(context).durationFormat();
 
@@ -289,13 +290,13 @@ class _DurationPickerHeader extends StatelessWidget {
               textDirection: TextDirection.ltr,
               children: <Widget>[
                 if (durationPickerMode.hasHours) ...<Widget>[
-                  const Expanded(child: _HourControl()),
+                  const Expanded(child: _DialHourControl()),
                   _TimeSelectorSeparator(durationFormat: durationFormat),
                 ],
-                const Expanded(child: _MinuteControl()),
+                const Expanded(child: _DialMinuteControl()),
                 if (durationPickerMode.hasSeconds) ...<Widget>[
                   _TimeSelectorSeparator(durationFormat: durationFormat),
-                  const Expanded(child: _SecondControl()),
+                  const Expanded(child: _DialSecondControl()),
                 ],
               ],
             ),
@@ -321,13 +322,13 @@ class _DurationPickerHeader extends StatelessWidget {
                     textDirection: TextDirection.ltr,
                     children: <Widget>[
                       if (durationPickerMode.hasHours) ...<Widget>[
-                        const Expanded(child: _HourControl()),
+                        const Expanded(child: _DialHourControl()),
                         _TimeSelectorSeparator(durationFormat: durationFormat),
                       ],
-                      const Expanded(child: _MinuteControl()),
+                      const Expanded(child: _DialMinuteControl()),
                       if (durationPickerMode.hasSeconds) ...<Widget>[
                         _TimeSelectorSeparator(durationFormat: durationFormat),
-                        const Expanded(child: _SecondControl()),
+                        const Expanded(child: _DialSecondControl()),
                       ],
                     ],
                   ),
@@ -346,9 +347,9 @@ class _DurationPickerHeader extends StatelessWidget {
   }
 }
 
-// TODO(Gustl22): used in Dial mode only. Also change in TimeOfDay_picker!, https://github.com/flutter/flutter/pull/173188
-class _DurationControl extends StatelessWidget {
-  const _DurationControl({
+/// The control label for the time selector in dial mode.
+class _DialTimeSelectorControl extends StatelessWidget {
+  const _DialTimeSelectorControl({
     required this.text,
     required this.onTap,
     required this.onDoubleTap,
@@ -362,6 +363,7 @@ class _DurationControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    assert(_debugDialDurationPickerEntryMode(context));
     final TimePickerThemeData timePickerTheme = _DurationPickerModel.themeOf(context);
     final _TimePickerDefaults defaultTheme = _DurationPickerModel.defaultThemeOf(context);
     final Color backgroundColor = timePickerTheme.hourMinuteColor ?? defaultTheme.hourMinuteColor;
@@ -378,7 +380,6 @@ class _DurationControl extends StatelessWidget {
       states,
     ).copyWith(color: effectiveTextColor, height: 1.0);
 
-    // TODO(Gustl22): only used in dial mode, therefore can remove the other stuff, https://github.com/flutter/flutter/pull/173188
     double height = defaultTheme.hourMinuteSize.height;
 
     // TODO(Gustl22): check if it's valid to scale
@@ -406,14 +407,15 @@ class _DurationControl extends StatelessWidget {
   }
 }
 
-/// Displays the hour fragment.
+/// Displays the hour fragment in dial mode.
 ///
 /// When tapped changes time picker dial mode to [_DurationMode.hour].
-class _HourControl extends StatelessWidget {
-  const _HourControl();
+class _DialHourControl extends StatelessWidget {
+  const _DialHourControl();
 
   @override
   Widget build(BuildContext context) {
+    assert(_debugDialDurationPickerEntryMode(context));
     assert(debugCheckHasMediaQuery(context));
     final Duration selectedDuration = _DurationPickerModel.selectedDurationOf(context);
     final MaterialLocalizations materialLocalizations = MaterialLocalizations.of(context);
@@ -453,7 +455,7 @@ class _HourControl extends StatelessWidget {
         children: <Widget>[
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: _DurationControl(
+            child: _DialTimeSelectorControl(
               isSelected: _DurationPickerModel.durationModeOf(context) == _DurationMode.hour,
               text: formattedHour,
               onTap: () => _DurationPickerModel.setDurationMode(context, _DurationMode.hour),
@@ -567,14 +569,15 @@ class _TimeSelectorSeparator extends StatelessWidget {
   }
 }
 
-/// Displays the minute fragment.
+/// Displays the minute fragment in dial mode.
 ///
 /// When tapped changes time picker dial mode to [_DurationMode.minute].
-class _MinuteControl extends StatelessWidget {
-  const _MinuteControl();
+class _DialMinuteControl extends StatelessWidget {
+  const _DialMinuteControl();
 
   @override
   Widget build(BuildContext context) {
+    assert(_debugDialDurationPickerEntryMode(context));
     final MaterialLocalizations materialLocalizations = MaterialLocalizations.of(context);
     final MaterialDurationPickerLocalizations localizations =
         MaterialDurationPickerLocalizations.of(context);
@@ -605,7 +608,7 @@ class _MinuteControl extends StatelessWidget {
         children: <Widget>[
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: _DurationControl(
+            child: _DialTimeSelectorControl(
               isSelected: _DurationPickerModel.durationModeOf(context) == _DurationMode.minute,
               text: formattedMinute,
               onTap: () => _DurationPickerModel.setDurationMode(context, _DurationMode.minute),
@@ -631,14 +634,15 @@ class _MinuteControl extends StatelessWidget {
   }
 }
 
-/// Displays the second fragment.
+/// Displays the second fragment in dial mode.
 ///
 /// When tapped changes time picker dial mode to [_DurationMode.second].
-class _SecondControl extends StatelessWidget {
-  const _SecondControl();
+class _DialSecondControl extends StatelessWidget {
+  const _DialSecondControl();
 
   @override
   Widget build(BuildContext context) {
+    assert(_debugDialDurationPickerEntryMode(context));
     final MaterialDurationPickerLocalizations localizations =
         MaterialDurationPickerLocalizations.of(context);
     final Duration selectedDuration = _DurationPickerModel.selectedDurationOf(context);
@@ -668,7 +672,7 @@ class _SecondControl extends StatelessWidget {
         children: <Widget>[
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: _DurationControl(
+            child: _DialTimeSelectorControl(
               isSelected: _DurationPickerModel.durationModeOf(context) == _DurationMode.second,
               text: formattedSecond,
               onTap: Feedback.wrapForTap(
@@ -1350,6 +1354,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    assert(_debugDialDurationPickerEntryMode(context));
     final ThemeData theme = Theme.of(context);
     final TimePickerThemeData timePickerTheme = TimePickerTheme.of(context);
     final _TimePickerDefaults defaultTheme =
@@ -2801,7 +2806,7 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
               children: <Widget>[
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: theme.useMaterial3 ? 0 : 16),
-                  child: _DurationPickerHeader(
+                  child: _DialDurationPickerHeader(
                     helpText: helpText,
                     durationPickerMode: widget.durationPickerMode,
                   ),
@@ -2831,7 +2836,7 @@ class _DurationPickerState extends State<_TimePicker> with RestorationMixin {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        _DurationPickerHeader(
+                        _DialDurationPickerHeader(
                           helpText: helpText,
                           durationPickerMode: widget.durationPickerMode,
                         ),
@@ -3377,6 +3382,12 @@ class _TimePickerDefaultsM2 extends _TimePickerDefaults {
   ShapeBorder get shape {
     return _kDefaultShape;
   }
+}
+
+/// Ensure the widget is called in [DurationPickerEntryMode.dial] or [DurationPickerEntryMode.dialOnly] mode.
+bool _debugDialDurationPickerEntryMode(BuildContext context) {
+  final DurationPickerEntryMode entryMode = _DurationPickerModel.entryModeOf(context);
+  return entryMode == DurationPickerEntryMode.dial || entryMode == DurationPickerEntryMode.dialOnly;
 }
 
 // BEGIN GENERATED TOKEN PROPERTIES - TimePicker
