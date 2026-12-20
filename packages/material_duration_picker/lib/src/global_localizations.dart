@@ -69,6 +69,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'pt',
   'ro',
   'ru',
+  'si',
   'tl',
 ]);
 
@@ -161,6 +162,7 @@ class _MaterialLocalizationsDelegate
         'pt' => MaterialDurationPickerLocalizationPt(),
         'ro' => MaterialDurationPickerLocalizationRo(),
         'ru' => MaterialDurationPickerLocalizationRu(),
+        'si' => MaterialDurationPickerLocalizationSi(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1091,4 +1093,19 @@ class MaterialDurationPickerLocalizationRu extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Выберите секунды';
+}
+
+/// The Sinhala localization of the duration picker.
+class MaterialDurationPickerLocalizationSi extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'කාල සීමාව තෝරන්න';
+
+  @override
+  String get durationPickerInputHelpText => 'කාල සීමාව ඇතුළු කරන්න';
+
+  @override
+  String get timePickerSecondLabel => 'තත්පර';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'තත්පර ගණන තෝරන්න';
 }
