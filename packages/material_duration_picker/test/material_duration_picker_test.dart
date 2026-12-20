@@ -34,7 +34,7 @@ List<String> _textFieldValues(WidgetTester tester) {
 
 void main() {
   testWidgets('Duration Picker App', (WidgetTester tester) async {
-    const MaterialApp widget = MaterialApp(
+    const widget = MaterialApp(
       localizationsDelegates: <LocalizationsDelegate<dynamic>>[
         DefaultMaterialDurationPickerLocalizations.delegate,
         DefaultMaterialLocalizations.delegate,
@@ -46,11 +46,11 @@ void main() {
     await tester.pumpWidget(widget);
   });
 
-  for (final bool useMaterial3 in <bool>[true, false]) {
-    for (final Size size in <Size>[const Size(400, 900), const Size(900, 400)]) {
+  for (final useMaterial3 in <bool>[true, false]) {
+    for (final size in <Size>[const Size(400, 900), const Size(900, 400)]) {
       for (final DurationPickerMode mode in DurationPickerMode.values) {
         for (final DurationPickerEntryMode entryMode in DurationPickerEntryMode.values) {
-          final String description = 'renders ${mode.name} in ${entryMode.name} mode '
+          final description = 'renders ${mode.name} in ${entryMode.name} mode '
               '(M${useMaterial3 ? 3 : 2}, ${size.width > size.height ? 'landscape' : 'portrait'})';
           testWidgets(description, (WidgetTester tester) async {
             await _setSurfaceSize(tester, size);
@@ -98,7 +98,7 @@ void main() {
   }
 
   testWidgets('switches between dial and input mode', (WidgetTester tester) async {
-    final List<DurationPickerEntryMode> changedModes = <DurationPickerEntryMode>[];
+    final changedModes = <DurationPickerEntryMode>[];
     await tester.pumpWidget(
       _buildApp(
         home: DurationPickerDialog(

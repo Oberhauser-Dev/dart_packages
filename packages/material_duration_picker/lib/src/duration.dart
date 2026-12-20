@@ -28,7 +28,7 @@ class RestorableDuration extends RestorableValue<Duration> {
 
   @override
   Duration fromPrimitives(Object? data) {
-    final List<Object?> timeData = data! as List<Object?>;
+    final timeData = data! as List<Object?>;
     return Duration(
       minutes: timeData[0]! as int,
       hours: timeData[1]! as int,
