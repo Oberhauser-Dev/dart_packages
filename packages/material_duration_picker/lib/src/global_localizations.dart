@@ -78,6 +78,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'sw',
   'ta',
   'te',
+  'th',
   'tl',
 ]);
 
@@ -180,6 +181,7 @@ class _MaterialLocalizationsDelegate
         'sw' => MaterialDurationPickerLocalizationSw(),
         'ta' => MaterialDurationPickerLocalizationTa(),
         'te' => MaterialDurationPickerLocalizationTe(),
+        'th' => MaterialDurationPickerLocalizationTh(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1260,4 +1262,19 @@ class MaterialDurationPickerLocalizationTe extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'సెకన్లను ఎంచుకోండి';
+}
+
+/// The Thai localization of the duration picker.
+class MaterialDurationPickerLocalizationTh extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'เลือกระยะเวลา';
+
+  @override
+  String get durationPickerInputHelpText => 'ป้อนระยะเวลา';
+
+  @override
+  String get timePickerSecondLabel => 'วินาที';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'เลือกวินาที';
 }
