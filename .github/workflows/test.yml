@@ -9,10 +9,8 @@ on:
         type: choice
         options:
           - 'any'
+          - '3.50.x'
           - '3.47.x'
-          - '3.35.x'
-          - '3.32.x'
-          - '3.27.x'
       flutter_channel:
         description: 'Flutter Channel'
         required: false
@@ -33,7 +31,7 @@ on:
     inputs:
       flutter_version:
         required: false
-        default: '3.47.9'
+        default: '3.50.3'
         type: string
       flutter_channel:
         required: false
