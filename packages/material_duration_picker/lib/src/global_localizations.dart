@@ -76,6 +76,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'sr',
   'sv',
   'sw',
+  'ta',
   'tl',
 ]);
 
@@ -176,6 +177,7 @@ class _MaterialLocalizationsDelegate
         'sr' => MaterialDurationPickerLocalizationSr(),
         'sv' => MaterialDurationPickerLocalizationSv(),
         'sw' => MaterialDurationPickerLocalizationSw(),
+        'ta' => MaterialDurationPickerLocalizationTa(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -1226,4 +1228,19 @@ class MaterialDurationPickerLocalizationSw extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Chagua sekunde';
+}
+
+/// The Tamil localization of the duration picker.
+class MaterialDurationPickerLocalizationTa extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'கால அளவைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get durationPickerInputHelpText => 'கால அளவை உள்ளிடுக';
+
+  @override
+  String get timePickerSecondLabel => 'வினாடி';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'வினாடிகளைத் தேர்ந்தெடுக்கவும்';
 }
