@@ -42,6 +42,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'id',
   'is',
   'it',
+  'ja',
   'tl',
 ]);
 
@@ -107,6 +108,7 @@ class _MaterialLocalizationsDelegate
         'id' => MaterialDurationPickerLocalizationId(),
         'is' => MaterialDurationPickerLocalizationIs(),
         'it' => MaterialDurationPickerLocalizationIt(),
+        'ja' => MaterialDurationPickerLocalizationJa(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -632,4 +634,19 @@ class MaterialDurationPickerLocalizationIt extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Seleziona i secondi';
+}
+
+/// The Japanese localization of the duration picker.
+class MaterialDurationPickerLocalizationJa extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => '期間の選択';
+
+  @override
+  String get durationPickerInputHelpText => '期間の入力';
+
+  @override
+  String get timePickerSecondLabel => '秒';
+
+  @override
+  String get timePickerSecondModeAnnouncement => '秒を選択';
 }
