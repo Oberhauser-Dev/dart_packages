@@ -174,4 +174,52 @@ void main() {
 
     expect(result, const Duration(hours: 1, minutes: 45, seconds: 3));
   });
+
+  testWidgets('accepts localized digits in input mode', (WidgetTester tester) async {
+    Duration? result;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          GlobalMaterialDurationPickerLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: const <Locale>[Locale('fa')],
+        locale: const Locale('fa'),
+        home: Builder(
+          builder: (BuildContext context) {
+            return TextButton(
+              onPressed: () async {
+                result = await showDurationPicker(
+                  context: context,
+                  initialDuration: _initialDuration,
+                  initialEntryMode: DurationPickerEntryMode.input,
+                );
+              },
+              child: const Text('Open'),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    final MaterialLocalizations localizations = MaterialLocalizations.of(
+      tester.element(find.byType(DurationPickerDialog)),
+    );
+    // Persian uses non-Latin digits.
+    expect(localizations.formatDecimal(45), isNot('45'));
+    await tester.enterText(find.byType(TextField).at(0), localizations.formatDecimal(2));
+    await tester.enterText(find.byType(TextField).at(1), localizations.formatDecimal(45));
+    // With a leading zero.
+    await tester.enterText(
+      find.byType(TextField).at(2),
+      '${localizations.formatDecimal(0)}${localizations.formatDecimal(7)}',
+    );
+    await tester.tap(find.text(localizations.okButtonLabel));
+    await tester.pumpAndSettle();
+
+    expect(result, const Duration(hours: 2, minutes: 45, seconds: 7));
+  });
 }
