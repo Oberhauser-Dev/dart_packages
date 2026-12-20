@@ -7,6 +7,7 @@ import 'localizations.dart';
 /// The languages, which are supported by [GlobalMaterialDurationPickerLocalizations].
 final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.from(const <String>[
   'en',
+  'af',
   'de',
 ]);
 
@@ -37,6 +38,7 @@ class _MaterialLocalizationsDelegate
 
     return _loadedTranslations.putIfAbsent(locale, () async {
       return switch (locale.languageCode) {
+        'af' => MaterialDurationPickerLocalizationAf(),
         'de' => MaterialDurationPickerLocalizationDe(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
@@ -53,6 +55,21 @@ class _MaterialLocalizationsDelegate
     return true;
     // return kMaterialDurationPickerSupportedLanguages.contains(locale.languageCode);
   }
+}
+
+/// The Afrikaans localization of the duration picker.
+class MaterialDurationPickerLocalizationAf extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Kies tydsduur';
+
+  @override
+  String get durationPickerInputHelpText => 'Voer tydsduur in';
+
+  @override
+  String get timePickerSecondLabel => 'Sekonde';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Kies sekondes';
 }
 
 /// The German localization of the duration picker.
