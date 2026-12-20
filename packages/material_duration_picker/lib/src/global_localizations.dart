@@ -52,6 +52,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'lo',
   'lt',
   'lv',
+  'mk',
   'tl',
 ]);
 
@@ -127,6 +128,7 @@ class _MaterialLocalizationsDelegate
         'lo' => MaterialDurationPickerLocalizationLo(),
         'lt' => MaterialDurationPickerLocalizationLt(),
         'lv' => MaterialDurationPickerLocalizationLv(),
+        'mk' => MaterialDurationPickerLocalizationMk(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -802,4 +804,19 @@ class MaterialDurationPickerLocalizationLv extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'Atlasiet sekundes';
+}
+
+/// The Macedonian localization of the duration picker.
+class MaterialDurationPickerLocalizationMk extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Изберете времетраење';
+
+  @override
+  String get durationPickerInputHelpText => 'Внесете времетраење';
+
+  @override
+  String get timePickerSecondLabel => 'Секунда';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Изберете секунди';
 }
