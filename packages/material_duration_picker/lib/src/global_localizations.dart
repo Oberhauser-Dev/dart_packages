@@ -44,6 +44,7 @@ final Set<String> kMaterialDurationPickerSupportedLanguages = HashSet<String>.fr
   'it',
   'ja',
   'ka',
+  'kk',
   'tl',
 ]);
 
@@ -111,6 +112,7 @@ class _MaterialLocalizationsDelegate
         'it' => MaterialDurationPickerLocalizationIt(),
         'ja' => MaterialDurationPickerLocalizationJa(),
         'ka' => MaterialDurationPickerLocalizationKa(),
+        'kk' => MaterialDurationPickerLocalizationKk(),
         _ => const DefaultMaterialDurationPickerLocalizations(),
       };
     });
@@ -666,4 +668,19 @@ class MaterialDurationPickerLocalizationKa extends DefaultMaterialDurationPicker
 
   @override
   String get timePickerSecondModeAnnouncement => 'აირჩიეთ წამები';
+}
+
+/// The Kazakh localization of the duration picker.
+class MaterialDurationPickerLocalizationKk extends DefaultMaterialDurationPickerLocalizations {
+  @override
+  String get durationPickerDialHelpText => 'Ұзақтықты таңдау';
+
+  @override
+  String get durationPickerInputHelpText => 'Ұзақтықты енгізу';
+
+  @override
+  String get timePickerSecondLabel => 'Секунд';
+
+  @override
+  String get timePickerSecondModeAnnouncement => 'Секундтарды таңдаңыз';
 }
