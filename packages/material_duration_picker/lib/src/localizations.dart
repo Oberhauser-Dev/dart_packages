@@ -9,11 +9,11 @@ import 'duration.dart';
 ///
 ///  * [DefaultMaterialDurationPickerLocalizations], which implements this
 ///    interface for US English.
-///  * `GlobalMaterialDurationPickerLocalizations`, which provides further
+///  * [GlobalMaterialDurationPickerLocalizations], which provides further
 ///    translations.
 abstract class MaterialDurationPickerLocalizations {
   /// The text-to-speech announcement made when a time picker invoked using
-  /// [showTimePicker] is set to the second picker mode.
+  /// [showDurationPicker] is set to the second picker mode.
   String get timePickerSecondModeAnnouncement;
 
   /// The format used to lay out the duration picker.
@@ -22,15 +22,15 @@ abstract class MaterialDurationPickerLocalizations {
   /// each supported layout.
   DurationFormat durationFormat();
 
-  /// Formats [Duration.hour] in the given duration according to the value
+  /// Formats [DurationExtension.hour] in the given duration according to the value
   /// of [DurationFormat].
   String formatDurationHour(Duration duration);
 
-  /// Formats [Duration.minute] in the given duration according to the value
+  /// Formats [DurationExtension.minute] in the given duration according to the value
   /// of [durationFormat].
   String formatDurationMinute(Duration duration);
 
-  /// Formats [Duration.second] in the given duration according to the value
+  /// Formats [DurationExtension.second] in the given duration according to the value
   /// of [durationFormat].
   String formatDurationSecond(Duration duration);
 
@@ -46,7 +46,7 @@ abstract class MaterialDurationPickerLocalizations {
   String get durationPickerInputHelpText;
 
   /// Label used below the second text field of the time picker dialog created
-  /// with [showTimePicker] when in [TimePickerEntryMode.input].
+  /// with [showDurationPicker] when in [DurationPickerEntryMode.input].
   String get timePickerSecondLabel;
 
   /// The `MaterialLocalizations` from the closest [Localizations] instance

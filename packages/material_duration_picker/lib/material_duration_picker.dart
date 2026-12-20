@@ -72,7 +72,7 @@ enum DurationPickerEntryMode {
 ///
 /// See also:
 ///
-///  * [DurationPicker], the class that implements the material duration picker.
+///  * [DurationPickerDialog], the class that implements the material duration picker.
 // TODO(Gustl22): should use enum, or a list of enums with {day, hour, minute, second, millisecond, etc., see _DurationMode}, https://github.com/Oberhauser-Dev/dart_packages/issues/38
 enum DurationPickerMode {
   /// Mode that shows the timer duration in hour and minute.
